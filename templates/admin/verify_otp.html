@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP | SmartCart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #eef3ff, #e4eaff);
+        }
+
+        .card {
+            width: 100%;
+            max-width: 480px;
+            padding: 40px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(40, 65, 130, 0.12);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #edf2ff;
+            font-size: 36px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 27px;
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .alert {
+            padding: 12px 14px;
+            margin-bottom: 20px;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        .alert.danger {
+            color: #b91c1c;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+        }
+
+        .alert.success {
+            color: #047857;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+        }
+
+        .alert.warning {
+            color: #92400e;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 9px;
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-box .symbol {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 19px;
+            pointer-events: none;
+        }
+
+        input {
+            width: 100%;
+            height: 52px;
+            padding: 0 45px;
+            border: 1.5px solid #d5def1;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+            color: #172033;
+            transition: 0.25s;
+        }
+
+        input:focus {
+            border-color: #4361ee;
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.12);
+        }
+
+        input::placeholder {
+            color: #a0aec0;
+        }
+
+        #otp {
+            letter-spacing: 5px;
+            font-weight: 600;
+        }
+
+        .eye-btn {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 19px;
+            color: #64748b;
+        }
+
+        .hint {
+            margin-top: 7px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 53px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #4361ee, #5546e8);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.25);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .footer {
+            margin-top: 23px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 30px 22px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="icon">🔐</div>
+
+        <h1>Verify OTP</h1>
+
+        <p class="subtitle">
+            We've sent a verification code to your email.
+            Enter the OTP and create your password
+            to complete your registration.
+        </p>
+
+        <!-- Flask flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- OTP verification form -->
+        <form method="POST" action="/verify-otp" id="otpForm">
+
+            <div class="form-group">
+                <label for="otp">Enter OTP</label>
+
+                <div class="input-box">
+                    <span class="symbol">🛡️</span>
+                    <input
+                        type="text"
+                        id="otp"
+                        name="otp"
+                        placeholder="6-digit OTP"
+                        inputmode="numeric"
+                        pattern="[0-9]{6}"
+                        maxlength="6"
+                        autocomplete="one-time-code"
+                        required>
+                </div>
+
+                <p class="hint">
+                    Enter the 6-digit code sent to your email.
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Create Password</label>
+
+                <div class="input-box">
+                    <span class="symbol">🔒</span>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Minimum 8 characters"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required>
+
+                    <button type="button"
+                            class="eye-btn"
+                            id="togglePassword"
+                            aria-label="Show password">
+                        👁
+                    </button>
+                </div>
+
+                <p class="hint">
+                    Password must contain at least 8 characters.
+                </p>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                Verify &amp; Register
+            </button>
+
+        </form>
+
+        <div class="footer">
+            🔒 Secure OTP verification · SmartCart
+        </div>
+
+    </div>
+
+    <script>
+        const otp = document.getElementById("otp");
+        const password = document.getElementById("password");
+        const toggle = document.getElementById("togglePassword");
+        const form = document.getElementById("otpForm");
+        const submit = document.getElementById("submitBtn");
+
+        // Accept only numeric OTP
+        otp.addEventListener("input", function () {
+            this.value = this.value.replace(/\D/g, "").slice(0, 6);
+        });
+
+        // Show / hide password
+        toggle.addEventListener("click", function () {
+            const hidden = password.type === "password";
+            password.type = hidden ? "text" : "password";
+            this.textContent = hidden ? "🙈" : "👁";
+            this.setAttribute(
+                "aria-label",
+                hidden ? "Hide password" : "Show password"
+            );
+        });
+
+        // Loading state on form submission
+        form.addEventListener("submit", function () {
+            if (!form.checkValidity()) {
+                return;
+            }
+
+            submit.disabled = true;
+            submit.textContent = "Verifying...";
+        });
+    </script>
+
+</body>
+</html>

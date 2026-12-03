@@ -1,0 +1,2863 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Admin Profile | SmartCart</title>
+
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        :root {
+
+            --primary: #2874f0;
+            --primary-dark: #1857c9;
+
+            --success: #168a45;
+            --danger: #d93025;
+
+            --text-dark: #172033;
+            --text: #465163;
+            --text-light: #788292;
+
+            --bg: #f4f6f9;
+            --white: #ffffff;
+
+            --border: #e1e6ee;
+
+            --shadow-sm:
+                0 4px 14px rgba(20, 35, 60, 0.06);
+
+            --radius: 14px;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            font-family:
+                "Inter",
+                Arial,
+                sans-serif;
+
+            background: var(--bg);
+
+            color: var(--text-dark);
+
+            min-height: 100vh;
+        }
+
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .top-navbar {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            width: 100%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2874f0,
+                    #1857c9
+                );
+
+            box-shadow:
+                0 4px 16px
+                rgba(0, 0, 0, 0.12);
+        }
+
+
+        .nav-container {
+
+            width: min(1400px, 94%);
+
+            min-height: 68px;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: white;
+
+            font-size: 22px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+
+        .brand-icon {
+
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 11px;
+
+            background:
+                rgba(255, 255, 255, 0.16);
+
+            font-size: 17px;
+        }
+
+
+        .admin-label {
+
+            padding: 4px 8px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(255, 255, 255, 0.16);
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.7px;
+        }
+
+
+        .desktop-nav {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 5px;
+        }
+
+
+        .nav-link {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            padding: 10px 12px;
+
+            border-radius: 9px;
+
+            color:
+                rgba(255, 255, 255, 0.92);
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            transition: 0.2s ease;
+        }
+
+
+        .nav-link:hover,
+        .nav-link.active {
+
+            background:
+                rgba(255, 255, 255, 0.15);
+
+            color: white;
+        }
+
+
+        .mobile-menu-btn {
+
+            display: none;
+
+            width: 42px;
+            height: 42px;
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.20);
+
+            border-radius: 10px;
+
+            background:
+                rgba(255, 255, 255, 0.10);
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 18px;
+        }
+
+
+        .mobile-menu {
+
+            display: none;
+
+            padding: 8px 4%;
+
+            border-top:
+                1px solid
+                rgba(255, 255, 255, 0.12);
+        }
+
+
+        .mobile-menu.show {
+            display: block;
+        }
+
+
+        .mobile-menu a {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 12px 10px;
+
+            border-radius: 8px;
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        .mobile-menu a:hover {
+
+            background:
+                rgba(255, 255, 255, 0.10);
+        }
+
+
+        /* =====================================================
+           PAGE
+        ===================================================== */
+
+        .page-wrapper {
+
+            width: min(1300px, 94%);
+
+            margin: auto;
+
+            padding:
+                30px 0 50px;
+        }
+
+
+        .breadcrumb {
+
+            display: flex;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap: 7px;
+
+            margin-bottom: 17px;
+
+            color: var(--text-light);
+
+            font-size: 12px;
+        }
+
+
+        .breadcrumb a {
+
+            color: var(--primary);
+
+            font-weight: 700;
+        }
+
+
+        .page-header {
+
+            margin-bottom: 23px;
+        }
+
+
+        .page-header h1 {
+
+            font-size: 28px;
+
+            font-weight: 800;
+        }
+
+
+        .page-header p {
+
+            margin-top: 7px;
+
+            max-width: 700px;
+
+            color: var(--text-light);
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           FLASH
+        ===================================================== */
+
+        .flash-wrapper {
+            margin-bottom: 20px;
+        }
+
+
+        .flash-message {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 10px;
+
+            padding: 13px 15px;
+
+            margin-bottom: 9px;
+
+            border: 1px solid;
+
+            border-radius: 10px;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+
+
+        .flash-success {
+
+            background: #edfff4;
+
+            border-color: #b9e9cb;
+
+            color: #126b35;
+        }
+
+
+        .flash-danger,
+        .flash-error {
+
+            background: #fff2f0;
+
+            border-color: #efc4bf;
+
+            color: #a42118;
+        }
+
+
+        .flash-warning {
+
+            background: #fff9e8;
+
+            border-color: #edd59b;
+
+            color: #805500;
+        }
+
+
+        .flash-info {
+
+            background: #edf6ff;
+
+            border-color: #bfdcff;
+
+            color: #155eb1;
+        }
+
+
+        /* =====================================================
+           GRID
+        ===================================================== */
+
+        .profile-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(290px, 0.8fr)
+                minmax(0, 1.55fr);
+
+            gap: 22px;
+
+            align-items: start;
+        }
+
+
+        .card {
+
+            background: var(--white);
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius: var(--radius);
+
+            box-shadow: var(--shadow-sm);
+        }
+
+
+        /* =====================================================
+           PROFILE SUMMARY
+        ===================================================== */
+
+        .profile-card {
+            overflow: hidden;
+        }
+
+
+        .profile-cover {
+
+            height: 110px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2874f0,
+                    #1857c9
+                );
+
+            position: relative;
+        }
+
+
+        .profile-cover-pattern {
+
+            position: absolute;
+
+            inset: 0;
+
+            opacity: 0.15;
+
+            background:
+                radial-gradient(
+                    circle at 20% 30%,
+                    white 0 2px,
+                    transparent 3px
+                ),
+                radial-gradient(
+                    circle at 80% 60%,
+                    white 0 2px,
+                    transparent 3px
+                );
+
+            background-size:
+                55px 55px;
+        }
+
+
+        .profile-main {
+
+            padding:
+                0 22px 23px;
+
+            text-align: center;
+        }
+
+
+        .profile-image-area {
+
+            position: relative;
+
+            width: 112px;
+
+            height: 112px;
+
+            margin:
+                -56px auto 13px;
+        }
+
+
+        .profile-image {
+
+            display: block;
+
+            width: 112px;
+
+            height: 112px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            border:
+                5px solid white;
+
+            background: #f3f5f8;
+
+            box-shadow:
+                0 7px 20px
+                rgba(0, 0, 0, 0.14);
+        }
+
+
+        .profile-placeholder {
+
+            width: 112px;
+
+            height: 112px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            border:
+                5px solid white;
+
+            background: #edf4ff;
+
+            color: var(--primary);
+
+            font-size: 38px;
+
+            box-shadow:
+                0 7px 20px
+                rgba(0, 0, 0, 0.14);
+        }
+
+
+        .profile-camera {
+
+            position: absolute;
+
+            right: 2px;
+
+            bottom: 3px;
+
+            width: 32px;
+
+            height: 32px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            border:
+                3px solid white;
+
+            background: var(--primary);
+
+            color: white;
+
+            font-size: 12px;
+        }
+
+
+        .profile-name {
+
+            font-size: 20px;
+
+            font-weight: 800;
+        }
+
+
+        .profile-role {
+
+            margin-top: 5px;
+
+            color: var(--text-light);
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+
+        .profile-email {
+
+            margin-top: 7px;
+
+            color: var(--text);
+
+            font-size: 12px;
+
+            word-break: break-word;
+        }
+
+
+        .profile-status {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            margin-top: 14px;
+
+            padding: 6px 10px;
+
+            border-radius: 20px;
+
+            background: #edfff4;
+
+            color: var(--success);
+
+            font-size: 10px;
+
+            font-weight: 800;
+        }
+
+
+        .profile-status i {
+            font-size: 7px;
+        }
+
+
+        .profile-info {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            margin-top: 21px;
+
+            border-top:
+                1px solid
+                var(--border);
+
+            border-bottom:
+                1px solid
+                var(--border);
+        }
+
+
+        .info-item {
+            padding: 14px 8px;
+        }
+
+
+        .info-item:first-child {
+            border-right:
+                1px solid
+                var(--border);
+        }
+
+
+        .info-item small {
+
+            display: block;
+
+            color: var(--text-light);
+
+            font-size: 10px;
+
+            font-weight: 600;
+        }
+
+
+        .info-item strong {
+
+            display: block;
+
+            margin-top: 4px;
+
+            font-size: 13px;
+
+            font-weight: 800;
+        }
+
+
+        .security-note {
+
+            margin-top: 16px;
+
+            padding: 12px;
+
+            border:
+                1px solid #d6e6ff;
+
+            border-radius: 10px;
+
+            background: #f3f8ff;
+
+            text-align: left;
+        }
+
+
+        .security-note h4 {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            margin-bottom: 4px;
+
+            color: #1e5ebb;
+
+            font-size: 11px;
+
+            font-weight: 800;
+        }
+
+
+        .security-note p {
+
+            color: #637791;
+
+            font-size: 10px;
+
+            line-height: 1.55;
+        }
+
+
+        /* =====================================================
+           FORM CARD
+        ===================================================== */
+
+        .form-card {
+            padding: 24px;
+        }
+
+
+        .section-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            margin-bottom: 21px;
+
+            padding-bottom: 15px;
+
+            border-bottom:
+                1px solid
+                var(--border);
+        }
+
+
+        .section-icon {
+
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: #edf4ff;
+
+            color: var(--primary);
+        }
+
+
+        .section-title h2 {
+
+            font-size: 18px;
+
+            font-weight: 800;
+        }
+
+
+        .section-title p {
+
+            margin-top: 3px;
+
+            color: var(--text-light);
+
+            font-size: 11px;
+        }
+
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 18px;
+        }
+
+
+        .form-group {
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+
+        .form-label {
+
+            margin-bottom: 8px;
+
+            color: var(--text-dark);
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+
+        .required {
+            color: var(--danger);
+        }
+
+
+        .input-wrapper {
+            position: relative;
+        }
+
+
+        .input-icon {
+
+            position: absolute;
+
+            left: 13px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            color: #99a3b1;
+
+            pointer-events: none;
+        }
+
+
+        .form-input {
+
+            width: 100%;
+
+            min-height: 46px;
+
+            padding:
+                0 13px 0 40px;
+
+            border:
+                1px solid #d6dde7;
+
+            border-radius: 9px;
+
+            background: white;
+
+            color: var(--text-dark);
+
+            font-size: 13px;
+
+            outline: none;
+
+            transition: .2s ease;
+        }
+
+
+        .form-input:focus {
+
+            border-color:
+                var(--primary);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(40,116,240,.09);
+        }
+
+
+        .password-wrapper {
+            position: relative;
+        }
+
+
+        .password-input {
+            padding-right: 48px;
+        }
+
+
+        .password-toggle {
+
+            position: absolute;
+
+            top: 50%;
+
+            right: 10px;
+
+            transform:
+                translateY(-50%);
+
+            width: 33px;
+
+            height: 33px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border: 0;
+
+            border-radius: 8px;
+
+            background: transparent;
+
+            color: #818b9a;
+
+            cursor: pointer;
+        }
+
+
+        .password-toggle:hover {
+
+            background: #f3f5f8;
+
+            color: var(--primary);
+        }
+
+
+        .field-help {
+
+            margin-top: 6px;
+
+            color: var(--text-light);
+
+            font-size: 10px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =====================================================
+           IMAGE UPLOAD
+        ===================================================== */
+
+        .upload-box {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 15px;
+
+            border:
+                1px dashed #c7d1df;
+
+            border-radius: 11px;
+
+            background: #fafcff;
+
+            cursor: pointer;
+
+            transition: .2s ease;
+        }
+
+
+        .upload-box:hover,
+        .upload-box.dragover {
+
+            border-color:
+                var(--primary);
+
+            background: #f4f8ff;
+        }
+
+
+        .upload-preview {
+
+            width: 66px;
+            height: 66px;
+
+            flex-shrink: 0;
+
+            overflow: hidden;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: #edf4ff;
+
+            color: var(--primary);
+        }
+
+
+        .upload-preview img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            display: none;
+        }
+
+
+        .upload-placeholder {
+            font-size: 20px;
+        }
+
+
+        .upload-content {
+            min-width: 0;
+        }
+
+
+        .upload-content strong {
+
+            display: block;
+
+            font-size: 12px;
+
+            font-weight: 800;
+        }
+
+
+        .upload-content span {
+
+            display: block;
+
+            margin-top: 4px;
+
+            color: var(--text-light);
+
+            font-size: 10px;
+
+            line-height: 1.5;
+        }
+
+
+        .upload-file-name {
+
+            margin-top: 5px;
+
+            color: var(--success);
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            word-break: break-word;
+        }
+
+
+        .file-input {
+            display: none;
+        }
+
+
+        /* =====================================================
+           BUTTONS
+        ===================================================== */
+
+        .form-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 12px;
+
+            margin-top: 24px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid var(--border);
+        }
+
+
+        .action-left,
+        .action-right {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+        }
+
+
+        .btn {
+
+            min-height: 44px;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 0 16px;
+
+            border-radius: 9px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: .2s ease;
+        }
+
+
+        .btn-secondary {
+
+            border:
+                1px solid #d9dfe7;
+
+            background: #f7f8fa;
+
+            color: #4e5868;
+        }
+
+
+        .btn-secondary:hover {
+
+            background: #eef1f5;
+        }
+
+
+        .btn-primary {
+
+            min-width: 150px;
+
+            border: none;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2874f0,
+                    #1857c9
+                );
+
+            color: white;
+
+            box-shadow:
+                0 7px 16px
+                rgba(40,116,240,.20);
+        }
+
+
+        .btn-primary:hover {
+
+            box-shadow:
+                0 10px 20px
+                rgba(40,116,240,.25);
+        }
+
+
+        .btn:disabled {
+
+            opacity: .7;
+
+            cursor: not-allowed;
+        }
+
+
+        .spinner {
+
+            display: none;
+
+            width: 16px;
+
+            height: 16px;
+
+            border:
+                2px solid
+                rgba(255,255,255,.4);
+
+            border-top-color: white;
+
+            border-radius: 50%;
+
+            animation:
+                spin .7s linear infinite;
+        }
+
+
+        .btn.loading .spinner {
+            display: inline-block;
+        }
+
+
+        .btn.loading .save-icon {
+            display: none;
+        }
+
+
+        @keyframes spin {
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .footer {
+
+            width: min(1300px, 94%);
+
+            margin: 0 auto;
+
+            padding:
+                20px 0 30px;
+
+            border-top:
+                1px solid var(--border);
+
+            color: var(--text-light);
+
+            text-align: center;
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1050px) {
+
+            .desktop-nav {
+                display: none;
+            }
+
+
+            .mobile-menu-btn {
+
+                display: flex;
+
+                align-items: center;
+
+                justify-content: center;
+            }
+
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .profile-card {
+
+                max-width: 650px;
+
+                width: 100%;
+
+                margin: 0 auto;
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .nav-container {
+                min-height: 62px;
+            }
+
+
+            .brand {
+                font-size: 19px;
+            }
+
+
+            .brand-icon {
+
+                width: 34px;
+
+                height: 34px;
+            }
+
+
+            .admin-label {
+                display: none;
+            }
+
+
+            .page-wrapper {
+
+                width: 92%;
+
+                padding:
+                    20px 0 35px;
+            }
+
+
+            .page-header h1 {
+                font-size: 23px;
+            }
+
+
+            .page-header p {
+                font-size: 12px;
+            }
+
+
+            .profile-main {
+
+                padding:
+                    0 16px 22px;
+            }
+
+
+            .form-card {
+                padding: 17px;
+            }
+
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+
+                gap: 17px;
+            }
+
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+
+            .section-title h2 {
+                font-size: 16px;
+            }
+
+
+            .form-actions {
+
+                flex-direction:
+                    column-reverse;
+
+                align-items: stretch;
+            }
+
+
+            .action-left,
+            .action-right {
+                width: 100%;
+            }
+
+
+            .action-left .btn,
+            .action-right .btn {
+
+                width: 100%;
+
+                flex: 1;
+            }
+
+
+            .btn-primary {
+                min-width: 0;
+            }
+
+
+            .upload-box {
+                align-items: flex-start;
+            }
+
+        }
+
+
+        @media (max-width: 400px) {
+
+            .page-wrapper {
+                width: 93%;
+            }
+
+
+            .profile-image-area,
+            .profile-image,
+            .profile-placeholder {
+
+                width: 100px;
+
+                height: 100px;
+            }
+
+
+            .profile-image-area {
+                margin-top: -50px;
+            }
+
+
+            .profile-name {
+                font-size: 18px;
+            }
+
+
+            .form-card {
+                padding: 14px;
+            }
+
+
+            .upload-box {
+
+                padding: 12px;
+
+                gap: 11px;
+            }
+
+
+            .upload-preview {
+
+                width: 56px;
+
+                height: 56px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="top-navbar">
+
+
+    <div class="nav-container">
+
+
+        <a
+            href="/admin-dashboard"
+            class="brand"
+        >
+
+            <span class="brand-icon">
+
+                <i
+                    class="fa-solid fa-cart-shopping"
+                ></i>
+
+            </span>
+
+
+            <span>
+                SmartCart
+            </span>
+
+
+            <span class="admin-label">
+                ADMIN
+            </span>
+
+        </a>
+
+
+        <nav class="desktop-nav">
+
+
+            <a
+                href="/admin-dashboard"
+                class="nav-link"
+            >
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </a>
+
+
+            <a
+                href="/admin/add-item"
+                class="nav-link"
+            >
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Product
+
+            </a>
+
+
+            <a
+                href="/admin/item-list"
+                class="nav-link"
+            >
+
+                <i class="fa-solid fa-box"></i>
+
+                Products
+
+            </a>
+
+
+            <a
+                href="/admin/orders"
+                class="nav-link"
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                Orders
+
+            </a>
+
+
+            <a
+                href="/admin/profile"
+                class="nav-link active"
+            >
+
+                <i class="fa-solid fa-user"></i>
+
+                Profile
+
+            </a>
+
+
+            <a
+                href="/admin-logout"
+                class="nav-link"
+            >
+
+                <i
+                    class="fa-solid fa-right-from-bracket"
+                ></i>
+
+                Logout
+
+            </a>
+
+
+        </nav>
+
+
+        <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+        >
+
+            <i
+                class="fa-solid fa-bars"
+            ></i>
+
+        </button>
+
+
+    </div>
+
+
+    <div
+        class="mobile-menu"
+        id="mobileMenu"
+    >
+
+
+        <a href="/admin-dashboard">
+
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+
+        </a>
+
+
+        <a href="/admin/add-item">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Add Product
+
+        </a>
+
+
+        <a href="/admin/item-list">
+
+            <i class="fa-solid fa-box"></i>
+
+            Products
+
+        </a>
+
+
+        <a href="/admin/orders">
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            Orders
+
+        </a>
+
+
+        <a href="/admin/profile">
+
+            <i class="fa-solid fa-user"></i>
+
+            Profile
+
+        </a>
+
+
+        <a href="/admin-logout">
+
+            <i
+                class="fa-solid fa-right-from-bracket"
+            ></i>
+
+            Logout
+
+        </a>
+
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="page-wrapper">
+
+
+    <div class="breadcrumb">
+
+        <a href="/admin-dashboard">
+
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+
+        </a>
+
+
+        <span>/</span>
+
+
+        <span>
+            Admin Profile
+        </span>
+
+    </div>
+
+
+    <div class="page-header">
+
+        <h1>
+            Admin Profile
+        </h1>
+
+
+        <p>
+
+            Manage your SmartCart administrator information,
+            password, and profile image.
+
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         FLASH MESSAGES
+    ====================================================== -->
+
+    {% with messages =
+        get_flashed_messages(
+            with_categories=true
+        )
+    %}
+
+
+        {% if messages %}
+
+
+            <div class="flash-wrapper">
+
+
+                {% for category, message in messages %}
+
+
+                    <div
+                        class="flash-message flash-{{ category }}"
+                    >
+
+
+                        {% if category == 'success' %}
+
+                            <i
+                                class="fa-solid fa-circle-check"
+                            ></i>
+
+
+                        {% elif category == 'warning' %}
+
+                            <i
+                                class="fa-solid fa-triangle-exclamation"
+                            ></i>
+
+
+                        {% else %}
+
+                            <i
+                                class="fa-solid fa-circle-xmark"
+                            ></i>
+
+                        {% endif %}
+
+
+                        <span>
+                            {{ message }}
+                        </span>
+
+
+                    </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+        {% endif %}
+
+
+    {% endwith %}
+
+
+    <!-- =====================================================
+         PROFILE GRID
+    ====================================================== -->
+
+    <div class="profile-grid">
+
+
+        <!-- =================================================
+             PROFILE SUMMARY
+        ================================================== -->
+
+        <section class="card profile-card">
+
+
+            <div class="profile-cover">
+
+                <div
+                    class="profile-cover-pattern"
+                ></div>
+
+            </div>
+
+
+            <div class="profile-main">
+
+
+                <div class="profile-image-area">
+
+
+                    {% if admin.profile_image %}
+
+
+                        <img
+                            src="/static/uploads/admin_profiles/{{ admin.profile_image }}"
+                            alt="Admin Profile"
+                            class="profile-image"
+                        >
+
+
+                    {% else %}
+
+
+                        <div class="profile-placeholder">
+
+                            <i
+                                class="fa-solid fa-user"
+                            ></i>
+
+                        </div>
+
+
+                    {% endif %}
+
+
+                    <div class="profile-camera">
+
+                        <i
+                            class="fa-solid fa-camera"
+                        ></i>
+
+                    </div>
+
+
+                </div>
+
+
+                <h2 class="profile-name">
+                    {{ admin.name }}
+                </h2>
+
+
+                <div class="profile-role">
+                    SmartCart Administrator
+                </div>
+
+
+                <div class="profile-email">
+
+                    <i
+                        class="fa-solid fa-envelope"
+                    ></i>
+
+                    {{ admin.email }}
+
+                </div>
+
+
+                <div class="profile-status">
+
+                    <i
+                        class="fa-solid fa-circle"
+                    ></i>
+
+                    Account Active
+
+                </div>
+
+
+                <div class="profile-info">
+
+
+                    <div class="info-item">
+
+                        <small>
+                            Account
+                        </small>
+
+
+                        <strong>
+                            Administrator
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <small>
+                            Access
+                        </small>
+
+
+                        <strong>
+                            Full Admin
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="security-note">
+
+                    <h4>
+
+                        <i
+                            class="fa-solid fa-shield-halved"
+                        ></i>
+
+                        Account Security
+
+                    </h4>
+
+
+                    <p>
+
+                        Keep your administrator password private.
+                        Use a strong password and update it periodically.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             EDIT PROFILE
+        ================================================== -->
+
+        <section class="card form-card">
+
+
+            <div class="section-title">
+
+
+                <div class="section-icon">
+
+                    <i
+                        class="fa-solid fa-user-pen"
+                    ></i>
+
+                </div>
+
+
+                <div>
+
+                    <h2>
+                        Profile Settings
+                    </h2>
+
+
+                    <p>
+                        Update your administrator account details.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <form
+                method="POST"
+                action="/admin/profile"
+                enctype="multipart/form-data"
+                id="profileForm"
+            >
+
+
+                <div class="form-grid">
+
+
+                    <!-- NAME -->
+
+                    <div class="form-group">
+
+
+                        <label
+                            class="form-label"
+                            for="name"
+                        >
+
+                            Full Name
+
+                            <span class="required">
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <div class="input-wrapper">
+
+
+                            <i
+                                class="fa-solid fa-user input-icon"
+                            ></i>
+
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                class="form-input"
+                                value="{{ admin.name }}"
+                                placeholder="Enter your name"
+                                maxlength="100"
+                                required
+                            >
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+
+                        <label
+                            class="form-label"
+                            for="email"
+                        >
+
+                            Email Address
+
+                            <span class="required">
+                                *
+                            </span>
+
+                        </label>
+
+
+                        <div class="input-wrapper">
+
+
+                            <i
+                                class="fa-solid fa-envelope input-icon"
+                            ></i>
+
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                class="form-input"
+                                value="{{ admin.email }}"
+                                placeholder="Enter email address"
+                                maxlength="150"
+                                required
+                            >
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group full">
+
+
+                        <label
+                            class="form-label"
+                            for="password"
+                        >
+
+                            New Password
+
+                        </label>
+
+
+                        <div class="password-wrapper">
+
+
+                            <i
+                                class="fa-solid fa-lock input-icon"
+                            ></i>
+
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                class="form-input password-input"
+                                placeholder="Enter a new password"
+                                autocomplete="new-password"
+                            >
+
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="passwordToggle"
+                            >
+
+                                <i
+                                    class="fa-solid fa-eye"
+                                ></i>
+
+                            </button>
+
+
+                        </div>
+
+
+                        <div class="field-help">
+
+                            Leave this field empty to keep your
+                            current password.
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- PROFILE IMAGE -->
+
+                    <div class="form-group full">
+
+
+                        <label class="form-label">
+
+                            Profile Image
+
+                        </label>
+
+
+                        <label
+                            class="upload-box"
+                            id="uploadBox"
+                            for="profile_image"
+                        >
+
+
+                            <div class="upload-preview">
+
+
+                                <i
+                                    class="fa-solid fa-camera upload-placeholder"
+                                    id="uploadPlaceholder"
+                                ></i>
+
+
+                                <img
+                                    id="previewImage"
+                                    src=""
+                                    alt="Profile preview"
+                                >
+
+
+                            </div>
+
+
+                            <div class="upload-content">
+
+
+                                <strong>
+                                    Choose a new profile image
+                                </strong>
+
+
+                                <span>
+
+                                    JPG, JPEG, PNG or WebP.
+                                    Maximum 5 MB.
+
+                                </span>
+
+
+                                <div
+                                    class="upload-file-name"
+                                    id="uploadFileName"
+                                ></div>
+
+
+                            </div>
+
+
+                        </label>
+
+
+                        <input
+                            type="file"
+                            id="profile_image"
+                            name="profile_image"
+                            class="file-input"
+                            accept="image/jpeg,image/jpg,image/png,image/webp"
+                        >
+
+
+                        <div class="field-help">
+
+                            The new image is only saved after
+                            you click Save Changes.
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- =================================================
+                     ACTIONS
+                ================================================== -->
+
+                <div class="form-actions">
+
+
+                    <div class="action-left">
+
+
+                        <a
+                            href="/admin-dashboard"
+                            class="btn btn-secondary"
+                        >
+
+                            <i
+                                class="fa-solid fa-arrow-left"
+                            ></i>
+
+                            Back to Dashboard
+
+                        </a>
+
+
+                    </div>
+
+
+                    <div class="action-right">
+
+
+                        <!--
+                            IMPORTANT:
+                            Reset reloads the GET /admin/profile route.
+                            This guarantees the saved database values
+                            are restored.
+                        -->
+
+                        <a
+                            href="/admin/profile"
+                            class="btn btn-secondary"
+                            title="Discard unsaved changes"
+                        >
+
+                            <i
+                                class="fa-solid fa-rotate-left"
+                            ></i>
+
+                            Reset
+
+                        </a>
+
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                            id="saveButton"
+                        >
+
+                            <span class="save-icon">
+
+                                <i
+                                    class="fa-solid fa-floppy-disk"
+                                ></i>
+
+                            </span>
+
+
+                            <span class="spinner"></span>
+
+
+                            <span id="saveText">
+                                Save Changes
+                            </span>
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </form>
+
+
+        </section>
+
+
+    </div>
+
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    © 2026 SmartCart Admin Panel. All rights reserved.
+
+</footer>
+
+
+<script>
+
+    /* =========================================================
+       MOBILE MENU
+    ========================================================= */
+
+    const mobileMenuBtn =
+        document.getElementById(
+            "mobileMenuBtn"
+        );
+
+
+    const mobileMenu =
+        document.getElementById(
+            "mobileMenu"
+        );
+
+
+    mobileMenuBtn.addEventListener(
+        "click",
+        function () {
+
+            mobileMenu.classList.toggle(
+                "show"
+            );
+
+
+            const icon =
+                mobileMenuBtn.querySelector(
+                    "i"
+                );
+
+
+            if (
+                mobileMenu.classList.contains(
+                    "show"
+                )
+            ) {
+
+                icon.className =
+                    "fa-solid fa-xmark";
+
+            } else {
+
+                icon.className =
+                    "fa-solid fa-bars";
+
+            }
+
+        }
+    );
+
+
+    /* =========================================================
+       PASSWORD SHOW / HIDE
+    ========================================================= */
+
+    const passwordInput =
+        document.getElementById(
+            "password"
+        );
+
+
+    const passwordToggle =
+        document.getElementById(
+            "passwordToggle"
+        );
+
+
+    passwordToggle.addEventListener(
+        "click",
+        function () {
+
+            const icon =
+                passwordToggle.querySelector(
+                    "i"
+                );
+
+
+            if (
+                passwordInput.type ===
+                "password"
+            ) {
+
+                passwordInput.type =
+                    "text";
+
+
+                icon.className =
+                    "fa-solid fa-eye-slash";
+
+            } else {
+
+                passwordInput.type =
+                    "password";
+
+
+                icon.className =
+                    "fa-solid fa-eye";
+
+            }
+
+        }
+    );
+
+
+    /* =========================================================
+       IMAGE PREVIEW
+    ========================================================= */
+
+    const imageInput =
+        document.getElementById(
+            "profile_image"
+        );
+
+
+    const previewImage =
+        document.getElementById(
+            "previewImage"
+        );
+
+
+    const uploadPlaceholder =
+        document.getElementById(
+            "uploadPlaceholder"
+        );
+
+
+    const uploadFileName =
+        document.getElementById(
+            "uploadFileName"
+        );
+
+
+    const uploadBox =
+        document.getElementById(
+            "uploadBox"
+        );
+
+
+    function previewSelectedImage(file) {
+
+        if (!file) {
+            return;
+        }
+
+
+        const allowedTypes = [
+
+            "image/jpeg",
+            "image/jpg",
+            "image/png",
+            "image/webp"
+
+        ];
+
+
+        if (
+            !allowedTypes.includes(
+                file.type
+            )
+        ) {
+
+            uploadFileName.textContent =
+                "Please select a JPG, JPEG, PNG or WebP image.";
+
+            uploadFileName.style.color =
+                "#d93025";
+
+            imageInput.value = "";
+
+            return;
+
+        }
+
+
+        const maxSize =
+            5 * 1024 * 1024;
+
+
+        if (file.size > maxSize) {
+
+            uploadFileName.textContent =
+                "Image must be smaller than 5 MB.";
+
+            uploadFileName.style.color =
+                "#d93025";
+
+            imageInput.value = "";
+
+            return;
+
+        }
+
+
+        uploadFileName.textContent =
+            "Selected: " + file.name;
+
+
+        uploadFileName.style.color =
+            "#168a45";
+
+
+        const reader =
+            new FileReader();
+
+
+        reader.onload =
+            function (event) {
+
+                previewImage.src =
+                    event.target.result;
+
+
+                previewImage.style.display =
+                    "block";
+
+
+                uploadPlaceholder.style.display =
+                    "none";
+
+            };
+
+
+        reader.readAsDataURL(file);
+
+    }
+
+
+    imageInput.addEventListener(
+        "change",
+        function () {
+
+            const file =
+                this.files &&
+                this.files[0];
+
+
+            if (file) {
+
+                previewSelectedImage(
+                    file
+                );
+
+            }
+
+        }
+    );
+
+
+    /* =========================================================
+       DRAG & DROP
+    ========================================================= */
+
+    uploadBox.addEventListener(
+        "dragover",
+        function (event) {
+
+            event.preventDefault();
+
+            uploadBox.classList.add(
+                "dragover"
+            );
+
+        }
+    );
+
+
+    uploadBox.addEventListener(
+        "dragleave",
+        function () {
+
+            uploadBox.classList.remove(
+                "dragover"
+            );
+
+        }
+    );
+
+
+    uploadBox.addEventListener(
+        "drop",
+        function (event) {
+
+            event.preventDefault();
+
+            uploadBox.classList.remove(
+                "dragover"
+            );
+
+
+            const files =
+                event.dataTransfer.files;
+
+
+            if (
+                !files ||
+                !files.length
+            ) {
+                return;
+            }
+
+
+            try {
+
+                const dataTransfer =
+                    new DataTransfer();
+
+
+                dataTransfer.items.add(
+                    files[0]
+                );
+
+
+                imageInput.files =
+                    dataTransfer.files;
+
+
+                previewSelectedImage(
+                    files[0]
+                );
+
+            } catch (error) {
+
+                console.log(
+                    "Drag and drop is not supported.",
+                    error
+                );
+
+            }
+
+        }
+    );
+
+
+    /* =========================================================
+       SAVE BUTTON
+    ========================================================= */
+
+    const profileForm =
+        document.getElementById(
+            "profileForm"
+        );
+
+
+    const saveButton =
+        document.getElementById(
+            "saveButton"
+        );
+
+
+    const saveText =
+        document.getElementById(
+            "saveText"
+        );
+
+
+    profileForm.addEventListener(
+        "submit",
+        function (event) {
+
+            const name =
+                document.getElementById(
+                    "name"
+                ).value.trim();
+
+
+            const email =
+                document.getElementById(
+                    "email"
+                ).value.trim();
+
+
+            if (name.length < 2) {
+
+                event.preventDefault();
+
+                document.getElementById(
+                    "name"
+                ).focus();
+
+                return;
+
+            }
+
+
+            if (!email) {
+
+                event.preventDefault();
+
+                document.getElementById(
+                    "email"
+                ).focus();
+
+                return;
+
+            }
+
+
+            saveButton.disabled =
+                true;
+
+
+            saveButton.classList.add(
+                "loading"
+            );
+
+
+            saveText.textContent =
+                "Saving...";
+
+        }
+    );
+
+
+    /* =========================================================
+       AUTO-HIDE FLASH
+    ========================================================= */
+
+    setTimeout(
+        function () {
+
+            document
+                .querySelectorAll(
+                    ".flash-message"
+                )
+                .forEach(
+                    function (message) {
+
+                        message.style.transition =
+                            "opacity .35s ease, transform .35s ease";
+
+
+                        message.style.opacity =
+                            "0";
+
+
+                        message.style.transform =
+                            "translateY(-5px)";
+
+
+                        setTimeout(
+                            function () {
+
+                                message.remove();
+
+                            },
+                            400
+                        );
+
+                    }
+                );
+
+        },
+        5000
+    );
+
+</script>
+
+
+</body>
+
+</html>

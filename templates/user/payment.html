@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment - SmartCart</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            height: 70px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.18);
+        }
+
+        .logo {
+            color: white;
+            text-decoration: none;
+            font-size: 23px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .logo i {
+            font-size: 22px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0.95;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            transform: translateY(-1px);
+        }
+
+        /* ================= MAIN ================= */
+
+        .page-wrapper {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 0 20px 60px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* ================= PAYMENT CARD ================= */
+
+        .payment-card {
+            background: white;
+            max-width: 620px;
+            margin: 0 auto;
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid #e8edf5;
+            box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+            text-align: center;
+        }
+
+        .payment-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #eff6ff;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 29px;
+        }
+
+        .payment-card h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .payment-description {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        /* ================= AMOUNT ================= */
+
+        .amount-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .amount-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 7px;
+        }
+
+        .amount {
+            font-size: 30px;
+            font-weight: 800;
+            color: #2563eb;
+        }
+
+        /* ================= PAY BUTTON ================= */
+
+        .pay-button {
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: white;
+            font-family: "Inter", sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
+            transition: 0.2s;
+        }
+
+        .pay-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.30);
+        }
+
+        .pay-button:active {
+            transform: translateY(0);
+        }
+
+        .pay-button.loading {
+            opacity: 0.75;
+            cursor: wait;
+        }
+
+        /* ================= SECURITY INFO ================= */
+
+        .secure-payment {
+            margin-top: 22px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .secure-payment i {
+            color: #16a34a;
+        }
+
+        /* ================= PAYMENT METHODS ================= */
+
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .payment-method {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 7px 12px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                height: auto;
+                min-height: 65px;
+                padding: 14px 20px;
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                gap: 17px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .page-wrapper {
+                margin: 32px auto;
+                padding: 0 15px 45px;
+            }
+
+            .page-header h1 {
+                font-size: 24px;
+            }
+
+            .payment-card {
+                padding: 27px 20px;
+                border-radius: 16px;
+            }
+
+            .amount {
+                font-size: 27px;
+            }
+        }
+
+        @media (max-width: 400px) {
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .nav-links {
+                gap: 11px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .payment-card {
+                padding: 24px 16px;
+            }
+
+            .payment-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <a href="/user-dashboard" class="logo">
+        <i class="fa-solid fa-cart-shopping"></i>
+        SmartCart
+    </a>
+
+    <div class="nav-links">
+
+        <a href="/user-dashboard">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </a>
+
+        <a href="/user/products">
+            <i class="fa-solid fa-box-open"></i>
+            Products
+        </a>
+
+        <a href="/user/cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+            Cart
+        </a>
+
+        <a href="/user-logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="page-wrapper">
+
+    <div class="page-header">
+
+        <h1>Complete Your Payment</h1>
+
+        <p>
+            Securely complete your SmartCart order using Razorpay.
+        </p>
+
+    </div>
+
+
+    <div class="payment-card">
+
+        <div class="payment-icon">
+            <i class="fa-solid fa-credit-card"></i>
+        </div>
+
+        <h2>Order Payment</h2>
+
+        <p class="payment-description">
+            You're almost done! Review your total amount and proceed
+            securely to Razorpay to complete your payment.
+        </p>
+
+
+        <!-- ================= AMOUNT ================= -->
+
+        <div class="amount-box">
+
+            <span class="amount-label">
+                Total Amount
+            </span>
+
+            <div class="amount">
+                ₹{{ amount }}
+            </div>
+
+        </div>
+
+
+        <!-- ================= PAY BUTTON ================= -->
+
+        <button id="rzp-button" class="pay-button">
+
+            <i class="fa-solid fa-lock"></i>
+
+            Pay ₹{{ amount }} Securely
+
+        </button>
+
+
+        <!-- ================= SECURITY ================= -->
+
+        <div class="secure-payment">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            Secure payment powered by Razorpay
+
+        </div>
+
+
+        <div class="payment-methods">
+
+            <span class="payment-method">
+                UPI
+            </span>
+
+            <span class="payment-method">
+                Cards
+            </span>
+
+            <span class="payment-method">
+                Net Banking
+            </span>
+
+            <span class="payment-method">
+                Wallets
+            </span>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+    © 2026 SmartCart. All rights reserved.
+</footer>
+
+
+<!-- Razorpay Checkout Script -->
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+
+<script>
+
+var options = {
+
+    "key": "{{ key_id }}",
+
+    "amount": "{{ amount * 100 }}",
+
+    "currency": "INR",
+
+    "name": "SmartCart",
+
+    "description": "Order Payment",
+
+    "order_id": "{{ order_id }}",
+
+    "handler": function(response) {
+
+        // Build form and send payment details
+        // to the existing Flask verification route.
+
+        var form = document.createElement("form");
+
+        form.method = "POST";
+
+        form.action = "/verify-payment";
+
+
+        var fields = {
+
+            razorpay_payment_id: response.razorpay_payment_id,
+
+            razorpay_order_id: response.razorpay_order_id,
+
+            razorpay_signature: response.razorpay_signature
+
+        };
+
+
+        for (var name in fields) {
+
+            var input = document.createElement("input");
+
+            input.type = "hidden";
+
+            input.name = name;
+
+            input.value = fields[name];
+
+            form.appendChild(input);
+
+        }
+
+
+        document.body.appendChild(form);
+
+        form.submit();
+
+    },
+
+
+    "prefill": {
+
+        // User information can be added here later
+        // if your Flask backend provides it.
+
+    }
+
+};
+
+
+var rzp = new Razorpay(options);
+
+
+document.getElementById("rzp-button").onclick = function(e) {
+
+    e.preventDefault();
+
+    var button = document.getElementById("rzp-button");
+
+    button.classList.add("loading");
+
+    button.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Opening Payment...';
+
+    rzp.open();
+
+    // Restore button if Razorpay checkout is closed
+    setTimeout(function() {
+
+        button.classList.remove("loading");
+
+        button.innerHTML =
+            '<i class="fa-solid fa-lock"></i> Pay ₹{{ amount }} Securely';
+
+    }, 1500);
+
+};
+
+</script>
+
+</body>
+</html>

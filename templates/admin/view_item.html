@@ -1,0 +1,2485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Product Details | SmartCart Admin</title>
+
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <style>
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            font-family: "Inter", sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f7faff 0%,
+                    #eef4ff 55%,
+                    #f8faff 100%
+                );
+
+            color: #172033;
+
+            min-height: 100vh;
+        }
+
+
+        a {
+            text-decoration: none;
+        }
+
+
+        button {
+            font-family: inherit;
+        }
+
+
+        /* =========================================================
+           NAVBAR
+        ========================================================= */
+
+        .navbar {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            width: 100%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #4338ca
+                );
+
+            box-shadow:
+                0 8px 24px
+                rgba(
+                    37,
+                    99,
+                    235,
+                    0.18
+                );
+        }
+
+
+        .nav-container {
+
+            width:
+                min(
+                    1240px,
+                    calc(100% - 32px)
+                );
+
+            min-height: 72px;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+
+        /* BRAND */
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            color: white;
+
+            font-size: 21px;
+
+            font-weight: 800;
+
+            letter-spacing: -0.5px;
+
+            white-space: nowrap;
+        }
+
+
+        .brand-icon {
+
+            width: 42px;
+
+            height: 42px;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.14
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.22
+                );
+
+            font-size: 17px;
+        }
+
+
+        /* NAV LINKS */
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+        }
+
+
+        .nav-link {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.92
+                );
+
+            padding:
+                10px 13px;
+
+            border-radius: 10px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease;
+        }
+
+
+        .nav-link:hover {
+
+            color: white;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.13
+                );
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        .logout-link {
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.1
+                );
+        }
+
+
+        /* MOBILE BUTTON */
+
+        .menu-btn {
+
+            display: none;
+
+            border: none;
+
+            width: 42px;
+
+            height: 42px;
+
+            border-radius: 10px;
+
+            color: white;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.12
+                );
+
+            font-size: 18px;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================================================
+           PAGE WRAPPER
+        ========================================================= */
+
+        .page-wrapper {
+
+            width:
+                min(
+                    1180px,
+                    calc(100% - 32px)
+                );
+
+            margin: auto;
+
+            padding:
+                30px 0 50px;
+        }
+
+
+        /* =========================================================
+           BREADCRUMB
+        ========================================================= */
+
+        .breadcrumb {
+
+            display: flex;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap: 8px;
+
+            margin-bottom: 20px;
+
+            font-size: 12px;
+
+            color: #718096;
+        }
+
+
+        .breadcrumb a {
+
+            color: #2563eb;
+
+            font-weight: 600;
+        }
+
+
+        .breadcrumb a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        .breadcrumb i {
+
+            color: #a0aec0;
+
+            font-size: 9px;
+        }
+
+
+        /* =========================================================
+           PAGE HEADER
+        ========================================================= */
+
+        .page-header {
+
+            display: flex;
+
+            align-items: flex-end;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            margin-bottom: 24px;
+        }
+
+
+        .page-title h1 {
+
+            font-size:
+                clamp(
+                    25px,
+                    4vw,
+                    34px
+                );
+
+            line-height: 1.15;
+
+            letter-spacing: -0.8px;
+
+            color: #111827;
+
+            margin-bottom: 7px;
+        }
+
+
+        .page-title p {
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        .product-id-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            padding:
+                9px 13px;
+
+            border-radius: 999px;
+
+            background: #eff6ff;
+
+            border:
+                1px solid #dbeafe;
+
+            color: #1d4ed8;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+        }
+
+
+        /* =========================================================
+           FLASH MESSAGES
+        ========================================================= */
+
+        .flash-container {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .flash {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding:
+                13px 15px;
+
+            border-radius: 11px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+        }
+
+
+        .flash.success {
+
+            background: #ecfdf5;
+
+            color: #065f46;
+
+            border:
+                1px solid #a7f3d0;
+        }
+
+
+        .flash.danger {
+
+            background: #fef2f2;
+
+            color: #991b1b;
+
+            border:
+                1px solid #fecaca;
+        }
+
+
+        .flash.warning {
+
+            background: #fffbeb;
+
+            color: #92400e;
+
+            border:
+                1px solid #fde68a;
+        }
+
+
+        /* =========================================================
+           MAIN PRODUCT LAYOUT
+        ========================================================= */
+
+        .product-layout {
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(
+                    0,
+                    0.95fr
+                )
+                minmax(
+                    0,
+                    1.05fr
+                );
+
+            gap: 25px;
+
+            align-items: stretch;
+        }
+
+
+        /* =========================================================
+           PRODUCT IMAGE CARD
+        ========================================================= */
+
+        .image-card {
+
+            background: white;
+
+            border:
+                1px solid #e3e9f2;
+
+            border-radius: 20px;
+
+            padding: 20px;
+
+            box-shadow:
+                0 12px 35px
+                rgba(
+                    15,
+                    23,
+                    42,
+                    0.06
+                );
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+
+        .image-card-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 10px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .image-card-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            font-size: 14px;
+
+            font-weight: 800;
+
+            color: #1e293b;
+        }
+
+
+        .image-card-title i {
+
+            color: #2563eb;
+        }
+
+
+        .image-status {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            padding:
+                5px 9px;
+
+            border-radius: 999px;
+
+            background: #ecfdf5;
+
+            border:
+                1px solid #a7f3d0;
+
+            color: #047857;
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+        }
+
+
+        .image-wrapper {
+
+            flex: 1;
+
+            min-height: 420px;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f8fafc,
+                    #f1f5f9
+                );
+
+            border:
+                1px solid #e6ebf2;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            overflow: hidden;
+
+            position: relative;
+        }
+
+
+        .image-wrapper::after {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            box-shadow:
+                inset 0 0 35px
+                rgba(
+                    15,
+                    23,
+                    42,
+                    0.03
+                );
+        }
+
+
+        .product-image {
+
+            width: 100%;
+
+            height: 100%;
+
+            max-height: 430px;
+
+            object-fit: contain;
+
+            padding: 24px;
+
+            display: block;
+        }
+
+
+        .no-image {
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            color: #94a3b8;
+
+            font-size: 13px;
+        }
+
+
+        .no-image i {
+
+            font-size: 40px;
+
+            color: #cbd5e1;
+        }
+
+
+        .image-footer {
+
+            padding-top: 14px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+        }
+
+
+        .image-file-name {
+
+            font-size: 11px;
+
+            color: #718096;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+            white-space: nowrap;
+
+            max-width: 70%;
+        }
+
+
+        .image-file-name strong {
+
+            color: #334155;
+        }
+
+
+        /* =========================================================
+           DETAILS CARD
+        ========================================================= */
+
+        .details-card {
+
+            background: white;
+
+            border:
+                1px solid #e3e9f2;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 12px 35px
+                rgba(
+                    15,
+                    23,
+                    42,
+                    0.06
+                );
+
+            overflow: hidden;
+        }
+
+
+        .details-header {
+
+            padding:
+                23px 24px;
+
+            border-bottom:
+                1px solid #edf1f6;
+        }
+
+
+        .details-header-top {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            justify-content: space-between;
+
+            gap: 15px;
+        }
+
+
+        .details-label {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            color: #2563eb;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.7px;
+
+            margin-bottom: 9px;
+        }
+
+
+        .product-name {
+
+            font-size:
+                clamp(
+                    24px,
+                    3vw,
+                    34px
+                );
+
+            color: #0f172a;
+
+            line-height: 1.2;
+
+            letter-spacing: -0.8px;
+
+            margin-bottom: 9px;
+        }
+
+
+        .product-category {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            padding:
+                6px 10px;
+
+            background: #f1f5ff;
+
+            border:
+                1px solid #dbe5ff;
+
+            border-radius: 999px;
+
+            color: #4338ca;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+
+        .price-box {
+
+            flex-shrink: 0;
+
+            text-align: right;
+        }
+
+
+        .price-label {
+
+            color: #94a3b8;
+
+            font-size: 10px;
+
+            margin-bottom: 3px;
+        }
+
+
+        .price {
+
+            color: #2563eb;
+
+            font-size: 27px;
+
+            font-weight: 800;
+
+            letter-spacing: -0.7px;
+
+            white-space: nowrap;
+        }
+
+
+        .details-body {
+
+            padding: 23px 24px;
+        }
+
+
+        /* =========================================================
+           DESCRIPTION
+        ========================================================= */
+
+        .section-block {
+
+            margin-bottom: 24px;
+        }
+
+
+        .section-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            color: #1e293b;
+
+            font-size: 14px;
+
+            font-weight: 800;
+
+            margin-bottom: 10px;
+        }
+
+
+        .section-title i {
+
+            color: #4338ca;
+        }
+
+
+        .description {
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+
+            background: #f8fafc;
+
+            border:
+                1px solid #e6ebf2;
+
+            border-radius: 12px;
+
+            padding: 14px 15px;
+
+            white-space: pre-line;
+        }
+
+
+        /* =========================================================
+           INFORMATION GRID
+        ========================================================= */
+
+        .info-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    2,
+                    minmax(
+                        0,
+                        1fr
+                    )
+                );
+
+            gap: 12px;
+
+            margin-bottom: 24px;
+        }
+
+
+        .info-box {
+
+            border:
+                1px solid #e4eaf2;
+
+            border-radius: 12px;
+
+            padding: 14px;
+
+            background: #ffffff;
+        }
+
+
+        .info-label {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            color: #94a3b8;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.4px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .info-label i {
+
+            color: #64748b;
+
+            font-size: 10px;
+        }
+
+
+        .info-value {
+
+            color: #172033;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            word-break: break-word;
+        }
+
+
+        /* =========================================================
+           PRODUCT STATUS
+        ========================================================= */
+
+        .status-box {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            padding:
+                14px 15px;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eff6ff,
+                    #eef2ff
+                );
+
+            border:
+                1px solid #dbeafe;
+
+            margin-bottom: 23px;
+        }
+
+
+        .status-left {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+
+        .status-icon {
+
+            width: 38px;
+
+            height: 38px;
+
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: white;
+
+            color: #2563eb;
+
+            box-shadow:
+                0 4px 12px
+                rgba(
+                    37,
+                    99,
+                    235,
+                    0.08
+                );
+        }
+
+
+        .status-text strong {
+
+            display: block;
+
+            color: #1e3a8a;
+
+            font-size: 12px;
+
+            margin-bottom: 2px;
+        }
+
+
+        .status-text span {
+
+            color: #64748b;
+
+            font-size: 10px;
+        }
+
+
+        .status-badge {
+
+            padding:
+                6px 10px;
+
+            border-radius: 999px;
+
+            background: #dcfce7;
+
+            border:
+                1px solid #bbf7d0;
+
+            color: #166534;
+
+            font-size: 10px;
+
+            font-weight: 800;
+        }
+
+
+        /* =========================================================
+           ACTIONS
+        ========================================================= */
+
+        .actions {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding-top: 3px;
+        }
+
+
+        .btn {
+
+            min-height: 43px;
+
+            padding:
+                0 16px;
+
+            border-radius: 10px;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+
+            border: 1px solid transparent;
+        }
+
+
+        .btn:hover {
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        .btn-primary {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #4338ca
+                );
+
+            color: white;
+
+            box-shadow:
+                0 7px 18px
+                rgba(
+                    37,
+                    99,
+                    235,
+                    0.18
+                );
+        }
+
+
+        .btn-primary:hover {
+
+            box-shadow:
+                0 10px 22px
+                rgba(
+                    37,
+                    99,
+                    235,
+                    0.25
+                );
+        }
+
+
+        .btn-secondary {
+
+            background: #f1f5f9;
+
+            border:
+                1px solid #dce4ed;
+
+            color: #475569;
+        }
+
+
+        .btn-secondary:hover {
+
+            background: #e8eef5;
+        }
+
+
+        .btn-warning {
+
+            background: #fff7ed;
+
+            border:
+                1px solid #fed7aa;
+
+            color: #c2410c;
+        }
+
+
+        .btn-warning:hover {
+
+            background: #ffedd5;
+        }
+
+
+        /* =========================================================
+           QUICK INFO FOOTER
+        ========================================================= */
+
+        .bottom-strip {
+
+            margin-top: 20px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    3,
+                    minmax(
+                        0,
+                        1fr
+                    )
+                );
+
+            gap: 13px;
+        }
+
+
+        .bottom-card {
+
+            background: white;
+
+            border:
+                1px solid #e3e9f2;
+
+            border-radius: 14px;
+
+            padding: 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+        }
+
+
+        .bottom-icon {
+
+            width: 38px;
+
+            height: 38px;
+
+            flex-shrink: 0;
+
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+        }
+
+
+        .bottom-card h4 {
+
+            font-size: 11px;
+
+            color: #172033;
+
+            margin-bottom: 3px;
+        }
+
+
+        .bottom-card p {
+
+            font-size: 9px;
+
+            line-height: 1.5;
+
+            color: #7b8798;
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        .footer {
+
+            margin-top: 15px;
+
+            background: #0f172a;
+
+            color: #94a3b8;
+
+            padding:
+                25px 20px;
+
+            text-align: center;
+
+            font-size: 11px;
+        }
+
+
+        .footer strong {
+
+            color: white;
+        }
+
+
+        /* =========================================================
+           MOBILE NAVIGATION
+        ========================================================= */
+
+        @media (max-width: 850px) {
+
+            .nav-container {
+
+                width:
+                    calc(100% - 20px);
+            }
+
+
+            .menu-btn {
+
+                display: flex;
+
+                align-items: center;
+
+                justify-content: center;
+
+                margin-left: auto;
+            }
+
+
+            .nav-links {
+
+                position: absolute;
+
+                top: 72px;
+
+                left: 10px;
+
+                right: 10px;
+
+                display: none;
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+                gap: 4px;
+
+                padding: 10px;
+
+                border-radius: 14px;
+
+                background:
+                    linear-gradient(
+                        135deg,
+                        #2563eb,
+                        #4338ca
+                    );
+
+                box-shadow:
+                    0 18px 35px
+                    rgba(
+                        15,
+                        23,
+                        42,
+                        0.2
+                    );
+            }
+
+
+            .nav-links.active {
+
+                display: flex;
+            }
+
+
+            .nav-link {
+
+                width: 100%;
+            }
+
+        }
+
+
+        /* =========================================================
+           TABLET
+        ========================================================= */
+
+        @media (max-width: 950px) {
+
+            .product-layout {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .image-wrapper {
+
+                min-height: 390px;
+            }
+
+
+            .product-image {
+
+                max-height: 400px;
+            }
+
+        }
+
+
+        /* =========================================================
+           MOBILE
+        ========================================================= */
+
+        @media (max-width: 600px) {
+
+            .page-wrapper {
+
+                width:
+                    calc(100% - 20px);
+
+                padding-top: 22px;
+            }
+
+
+            .page-header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 10px;
+            }
+
+
+            .image-card,
+            .details-card {
+
+                border-radius: 16px;
+            }
+
+
+            .image-card {
+
+                padding: 15px;
+            }
+
+
+            .image-wrapper {
+
+                min-height: 300px;
+            }
+
+
+            .product-image {
+
+                height: 300px;
+
+                padding: 15px;
+            }
+
+
+            .details-header {
+
+                padding:
+                    19px;
+            }
+
+
+            .details-body {
+
+                padding:
+                    19px;
+            }
+
+
+            .details-header-top {
+
+                flex-direction: column;
+            }
+
+
+            .price-box {
+
+                text-align: left;
+            }
+
+
+            .price {
+
+                font-size: 25px;
+            }
+
+
+            .info-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .bottom-strip {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .actions {
+
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+
+            .btn {
+
+                width: 100%;
+            }
+
+
+            .status-box {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+
+            .status-badge {
+
+                align-self: flex-start;
+            }
+
+        }
+
+
+        /* =========================================================
+           SMALL MOBILE
+        ========================================================= */
+
+        @media (max-width: 380px) {
+
+            .brand {
+
+                font-size: 18px;
+            }
+
+
+            .brand-icon {
+
+                width: 38px;
+
+                height: 38px;
+            }
+
+
+            .product-name {
+
+                font-size: 23px;
+            }
+
+
+            .image-wrapper {
+
+                min-height: 270px;
+            }
+
+
+            .product-image {
+
+                height: 270px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         NAVBAR
+    ========================================================== -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+
+            <!-- BRAND -->
+
+            <a
+                href="/admin-dashboard"
+                class="brand"
+            >
+
+                <span class="brand-icon">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                </span>
+
+
+                <span>
+                    SmartCart
+                </span>
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <nav
+                class="nav-links"
+                id="navLinks"
+            >
+
+
+                <a
+                    href="/admin-dashboard"
+                    class="nav-link"
+                >
+
+                    <i class="fa-solid fa-house"></i>
+
+                    Dashboard
+
+                </a>
+
+
+                <a
+                    href="/admin/add-item"
+                    class="nav-link"
+                >
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Product
+
+                </a>
+
+
+                <a
+                    href="/admin/item-list"
+                    class="nav-link"
+                >
+
+                    <i class="fa-solid fa-box"></i>
+
+                    Products
+
+                </a>
+
+
+                <a
+                    href="/admin/profile"
+                    class="nav-link"
+                >
+
+                    <i class="fa-solid fa-user"></i>
+
+                    Profile
+
+                </a>
+
+
+                <a
+                    href="{{ url_for('admin_logout') }}"
+                    class="nav-link logout-link"
+                >
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    Logout
+
+                </a>
+
+
+            </nav>
+
+
+            <!-- MOBILE MENU -->
+
+            <button
+                type="button"
+                class="menu-btn"
+                id="menuBtn"
+                aria-label="Open navigation"
+            >
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         MAIN
+    ========================================================== -->
+
+    <main class="page-wrapper">
+
+
+        <!-- BREADCRUMB -->
+
+        <div class="breadcrumb">
+
+            <a href="/admin-dashboard">
+                Dashboard
+            </a>
+
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+
+            <a href="/admin/item-list">
+                Products
+            </a>
+
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+
+            <span>
+                Product Details
+            </span>
+
+        </div>
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+
+            <div class="page-title">
+
+                <h1>
+                    Product Details
+                </h1>
+
+
+                <p>
+                    View complete information about this SmartCart product.
+                </p>
+
+            </div>
+
+
+            <div class="product-id-badge">
+
+                <i class="fa-solid fa-hashtag"></i>
+
+                Product {{ product.product_id }}
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             FLASH MESSAGES
+        ====================================================== -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                <div class="flash-container">
+
+                    {% for category, message in messages %}
+
+                        <div class="flash {{ category }}">
+
+                            {% if category == 'success' %}
+
+                                <i class="fa-solid fa-circle-check"></i>
+
+                            {% elif category == 'danger' %}
+
+                                <i class="fa-solid fa-circle-exclamation"></i>
+
+                            {% else %}
+
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                            {% endif %}
+
+
+                            <span>
+                                {{ message }}
+                            </span>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- =====================================================
+             PRODUCT LAYOUT
+        ====================================================== -->
+
+        <section class="product-layout">
+
+
+            <!-- =================================================
+                 IMAGE
+            ================================================== -->
+
+            <div class="image-card">
+
+
+                <div class="image-card-header">
+
+
+                    <div class="image-card-title">
+
+                        <i class="fa-solid fa-image"></i>
+
+                        Product Image
+
+                    </div>
+
+
+                    {% if product.image %}
+
+                        <span class="image-status">
+
+                            <i class="fa-solid fa-check"></i>
+
+                            Available
+
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="image-wrapper">
+
+
+                    {% if product.image %}
+
+                        <img
+                            src="/static/uploads/product_images/{{ product.image }}"
+                            alt="{{ product.name }}"
+                            class="product-image"
+                        >
+
+                    {% else %}
+
+                        <div class="no-image">
+
+                            <i class="fa-regular fa-image"></i>
+
+                            <span>
+                                No product image available
+                            </span>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="image-footer">
+
+
+                    <div class="image-file-name">
+
+                        <strong>
+                            File:
+                        </strong>
+
+
+                        {% if product.image %}
+                            {{ product.image }}
+                        {% else %}
+                            No image
+                        {% endif %}
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 DETAILS
+            ================================================== -->
+
+            <div class="details-card">
+
+
+                <!-- DETAILS HEADER -->
+
+                <div class="details-header">
+
+
+                    <div class="details-header-top">
+
+
+                        <div>
+
+                            <div class="details-label">
+
+                                <i class="fa-solid fa-box-open"></i>
+
+                                SmartCart Product
+
+                            </div>
+
+
+                            <h2 class="product-name">
+
+                                {{ product.name }}
+
+                            </h2>
+
+
+                            <span class="product-category">
+
+                                <i class="fa-solid fa-layer-group"></i>
+
+                                {{ product.category }}
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="price-box">
+
+                            <div class="price-label">
+                                Selling Price
+                            </div>
+
+
+                            <div class="price">
+
+                                ₹{{ product.price }}
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- DETAILS BODY -->
+
+                <div class="details-body">
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="section-block">
+
+
+                        <div class="section-title">
+
+                            <i class="fa-solid fa-align-left"></i>
+
+                            Description
+
+                        </div>
+
+
+                        <div class="description">
+
+                            {{ product.description }}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- INFORMATION -->
+
+                    <div class="section-block">
+
+
+                        <div class="section-title">
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+                            Product Information
+
+                        </div>
+
+
+                        <div class="info-grid">
+
+
+                            <!-- PRODUCT ID -->
+
+                            <div class="info-box">
+
+                                <div class="info-label">
+
+                                    <i class="fa-solid fa-hashtag"></i>
+
+                                    Product ID
+
+                                </div>
+
+
+                                <div class="info-value">
+
+                                    #{{ product.product_id }}
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- CATEGORY -->
+
+                            <div class="info-box">
+
+                                <div class="info-label">
+
+                                    <i class="fa-solid fa-layer-group"></i>
+
+                                    Category
+
+                                </div>
+
+
+                                <div class="info-value">
+
+                                    {{ product.category }}
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- PRICE -->
+
+                            <div class="info-box">
+
+                                <div class="info-label">
+
+                                    <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                                    Price
+
+                                </div>
+
+
+                                <div class="info-value">
+
+                                    ₹{{ product.price }}
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- IMAGE -->
+
+                            <div class="info-box">
+
+                                <div class="info-label">
+
+                                    <i class="fa-solid fa-image"></i>
+
+                                    Image
+
+                                </div>
+
+
+                                <div class="info-value">
+
+                                    {% if product.image %}
+                                        Uploaded
+                                    {% else %}
+                                        Not Available
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PRODUCT STATUS -->
+
+                    <div class="status-box">
+
+
+                        <div class="status-left">
+
+
+                            <div class="status-icon">
+
+                                <i class="fa-solid fa-circle-check"></i>
+
+                            </div>
+
+
+                            <div class="status-text">
+
+                                <strong>
+                                    Product Available
+                                </strong>
+
+
+                                <span>
+                                    This product is currently stored in SmartCart.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <span class="status-badge">
+
+                            Active Product
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="actions">
+
+
+                        <a
+                            href="/admin/update-item/{{ product.product_id }}"
+                            class="btn btn-primary"
+                        >
+
+                            <i class="fa-solid fa-pen-to-square"></i>
+
+                            Update Product
+
+                        </a>
+
+
+                        <a
+                            href="/admin/item-list"
+                            class="btn btn-secondary"
+                        >
+
+                            <i class="fa-solid fa-arrow-left"></i>
+
+                            Back to Products
+
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             BOTTOM INFORMATION
+        ====================================================== -->
+
+        <section class="bottom-strip">
+
+
+            <div class="bottom-card">
+
+
+                <div class="bottom-icon">
+
+                    <i class="fa-solid fa-box"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h4>
+                        Product Management
+                    </h4>
+
+
+                    <p>
+                        Manage this product from your admin panel.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="bottom-card">
+
+
+                <div class="bottom-icon">
+
+                    <i class="fa-solid fa-pen-to-square"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h4>
+                        Easy Editing
+                    </h4>
+
+
+                    <p>
+                        Update product details or replace its image.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="bottom-card">
+
+
+                <div class="bottom-icon">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h4>
+                        SmartCart Admin
+                    </h4>
+
+
+                    <p>
+                        Product information is available to authorized admins.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+
+    <footer class="footer">
+
+        <strong>
+            SmartCart
+        </strong>
+
+        &nbsp; • &nbsp;
+
+        Admin Product Management
+
+        <br><br>
+
+        © 2026 SmartCart. All rights reserved.
+
+    </footer>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================== -->
+
+    <script>
+
+        /* =========================================================
+           MOBILE MENU
+        ========================================================= */
+
+        const menuBtn =
+            document.getElementById("menuBtn");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+
+        if (menuBtn && navLinks) {
+
+            menuBtn.addEventListener(
+                "click",
+                function () {
+
+                    navLinks.classList.toggle(
+                        "active"
+                    );
+
+
+                    const icon =
+                        menuBtn.querySelector("i");
+
+
+                    if (
+                        navLinks.classList.contains(
+                            "active"
+                        )
+                    ) {
+
+                        icon.classList.remove(
+                            "fa-bars"
+                        );
+
+                        icon.classList.add(
+                            "fa-xmark"
+                        );
+
+                    } else {
+
+                        icon.classList.remove(
+                            "fa-xmark"
+                        );
+
+                        icon.classList.add(
+                            "fa-bars"
+                        );
+
+                    }
+
+                }
+            );
+
+
+            /* Close mobile menu after clicking */
+
+            navLinks
+                .querySelectorAll("a")
+                .forEach(
+                    function (link) {
+
+                        link.addEventListener(
+                            "click",
+                            function () {
+
+                                navLinks.classList.remove(
+                                    "active"
+                                );
+
+
+                                const icon =
+                                    menuBtn.querySelector(
+                                        "i"
+                                    );
+
+
+                                icon.classList.remove(
+                                    "fa-xmark"
+                                );
+
+                                icon.classList.add(
+                                    "fa-bars"
+                                );
+
+                            }
+                        );
+
+                    }
+                );
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

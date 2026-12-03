@@ -1,0 +1,457 @@
+<!--<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Successful</title>
+</head>
+<body>
+
+<h2 style="color:green;">Payment Successful!</h2>
+
+<p>Payment ID: {{ payment_id }}</p>
+<p>Order ID: {{ order_id }}</p>
+
+<a href="/user/products">Continue Shopping</a>
+
+</body>
+</html>
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Successful - SmartCart</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            height: 70px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.18);
+        }
+
+        .logo {
+            color: white;
+            text-decoration: none;
+            font-size: 23px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .logo i {
+            font-size: 22px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0.95;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            transform: translateY(-1px);
+        }
+
+        /* ================= MAIN ================= */
+
+        .page-wrapper {
+            max-width: 850px;
+            margin: 55px auto;
+            padding: 0 20px 60px;
+        }
+
+        .success-card {
+            background: white;
+            max-width: 620px;
+            margin: 0 auto;
+            padding: 42px 38px;
+            border-radius: 20px;
+            border: 1px solid #e8edf5;
+            box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+            text-align: center;
+        }
+
+        /* ================= SUCCESS ICON ================= */
+
+        .success-icon {
+            width: 82px;
+            height: 82px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            background: #ecfdf5;
+            color: #16a34a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .success-card h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #15803d;
+            margin-bottom: 10px;
+        }
+
+        .success-message {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* ================= PAYMENT DETAILS ================= */
+
+        .details-box {
+            text-align: left;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
+
+        .details-header {
+            padding: 15px 18px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .details-header i {
+            color: #2563eb;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 15px 18px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .detail-value {
+            color: #0f172a;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: right;
+            word-break: break-all;
+        }
+
+        /* ================= STATUS ================= */
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #dcfce7;
+            color: #15803d;
+            border-radius: 20px;
+            padding: 6px 11px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* ================= BUTTON ================= */
+
+        .continue-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
+            transition: 0.2s;
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.30);
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                height: auto;
+                min-height: 65px;
+                padding: 14px 20px;
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                gap: 17px;
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .page-wrapper {
+                margin: 32px auto;
+                padding: 0 15px 45px;
+            }
+
+            .success-card {
+                padding: 30px 20px;
+                border-radius: 16px;
+            }
+
+            .success-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 33px;
+            }
+
+            .success-card h1 {
+                font-size: 24px;
+            }
+
+            .detail-row {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .detail-value {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 400px) {
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .nav-links {
+                gap: 11px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .success-card {
+                padding: 27px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <a href="/user-dashboard" class="logo">
+        <i class="fa-solid fa-cart-shopping"></i>
+        SmartCart
+    </a>
+
+    <div class="nav-links">
+
+        <a href="/user-dashboard">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </a>
+
+        <a href="/user/products">
+            <i class="fa-solid fa-box-open"></i>
+            Products
+        </a>
+
+        <a href="/user/cart">
+            <i class="fa-solid fa-cart-shopping"></i>
+            Cart
+        </a>
+
+        <a href="/user-logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="page-wrapper">
+
+    <div class="success-card">
+
+        <!-- Success Icon -->
+
+        <div class="success-icon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+
+        <!-- Success Message -->
+
+        <h1>Payment Successful!</h1>
+
+        <p class="success-message">
+            Your payment has been successfully processed.
+            Thank you for shopping with SmartCart.
+        </p>
+
+
+        <!-- Payment Details -->
+
+        <div class="details-box">
+
+            <div class="details-header">
+                <i class="fa-solid fa-receipt"></i>
+                Payment Details
+            </div>
+
+
+            <div class="detail-row">
+
+                <span class="detail-label">
+                    Payment Status
+                </span>
+
+                <span class="status">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Successful
+                </span>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <span class="detail-label">
+                    Payment ID
+                </span>
+
+                <span class="detail-value">
+                    {{ payment_id }}
+                </span>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <span class="detail-label">
+                    Order ID
+                </span>
+
+                <span class="detail-value">
+                    {{ order_id }}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Continue Shopping -->
+
+        <a href="/user/products" class="continue-btn">
+
+            <i class="fa-solid fa-bag-shopping"></i>
+
+            Continue Shopping
+
+        </a>
+
+    </div>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+    © 2026 SmartCart. All rights reserved.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartCart | Your Cart</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            height: 70px;
+
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            color: white;
+
+            box-shadow: 0 4px 18px rgba(37, 99, 235, 0.18);
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            color: white;
+            text-decoration: none;
+
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 11px;
+
+            background: rgba(255,255,255,0.18);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+
+            padding: 10px 14px;
+
+            border-radius: 9px;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.25s;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .cart-link {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .cart-count {
+            min-width: 20px;
+            height: 20px;
+
+            padding: 0 5px;
+
+            border-radius: 20px;
+
+            background: white;
+            color: #2563eb;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* ================= MAIN ================= */
+
+        .container {
+            max-width: 1200px;
+
+            margin: auto;
+
+            padding: 35px 20px 60px;
+        }
+
+        /* ================= PAGE HEADER ================= */
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+            font-weight: 800;
+
+            margin-bottom: 7px;
+        }
+
+        .page-header p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* ================= FLASH ================= */
+
+        .flash-container {
+            margin-bottom: 18px;
+        }
+
+        .flash-message {
+            background: #ecfdf5;
+
+            color: #047857;
+
+            border: 1px solid #a7f3d0;
+
+            padding: 13px 16px;
+
+            border-radius: 10px;
+
+            margin-bottom: 10px;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+        }
+
+        /* ================= CART LAYOUT ================= */
+
+        .cart-layout {
+            display: grid;
+
+            grid-template-columns: 1fr 330px;
+
+            gap: 22px;
+
+            align-items: start;
+        }
+
+        /* ================= CART CARD ================= */
+
+        .cart-card {
+            background: white;
+
+            border: 1px solid #e8ebf2;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .cart-card-header {
+            padding: 20px 22px;
+
+            border-bottom: 1px solid #edf0f4;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+        .cart-card-header h2 {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .cart-card-header span {
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        /* ================= CART ITEM ================= */
+
+        .cart-item {
+            display: grid;
+
+            grid-template-columns: 105px 1fr auto;
+
+            gap: 18px;
+
+            padding: 20px 22px;
+
+            border-bottom: 1px solid #edf0f4;
+
+            align-items: center;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        /* ================= IMAGE ================= */
+
+        .product-image {
+            width: 105px;
+            height: 105px;
+
+            background: #f8fafc;
+
+            border-radius: 13px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 10px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+        }
+
+        /* ================= PRODUCT INFO ================= */
+
+        .product-info h3 {
+            font-size: 15px;
+
+            font-weight: 700;
+
+            margin-bottom: 6px;
+
+            line-height: 1.4;
+        }
+
+        .product-price {
+            color: #2563eb;
+
+            font-size: 14px;
+
+            font-weight: 800;
+
+            margin-bottom: 12px;
+        }
+
+        .product-category {
+            color: #9ca3af;
+
+            font-size: 11px;
+
+            margin-bottom: 10px;
+        }
+
+        /* ================= QUANTITY ================= */
+
+        .quantity-section {
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+        }
+
+        .quantity-label {
+            color: #6b7280;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            margin-right: 4px;
+        }
+
+        .quantity-control {
+            display: flex;
+
+            align-items: center;
+
+            border: 1px solid #dfe3eb;
+
+            border-radius: 8px;
+
+            overflow: hidden;
+
+            height: 34px;
+        }
+
+        .quantity-btn {
+            width: 32px;
+            height: 34px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: #f8fafc;
+
+            color: #2563eb;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+            transition: 0.2s;
+        }
+
+        .quantity-btn:hover {
+            background: #eff6ff;
+        }
+
+        .quantity-number {
+            min-width: 35px;
+
+            text-align: center;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            color: #374151;
+        }
+
+        /* ================= ITEM TOTAL ================= */
+
+        .item-total {
+            text-align: right;
+
+            min-width: 110px;
+        }
+
+        .item-total-label {
+            color: #9ca3af;
+
+            font-size: 10px;
+
+            display: block;
+
+            margin-bottom: 5px;
+        }
+
+        .item-total-price {
+            font-size: 17px;
+
+            font-weight: 800;
+
+            color: #172033;
+
+            display: block;
+
+            margin-bottom: 9px;
+        }
+
+        .remove-btn {
+            color: #dc2626;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            text-decoration: none;
+
+            transition: 0.2s;
+        }
+
+        .remove-btn:hover {
+            text-decoration: underline;
+        }
+
+        /* ================= ORDER SUMMARY ================= */
+
+        .summary-card {
+            background: white;
+
+            border: 1px solid #e8ebf2;
+
+            border-radius: 18px;
+
+            padding: 23px;
+
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+
+            position: sticky;
+
+            top: 90px;
+        }
+
+        .summary-card h2 {
+            font-size: 18px;
+
+            font-weight: 800;
+
+            margin-bottom: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 14px;
+
+            font-size: 13px;
+        }
+
+        .summary-row span:first-child {
+            color: #6b7280;
+        }
+
+        .summary-row span:last-child {
+            font-weight: 600;
+        }
+
+        .summary-divider {
+            height: 1px;
+
+            background: #e9edf3;
+
+            margin: 18px 0;
+        }
+
+        .grand-total {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 20px;
+        }
+
+        .grand-total span:first-child {
+            font-size: 15px;
+
+            font-weight: 700;
+        }
+
+        .grand-total span:last-child {
+            font-size: 22px;
+
+            font-weight: 800;
+
+            color: #2563eb;
+        }
+
+        /* ================= CHECKOUT / ADDRESS ================= */
+
+        .address-btn {
+            width: 100%;
+
+            height: 47px;
+
+            border-radius: 10px;
+
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+
+            color: white;
+
+            text-decoration: none;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            transition: 0.25s;
+
+            margin-bottom: 10px;
+        }
+
+        .address-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow: 0 8px 20px rgba(37,99,235,0.20);
+        }
+
+        .continue-btn {
+            width: 100%;
+
+            height: 44px;
+
+            border-radius: 9px;
+
+            background: #f8fafc;
+
+            border: 1px solid #e2e5eb;
+
+            color: #374151;
+
+            text-decoration: none;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 7px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            transition: 0.2s;
+        }
+
+        .continue-btn:hover {
+            background: #f1f5f9;
+        }
+
+        .secure-note {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 6px;
+
+            color: #6b7280;
+
+            font-size: 10px;
+
+            margin-top: 16px;
+        }
+
+        .secure-note i {
+            color: #059669;
+        }
+
+        /* ================= EMPTY CART ================= */
+
+        .empty-cart {
+            background: white;
+
+            border: 1px solid #e8ebf2;
+
+            border-radius: 20px;
+
+            padding: 75px 25px;
+
+            text-align: center;
+
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .empty-cart-icon {
+            width: 80px;
+            height: 80px;
+
+            margin: 0 auto 20px;
+
+            border-radius: 50%;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 31px;
+        }
+
+        .empty-cart h2 {
+            font-size: 21px;
+
+            margin-bottom: 8px;
+        }
+
+        .empty-cart p {
+            color: #6b7280;
+
+            font-size: 13px;
+
+            margin-bottom: 23px;
+        }
+
+        .shop-btn {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 12px 20px;
+
+            border-radius: 9px;
+
+            background: #2563eb;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            transition: 0.2s;
+        }
+
+        .shop-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            text-align: center;
+
+            padding: 25px 20px;
+
+            border-top: 1px solid #e5e7eb;
+
+            color: #6b7280;
+
+            font-size: 12px;
+
+            background: white;
+
+            margin-top: 20px;
+        }
+
+        /* ================= TABLET ================= */
+
+        @media (max-width: 900px) {
+
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-card {
+                position: static;
+            }
+
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 650px) {
+
+            .navbar {
+                height: auto;
+
+                min-height: 65px;
+
+                padding: 12px 18px;
+            }
+
+            .brand {
+                font-size: 20px;
+            }
+
+            .brand-icon {
+                width: 34px;
+                height: 34px;
+            }
+
+            .nav-links {
+                gap: 2px;
+            }
+
+            .nav-link {
+                padding: 8px;
+
+                font-size: 0;
+            }
+
+            .nav-link i {
+                font-size: 16px;
+            }
+
+            .container {
+                padding: 25px 14px 45px;
+            }
+
+            .page-header h1 {
+                font-size: 25px;
+            }
+
+            .cart-item {
+                grid-template-columns: 80px 1fr;
+
+                gap: 14px;
+
+                padding: 17px;
+            }
+
+            .product-image {
+                width: 80px;
+                height: 80px;
+            }
+
+            .item-total {
+                grid-column: 2;
+
+                text-align: left;
+
+                min-width: 0;
+
+                margin-top: -3px;
+            }
+
+            .item-total-label {
+                display: inline;
+
+                margin-right: 5px;
+            }
+
+            .item-total-price {
+                display: inline;
+
+                font-size: 15px;
+
+                margin-right: 10px;
+            }
+
+            .quantity-section {
+                flex-wrap: wrap;
+            }
+
+            .cart-card-header {
+                padding: 17px;
+            }
+
+        }
+
+        @media (max-width: 400px) {
+
+            .product-info h3 {
+                font-size: 13px;
+            }
+
+            .product-price {
+                font-size: 13px;
+            }
+
+            .quantity-label {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+
+    <a href="/user-dashboard" class="brand">
+
+        <span class="brand-icon">
+            <i class="fa-solid fa-cart-shopping"></i>
+        </span>
+
+        SmartCart
+
+    </a>
+
+
+    <div class="nav-links">
+
+
+        <a href="/user-dashboard"
+           class="nav-link"
+           title="Dashboard">
+
+            <i class="fa-solid fa-house"></i>
+
+            <span>Dashboard</span>
+
+        </a>
+
+
+        <a href="/user/products"
+           class="nav-link"
+           title="Products">
+
+            <i class="fa-solid fa-store"></i>
+
+            <span>Products</span>
+
+        </a>
+
+
+        <a href="/user/cart"
+           class="nav-link cart-link"
+           title="Cart">
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            <span>Cart</span>
+
+            <span class="cart-count">
+
+                {{ cart|length if cart else 0 }}
+
+            </span>
+
+        </a>
+
+
+        <a href="/user-logout"
+           class="nav-link"
+           title="Logout">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            <span>Logout</span>
+
+        </a>
+
+
+    </div>
+
+
+</nav>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="container">
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>Your Cart</h1>
+
+            <p>
+                Review your selected products before continuing.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FLASH MESSAGES ================= -->
+
+    <div class="flash-container">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="flash-message">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+    </div>
+
+
+    <!-- ================= EMPTY CART ================= -->
+
+    {% if not cart %}
+
+
+        <div class="empty-cart">
+
+
+            <div class="empty-cart-icon">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+            </div>
+
+
+            <h2>
+
+                Your cart is empty
+
+            </h2>
+
+
+            <p>
+
+                You haven't added any products to your cart yet.
+
+            </p>
+
+
+            <a
+                href="/user/products"
+                class="shop-btn"
+            >
+
+                <i class="fa-solid fa-store"></i>
+
+                Start Shopping
+
+            </a>
+
+
+        </div>
+
+
+    {% else %}
+
+
+        <!-- ================= CART LAYOUT ================= -->
+
+        <div class="cart-layout">
+
+
+            <!-- ================= CART ITEMS ================= -->
+
+            <div class="cart-card">
+
+
+                <div class="cart-card-header">
+
+                    <h2>
+
+                        Shopping Cart
+
+                    </h2>
+
+                    <span>
+
+                        {{ cart|length }} item(s)
+
+                    </span>
+
+                </div>
+
+
+                {% for pid, item in cart.items() %}
+
+
+                    <div class="cart-item">
+
+
+                        <!-- IMAGE -->
+
+                        <div class="product-image">
+
+                            <img
+                                src="/static/uploads/product_images/{{ item.image }}"
+                                alt="{{ item.name }}"
+                            >
+
+                        </div>
+
+
+                        <!-- PRODUCT INFORMATION -->
+
+                        <div class="product-info">
+
+
+                            <h3>
+
+                                {{ item.name }}
+
+                            </h3>
+
+
+                            <div class="product-category">
+
+                                <i class="fa-solid fa-tag"></i>
+
+                                Product
+
+                            </div>
+
+
+                            <div class="product-price">
+
+                                ₹{{ item.price }}
+
+                            </div>
+
+
+                            <!-- QUANTITY -->
+
+                            <div class="quantity-section">
+
+                                <span class="quantity-label">
+
+                                    Quantity
+
+                                </span>
+
+
+                                <div class="quantity-control">
+
+
+                                    <a
+                                        href="/user/cart/decrease/{{ pid }}"
+                                        class="quantity-btn"
+                                        title="Decrease quantity"
+                                    >
+
+                                        <i class="fa-solid fa-minus"></i>
+
+                                    </a>
+
+
+                                    <span class="quantity-number">
+
+                                        {{ item.quantity }}
+
+                                    </span>
+
+
+                                    <a
+                                        href="/user/cart/increase/{{ pid }}"
+                                        class="quantity-btn"
+                                        title="Increase quantity"
+                                    >
+
+                                        <i class="fa-solid fa-plus"></i>
+
+                                    </a>
+
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <!-- TOTAL -->
+
+                        <div class="item-total">
+
+
+                            <span class="item-total-label">
+
+                                Item Total
+
+                            </span>
+
+
+                            <span class="item-total-price">
+
+                                ₹{{ item.price * item.quantity }}
+
+                            </span>
+
+
+                            <a
+                                href="/user/cart/remove/{{ pid }}"
+                                class="remove-btn"
+                            >
+
+                                <i class="fa-solid fa-trash"></i>
+
+                                Remove
+
+                            </a>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+            <!-- ================= SUMMARY ================= -->
+
+            <div class="summary-card">
+
+
+                <h2>
+
+                    Order Summary
+
+                </h2>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Subtotal
+                    </span>
+
+                    <span>
+                        ₹{{ grand_total }}
+                    </span>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Delivery
+                    </span>
+
+                    <span>
+                        Calculated at checkout
+                    </span>
+
+                </div>
+
+
+                <div class="summary-divider"></div>
+
+
+                <div class="grand-total">
+
+                    <span>
+                        Grand Total
+                    </span>
+
+                    <span>
+                        ₹{{ grand_total }}
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="/user/address"
+                    class="address-btn"
+                >
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    Add Address
+
+                </a>
+
+
+                <a
+                    href="/user/products"
+                    class="continue-btn"
+                >
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Continue Shopping
+
+                </a>
+
+
+                <div class="secure-note">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Secure shopping with SmartCart
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    {% endif %}
+
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    © 2026 SmartCart. All rights reserved.
+
+</footer>
+
+
+</body>
+
+</html>

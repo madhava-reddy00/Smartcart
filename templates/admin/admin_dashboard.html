@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | SmartCart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        .navbar {
+            height: 68px;
+
+            background: #ffffff;
+
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 30px;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            box-shadow:
+                0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        /* Brand */
+
+        .brand {
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            margin-right: auto;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #4f46e5
+                );
+
+            color: white;
+
+            font-size: 14px;
+            font-weight: 800;
+
+            box-shadow:
+                0 5px 12px rgba(37, 99, 235, 0.18);
+        }
+
+        .brand-text h2 {
+            margin: 0;
+
+            font-size: 18px;
+            font-weight: 750;
+
+            color: #111827;
+        }
+
+        .brand-text span {
+            color: #2563eb;
+        }
+
+        .brand-text p {
+            margin-top: 1px;
+
+            font-size: 9px;
+
+            color: #9ca3af;
+
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        /* Navigation */
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+
+            gap: 5px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+
+            gap: 6px;
+
+            padding: 9px 11px;
+
+            border-radius: 7px;
+
+            color: #4b5563;
+
+            text-decoration: none;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            transition:
+                background 0.2s ease,
+                color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        /* Logout */
+
+        .logout {
+            margin-left: 10px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 9px 14px;
+
+            border-radius: 7px;
+
+            background: #fef2f2;
+
+            color: #dc2626;
+
+            text-decoration: none;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            transition: 0.2s ease;
+        }
+
+        .logout:hover {
+            background: #fee2e2;
+        }
+
+        /* Mobile menu button */
+
+        .menu-btn {
+            display: none;
+
+            border: none;
+
+            background: #f1f5f9;
+
+            color: #374151;
+
+            width: 38px;
+            height: 38px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-size: 19px;
+        }
+
+        /* =========================
+           MAIN CONTAINER
+        ========================== */
+
+        .container {
+            max-width: 1250px;
+
+            margin: 0 auto;
+
+            padding: 30px;
+        }
+
+        /* =========================
+           PAGE HEADER
+        ========================== */
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+
+            margin-bottom: 22px;
+        }
+
+        .page-header h1 {
+            margin: 0;
+
+            font-size: 26px;
+            font-weight: 750;
+
+            color: #111827;
+
+            letter-spacing: -0.5px;
+        }
+
+        .page-header p {
+            margin-top: 5px;
+
+            color: #6b7280;
+
+            font-size: 13px;
+        }
+
+        .date-badge {
+            padding: 7px 11px;
+
+            background: #ffffff;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 7px;
+
+            color: #6b7280;
+
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* =========================
+           WELCOME CARD
+        ========================== */
+
+        .welcome {
+            position: relative;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #4f46e5
+                );
+
+            color: white;
+
+            border-radius: 15px;
+
+            padding: 25px 28px;
+
+            margin-bottom: 25px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 10px 25px rgba(37, 99, 235, 0.15);
+        }
+
+        .welcome::after {
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+            height: 180px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.08);
+
+            right: -55px;
+            top: -75px;
+        }
+
+        .welcome::before {
+            content: "";
+
+            position: absolute;
+
+            width: 100px;
+            height: 100px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.06);
+
+            right: 100px;
+            bottom: -60px;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-label {
+            display: inline-block;
+
+            margin-bottom: 7px;
+
+            padding: 4px 8px;
+
+            border-radius: 20px;
+
+            background: rgba(255, 255, 255, 0.14);
+
+            font-size: 9px;
+
+            font-weight: 700;
+
+            letter-spacing: 0.8px;
+
+            text-transform: uppercase;
+        }
+
+        .welcome h2 {
+            margin: 0 0 6px;
+
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .welcome p {
+            margin: 3px 0;
+
+            color: rgba(255, 255, 255, 0.86);
+
+            font-size: 12px;
+        }
+
+        .welcome-email {
+            margin-top: 9px !important;
+
+            color: rgba(255, 255, 255, 0.72) !important;
+
+            font-size: 11px !important;
+        }
+
+        /* =========================
+           QUICK ACTIONS
+        ========================== */
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 12px;
+        }
+
+        .section-header h3 {
+            color: #111827;
+
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .section-header span {
+            color: #9ca3af;
+
+            font-size: 10px;
+        }
+
+        .cards {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+
+            gap: 16px;
+
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: #ffffff;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 12px;
+
+            padding: 19px;
+
+            min-height: 145px;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+
+            border-color: #dbeafe;
+
+            box-shadow:
+                0 10px 25px rgba(15, 23, 42, 0.07);
+        }
+
+        .card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.card-link:hover {
+    transform: translateY(-3px);
+    border-color: #bfdbfe;
+    box-shadow:
+        0 10px 25px rgba(15, 23, 42, 0.09);
+}
+
+.card-link h3 {
+    color: #111827;
+}
+
+.card-link p {
+    color: #6b7280;
+}
+
+.card-link .card-action {
+    color: #2563eb;
+}
+
+        .card-icon {
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 9px;
+
+            margin-bottom: 14px;
+
+            font-size: 17px;
+        }
+
+        .profile-icon {
+            background: #eef2ff;
+        }
+
+        .product-icon {
+            background: #eff6ff;
+        }
+
+        .order-icon {
+            background: #ecfdf3;
+        }
+
+        .user-icon {
+            background: #fff7ed;
+        }
+
+        .card h3 {
+            margin-bottom: 5px;
+
+            color: #111827;
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #6b7280;
+
+            font-size: 10px;
+
+            line-height: 1.5;
+        }
+
+        /* =========================
+           ACTION LINKS
+        ========================== */
+
+        .card-action {
+            display: inline-flex;
+
+            align-items: center;
+
+            margin-top: 12px;
+
+            color: #2563eb;
+
+            text-decoration: none;
+
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .card-action:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================
+           ADMIN INFORMATION
+        ========================== */
+
+        .info-section {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 16px;
+        }
+
+        .info-card {
+            background: #ffffff;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 12px;
+
+            padding: 20px;
+        }
+
+        .info-card h3 {
+            margin-bottom: 15px;
+
+            color: #111827;
+
+            font-size: 14px;
+        }
+
+        .info-row {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 9px 0;
+
+            border-bottom: 1px solid #f1f5f9;
+
+            font-size: 11px;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #6b7280;
+        }
+
+        .info-value {
+            color: #111827;
+
+            font-weight: 600;
+
+            text-align: right;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        .footer {
+            text-align: center;
+
+            padding: 25px 0 10px;
+
+            color: #9ca3af;
+
+            font-size: 10px;
+        }
+
+        /* =========================
+           TABLET
+        ========================== */
+
+        @media (max-width: 1000px) {
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .nav-link {
+                padding: 8px;
+            }
+
+            .nav-link span {
+                display: none;
+            }
+
+            .cards {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+            .info-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                height: 62px;
+
+                padding: 0 15px;
+            }
+
+            .brand-text p {
+                display: none;
+            }
+
+            .brand-text h2 {
+                font-size: 16px;
+            }
+
+            .brand-logo {
+                width: 36px;
+                height: 36px;
+
+                font-size: 12px;
+            }
+
+            .menu-btn {
+                display: flex;
+
+                align-items: center;
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+
+                position: absolute;
+
+                top: 62px;
+                left: 10px;
+                right: 10px;
+
+                padding: 10px;
+
+                background: #ffffff;
+
+                border: 1px solid #e5e7eb;
+
+                border-radius: 10px;
+
+                box-shadow:
+                    0 12px 25px rgba(15, 23, 42, 0.10);
+
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-link {
+                display: flex;
+
+                justify-content: flex-start;
+
+                padding: 11px;
+
+                font-size: 12px;
+            }
+
+            .nav-link span {
+                display: inline;
+            }
+
+            .logout {
+                margin: 3px 0 0;
+
+                justify-content: center;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+
+            .page-header {
+                align-items: flex-start;
+
+                flex-direction: column;
+
+                gap: 10px;
+            }
+
+            .page-header h1 {
+                font-size: 23px;
+            }
+
+            .welcome {
+                padding: 21px;
+
+                border-radius: 13px;
+            }
+
+            .welcome h2 {
+                font-size: 20px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+
+                gap: 12px;
+            }
+
+            .card {
+                min-height: auto;
+            }
+
+            .info-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =========================
+           SMALL MOBILE
+        ========================== */
+
+        @media (max-width: 380px) {
+
+            .brand-text h2 {
+                font-size: 15px;
+            }
+
+            .container {
+                padding: 17px 12px;
+            }
+
+            .welcome {
+                padding: 18px;
+            }
+
+            .welcome h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================== -->
+
+<header class="navbar">
+
+
+    <!-- BRAND -->
+
+    <div class="brand">
+
+        <div class="brand-logo">
+            SC
+        </div>
+
+        <div class="brand-text">
+
+            <h2>
+                Smart<span>Cart</span>
+            </h2>
+
+            <p>
+                Administrator Panel
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- DESKTOP / MOBILE NAV -->
+
+    <nav class="nav-links" id="navLinks">
+
+        <a
+            href="/admin/add-item"
+            class="nav-link"
+        >
+            <span>➕</span>
+            <span>Add Product</span>
+        </a>
+
+
+        <a
+            href="/admin/item-list"
+            class="nav-link"
+        >
+            <span>📦</span>
+            <span>Products</span>
+        </a>
+
+
+        <a
+            href="/admin/profile"
+            class="nav-link"
+        >
+            <span>👤</span>
+            <span>Profile</span>
+        </a>
+
+
+        <a
+            href="{{ url_for('admin_logout') }}"
+            class="logout"
+        >
+            <span>↪</span>
+            <span>Logout</span>
+        </a>
+
+    </nav>
+
+
+    <!-- MOBILE MENU -->
+
+    <button
+        type="button"
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Open navigation menu"
+    >
+        ☰
+    </button>
+
+
+</header>
+
+
+
+<!-- =========================
+     MAIN
+========================== -->
+
+<main class="container">
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>
+                Admin Dashboard
+            </h1>
+
+            <p>
+                Manage your SmartCart platform from one place.
+            </p>
+
+        </div>
+
+        <div class="date-badge">
+            SmartCart Admin
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         WELCOME
+    ========================== -->
+
+    <section class="welcome">
+
+        <div class="welcome-content">
+
+            <span class="welcome-label">
+                Administrator
+            </span>
+
+            <h2>
+                Welcome, {{ admin_name }}!
+            </h2>
+
+            <p>
+                You are successfully logged in to the
+                SmartCart administration panel.
+            </p>
+
+            <p class="welcome-email">
+                {{ admin_email }}
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         QUICK ACTIONS
+    ========================== -->
+
+    <div class="section-header">
+
+        <h3>
+            Quick Actions
+        </h3>
+
+        <span>
+            Manage your store
+        </span>
+
+    </div>
+
+
+    <section class="cards">
+
+
+        <!-- PROFILE -->
+
+        <div class="card">
+
+            <div class="card-icon profile-icon">
+                👤
+            </div>
+
+            <h3>
+                Admin Profile
+            </h3>
+
+            <p>
+                Manage your administrator account
+                and profile information.
+            </p>
+
+            <a
+                href="/admin/profile"
+                class="card-action"
+            >
+                Manage Profile →
+            </a>
+
+        </div>
+
+
+        <!-- PRODUCTS -->
+
+        <div class="card">
+
+            <div class="card-icon product-icon">
+                📦
+            </div>
+
+            <h3>
+                Products
+            </h3>
+
+            <p>
+                Add, view and manage SmartCart
+                products.
+            </p>
+
+            <a
+                href="/admin/item-list"
+                class="card-action"
+            >
+                Manage Products →
+            </a>
+
+        </div>
+
+
+        <!-- ORDERS -->
+
+        <!-- ORDERS -->
+
+        <a href="/admin/orders" class="card card-link">
+
+            <div class="card-icon order-icon">
+                🛒
+            </div>
+
+            <h3>
+                Orders
+            </h3>
+
+            <p>
+                View and manage customer
+                orders and purchases.
+            </p>
+
+            <span class="card-action">
+                Manage Orders →
+            </span>
+
+        </a>
+
+
+        <!-- USERS -->
+
+        <div class="card">
+
+            <div class="card-icon user-icon">
+                👥
+            </div>
+
+            <h3>
+                Users
+            </h3>
+
+            <p>
+                Manage registered SmartCart
+                customers.
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         ADMIN INFORMATION
+    ========================== -->
+
+    <section class="info-section">
+
+
+        <!-- ACCOUNT INFORMATION -->
+
+        <div class="info-card">
+
+            <h3>
+                Account Information
+            </h3>
+
+            <div class="info-row">
+
+                <span class="info-label">
+                    Administrator
+                </span>
+
+                <span class="info-value">
+                    {{ admin_name }}
+                </span>
+
+            </div>
+
+            <div class="info-row">
+
+                <span class="info-label">
+                    Email
+                </span>
+
+                <span class="info-value">
+                    {{ admin_email }}
+                </span>
+
+            </div>
+
+            <div class="info-row">
+
+                <span class="info-label">
+                    Account Type
+                </span>
+
+                <span class="info-value">
+                    Administrator
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- STORE MANAGEMENT -->
+
+        <div class="info-card">
+
+            <h3>
+                Store Management
+            </h3>
+
+            <div class="info-row">
+
+                <span class="info-label">
+                    Product Management
+                </span>
+
+                <a
+                    href="/admin/item-list"
+                    class="card-action"
+                >
+                    View Products →
+                </a>
+
+            </div>
+
+            <div class="info-row">
+
+                <span class="info-label">
+                    Add New Product
+                </span>
+
+                <a
+                    href="/admin/add-item"
+                    class="card-action"
+                >
+                    Add Product →
+                </a>
+
+            </div>
+
+            <div class="info-row">
+
+                <span class="info-label">
+                    Admin Profile
+                </span>
+
+                <a
+                    href="/admin/profile"
+                    class="card-action"
+                >
+                    Open Profile →
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        SmartCart Admin Panel
+
+    </div>
+
+
+</main>
+
+
+
+<!-- =========================
+     MOBILE MENU SCRIPT
+========================== -->
+
+<script>
+
+    const menuBtn =
+        document.getElementById("menuBtn");
+
+    const navLinks =
+        document.getElementById("navLinks");
+
+
+    menuBtn.addEventListener("click", function () {
+
+        navLinks.classList.toggle("active");
+
+    });
+
+
+    /*
+       Close menu when clicking
+       outside the navigation.
+    */
+
+    document.addEventListener("click", function (event) {
+
+        if (
+            !navLinks.contains(event.target) &&
+            !menuBtn.contains(event.target)
+        ) {
+
+            navLinks.classList.remove("active");
+
+        }
+
+    });
+
+</script>
+
+
+</body>
+</html>

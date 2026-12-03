@@ -1,0 +1,2497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Update Product | SmartCart Admin</title>
+
+    <!-- Google Font -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <style>
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            font-family: "Inter", sans-serif;
+            background:
+                linear-gradient(
+                    135deg,
+                    #f8fbff 0%,
+                    #eef4ff 50%,
+                    #f8faff 100%
+                );
+            color: #172033;
+            min-height: 100vh;
+        }
+
+
+        a {
+            text-decoration: none;
+        }
+
+
+        button,
+        input,
+        textarea {
+            font-family: inherit;
+        }
+
+
+        /* =========================================================
+           NAVBAR
+        ========================================================= */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            width: 100%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #4338ca
+                );
+
+            box-shadow:
+                0 8px 24px rgba(37, 99, 235, 0.18);
+        }
+
+
+        .nav-container {
+            width: min(1200px, calc(100% - 32px));
+            margin: auto;
+
+            min-height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+
+        /* BRAND */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            color: #ffffff;
+
+            font-weight: 800;
+            font-size: 21px;
+
+            white-space: nowrap;
+        }
+
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(255, 255, 255, 0.14);
+
+            border: 1px solid rgba(255, 255, 255, 0.22);
+
+            border-radius: 12px;
+
+            font-size: 18px;
+
+            backdrop-filter: blur(8px);
+        }
+
+
+        .brand-text {
+            letter-spacing: -0.4px;
+        }
+
+
+        /* NAV LINKS */
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            color: rgba(255, 255, 255, 0.92);
+
+            padding: 10px 14px;
+
+            border-radius: 10px;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease;
+        }
+
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+
+            transform: translateY(-1px);
+        }
+
+
+        .logout-link {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+
+        .logout-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+
+        /* MOBILE MENU BUTTON */
+
+        .menu-btn {
+            display: none;
+
+            border: 0;
+            background: rgba(255, 255, 255, 0.12);
+
+            width: 42px;
+            height: 42px;
+
+            border-radius: 10px;
+
+            color: #ffffff;
+
+            cursor: pointer;
+
+            font-size: 20px;
+        }
+
+
+        /* =========================================================
+           PAGE WRAPPER
+        ========================================================= */
+
+        .page-wrapper {
+            width: min(1180px, calc(100% - 32px));
+
+            margin: 0 auto;
+
+            padding: 32px 0 50px;
+        }
+
+
+        /* =========================================================
+           BREADCRUMB
+        ========================================================= */
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+
+            gap: 8px;
+
+            margin-bottom: 20px;
+
+            font-size: 13px;
+            color: #718096;
+        }
+
+
+        .breadcrumb a {
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+
+        .breadcrumb i {
+            font-size: 10px;
+            color: #a0aec0;
+        }
+
+
+        /* =========================================================
+           PAGE HEADER
+        ========================================================= */
+
+        .page-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+
+            gap: 20px;
+
+            margin-bottom: 26px;
+        }
+
+
+        .page-title-box h1 {
+            font-size: clamp(25px, 4vw, 34px);
+
+            line-height: 1.15;
+
+            letter-spacing: -0.8px;
+
+            color: #111827;
+
+            margin-bottom: 8px;
+        }
+
+
+        .page-title-box p {
+            color: #64748b;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+
+        .page-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 10px 14px;
+
+            border-radius: 999px;
+
+            background: #eff6ff;
+
+            border: 1px solid #dbeafe;
+
+            color: #2563eb;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            white-space: nowrap;
+        }
+
+
+        /* =========================================================
+           FLASH MESSAGES
+        ========================================================= */
+
+        .flash-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .flash-message {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+
+            padding: 14px 16px;
+
+            border-radius: 13px;
+
+            border: 1px solid transparent;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+        }
+
+
+        .flash-message.success {
+            background: #ecfdf5;
+            color: #065f46;
+            border-color: #a7f3d0;
+        }
+
+
+        .flash-message.danger {
+            background: #fef2f2;
+            color: #991b1b;
+            border-color: #fecaca;
+        }
+
+
+        .flash-message.warning {
+            background: #fffbeb;
+            color: #92400e;
+            border-color: #fde68a;
+        }
+
+
+        .flash-icon {
+            flex-shrink: 0;
+
+            width: 22px;
+            height: 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        /* =========================================================
+           MAIN GRID
+        ========================================================= */
+
+        .content-grid {
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1.5fr)
+                minmax(300px, 0.8fr);
+
+            gap: 24px;
+
+            align-items: start;
+        }
+
+
+        /* =========================================================
+           CARD
+        ========================================================= */
+
+        .card {
+            background: #ffffff;
+
+            border: 1px solid #e4eaf3;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 12px 35px rgba(15, 23, 42, 0.07);
+
+            overflow: hidden;
+        }
+
+
+        .card-header {
+            padding: 22px 24px;
+
+            border-bottom: 1px solid #edf1f6;
+        }
+
+
+        .card-header-inner {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+
+        .header-icon {
+            width: 46px;
+            height: 46px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eff6ff,
+                    #eef2ff
+                );
+
+            color: #2563eb;
+
+            font-size: 19px;
+        }
+
+
+        .card-header h2 {
+            font-size: 18px;
+            color: #111827;
+
+            margin-bottom: 4px;
+        }
+
+
+        .card-header p {
+            font-size: 12px;
+            color: #718096;
+        }
+
+
+        .card-body {
+            padding: 24px;
+        }
+
+
+        /* =========================================================
+           FORM
+        ========================================================= */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 12px;
+
+            margin-bottom: 8px;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            color: #334155;
+        }
+
+
+        .required {
+            color: #ef4444;
+        }
+
+
+        .optional {
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+
+        .form-control {
+            width: 100%;
+
+            border: 1px solid #d8e0eb;
+
+            background: #ffffff;
+
+            border-radius: 11px;
+
+            padding: 13px 14px;
+
+            outline: none;
+
+            color: #1e293b;
+
+            font-size: 14px;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+        }
+
+
+        .form-control:hover {
+            border-color: #b9c6d8;
+        }
+
+
+        .form-control:focus {
+            border-color: #4f46e5;
+
+            box-shadow:
+                0 0 0 4px rgba(79, 70, 229, 0.09);
+
+            background: #ffffff;
+        }
+
+
+        textarea.form-control {
+            min-height: 145px;
+
+            resize: vertical;
+
+            line-height: 1.6;
+        }
+
+
+        .input-prefix {
+            position: relative;
+        }
+
+
+        .input-prefix span {
+            position: absolute;
+
+            left: 14px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #64748b;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            pointer-events: none;
+        }
+
+
+        .input-prefix .form-control {
+            padding-left: 32px;
+        }
+
+
+        .field-help {
+            margin-top: 7px;
+
+            font-size: 12px;
+
+            color: #8a97a8;
+
+            line-height: 1.5;
+        }
+
+
+        .counter {
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+
+        /* =========================================================
+           IMAGE UPLOAD
+        ========================================================= */
+
+        .upload-area {
+            position: relative;
+
+            border: 1.5px dashed #b8c5d8;
+
+            border-radius: 15px;
+
+            padding: 18px;
+
+            background: #f8fbff;
+
+            transition:
+                border-color 0.2s ease,
+                background 0.2s ease;
+        }
+
+
+        .upload-area:hover {
+            border-color: #6366f1;
+
+            background: #f5f7ff;
+        }
+
+
+        .upload-label {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+
+            cursor: pointer;
+        }
+
+
+        .upload-icon {
+            width: 46px;
+            height: 46px;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #dbeafe,
+                    #e0e7ff
+                );
+
+            color: #4338ca;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            font-size: 18px;
+        }
+
+
+        .upload-text strong {
+            display: block;
+
+            font-size: 13px;
+
+            color: #334155;
+
+            margin-bottom: 3px;
+        }
+
+
+        .upload-text span {
+            display: block;
+
+            color: #8995a6;
+
+            font-size: 11px;
+        }
+
+
+        .upload-input {
+            position: absolute;
+
+            width: 1px;
+            height: 1px;
+
+            opacity: 0;
+
+            pointer-events: none;
+        }
+
+
+        /* =========================================================
+           CURRENT IMAGE CARD
+        ========================================================= */
+
+        .current-image-container {
+            background: #f8fafc;
+
+            border: 1px solid #e6ebf2;
+
+            border-radius: 15px;
+
+            padding: 16px;
+        }
+
+
+        .image-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 10px;
+
+            margin-bottom: 13px;
+        }
+
+
+        .image-title strong {
+            font-size: 13px;
+            color: #334155;
+        }
+
+
+        .image-badge {
+            padding: 5px 9px;
+
+            border-radius: 999px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            background: #ecfdf5;
+
+            color: #047857;
+
+            border: 1px solid #a7f3d0;
+        }
+
+
+        .current-image-frame {
+            width: 100%;
+
+            min-height: 250px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 13px;
+
+            background: #ffffff;
+
+            border: 1px solid #e7ecf3;
+
+            overflow: hidden;
+        }
+
+
+        .current-image {
+            width: 100%;
+
+            height: 280px;
+
+            object-fit: contain;
+
+            display: block;
+
+            padding: 12px;
+        }
+
+
+        .no-image {
+            min-height: 250px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-direction: column;
+
+            gap: 10px;
+
+            color: #94a3b8;
+
+            font-size: 13px;
+        }
+
+
+        .no-image i {
+            font-size: 32px;
+
+            color: #cbd5e1;
+        }
+
+
+        /* =========================================================
+           NEW IMAGE PREVIEW
+        ========================================================= */
+
+        .preview-box {
+            display: none;
+
+            margin-top: 15px;
+
+            padding: 14px;
+
+            border-radius: 14px;
+
+            background: #f5f7ff;
+
+            border: 1px solid #dfe4ff;
+        }
+
+
+        .preview-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 10px;
+        }
+
+
+        .preview-header strong {
+            font-size: 12px;
+
+            color: #4338ca;
+        }
+
+
+        .preview-file-name {
+            font-size: 11px;
+
+            color: #7c86a2;
+
+            max-width: 55%;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+            white-space: nowrap;
+        }
+
+
+        .preview-frame {
+            width: 100%;
+
+            min-height: 220px;
+
+            background: #ffffff;
+
+            border: 1px solid #e4e8f3;
+
+            border-radius: 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            overflow: hidden;
+        }
+
+
+        .preview-image {
+            width: 100%;
+
+            height: 240px;
+
+            object-fit: contain;
+
+            padding: 10px;
+        }
+
+
+        /* =========================================================
+           ACTIONS
+        ========================================================= */
+
+        .form-actions {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+
+            padding-top: 8px;
+        }
+
+
+        .btn {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            min-height: 44px;
+
+            padding: 11px 18px;
+
+            border-radius: 11px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            border: 1px solid transparent;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+        }
+
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+
+        .btn:disabled {
+            opacity: 0.7;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+
+        .btn-primary {
+            color: #ffffff;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #4338ca
+                );
+
+            box-shadow:
+                0 7px 18px rgba(37, 99, 235, 0.2);
+        }
+
+
+        .btn-primary:hover {
+            box-shadow:
+                0 10px 22px rgba(37, 99, 235, 0.28);
+        }
+
+
+        .btn-secondary {
+            background: #f1f5f9;
+
+            border-color: #d9e1eb;
+
+            color: #475569;
+        }
+
+
+        .btn-secondary:hover {
+            background: #e8eef5;
+        }
+
+
+        .btn-outline {
+            background: #ffffff;
+
+            border-color: #d3dce8;
+
+            color: #334155;
+        }
+
+
+        .btn-outline:hover {
+            background: #f8fafc;
+        }
+
+
+        /* =========================================================
+           SIDEBAR
+        ========================================================= */
+
+        .sidebar-card {
+            padding: 22px;
+        }
+
+
+        .side-section + .side-section {
+            margin-top: 22px;
+
+            padding-top: 20px;
+
+            border-top: 1px solid #edf1f6;
+        }
+
+
+        .side-heading {
+            display: flex;
+            align-items: center;
+
+            gap: 9px;
+
+            color: #1e293b;
+
+            font-size: 14px;
+            font-weight: 800;
+
+            margin-bottom: 13px;
+        }
+
+
+        .side-heading i {
+            color: #4338ca;
+        }
+
+
+        .tip-list {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 11px;
+
+            list-style: none;
+        }
+
+
+        .tip-item {
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 9px;
+
+            font-size: 12px;
+
+            line-height: 1.55;
+
+            color: #67758a;
+        }
+
+
+        .tip-item i {
+            margin-top: 3px;
+
+            color: #10b981;
+
+            font-size: 10px;
+        }
+
+
+        .info-box {
+            padding: 14px;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eff6ff,
+                    #eef2ff
+                );
+
+            border: 1px solid #dbeafe;
+        }
+
+
+        .info-box p {
+            font-size: 12px;
+
+            line-height: 1.65;
+
+            color: #52627a;
+        }
+
+
+        .info-box strong {
+            color: #1e40af;
+        }
+
+
+        /* =========================================================
+           SPINNER
+        ========================================================= */
+
+        .spinner {
+            width: 15px;
+            height: 15px;
+
+            border: 2px solid rgba(255, 255, 255, 0.4);
+
+            border-top-color: #ffffff;
+
+            border-radius: 50%;
+
+            animation: spin 0.7s linear infinite;
+        }
+
+
+        @keyframes spin {
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        .footer {
+            width: min(1180px, calc(100% - 32px));
+
+            margin: 0 auto;
+
+            padding: 0 0 30px;
+
+            text-align: center;
+
+            color: #8793a5;
+
+            font-size: 12px;
+        }
+
+
+        /* =========================================================
+           MOBILE NAVIGATION
+        ========================================================= */
+
+        @media (max-width: 850px) {
+
+            .menu-btn {
+                display: flex;
+
+                align-items: center;
+                justify-content: center;
+            }
+
+
+            .nav-links {
+                position: absolute;
+
+                top: 72px;
+
+                left: 16px;
+                right: 16px;
+
+                display: none;
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+                padding: 12px;
+
+                border-radius: 15px;
+
+                background:
+                    linear-gradient(
+                        135deg,
+                        #2563eb,
+                        #4338ca
+                    );
+
+                box-shadow:
+                    0 18px 36px rgba(15, 23, 42, 0.2);
+            }
+
+
+            .nav-links.active {
+                display: flex;
+            }
+
+
+            .nav-link {
+                justify-content: flex-start;
+
+                width: 100%;
+
+                padding: 12px 14px;
+            }
+
+        }
+
+
+        /* =========================================================
+           TABLET
+        ========================================================= */
+
+        @media (max-width: 980px) {
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-card {
+                order: 2;
+            }
+
+        }
+
+
+        /* =========================================================
+           MOBILE
+        ========================================================= */
+
+        @media (max-width: 620px) {
+
+            .nav-container {
+                width: min(100% - 22px, 1200px);
+            }
+
+
+            .brand-text {
+                font-size: 18px;
+            }
+
+
+            .brand-icon {
+                width: 38px;
+                height: 38px;
+            }
+
+
+            .page-wrapper {
+                width: min(100% - 20px, 1180px);
+
+                padding-top: 22px;
+            }
+
+
+            .page-header {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 12px;
+            }
+
+
+            .page-badge {
+                font-size: 11px;
+
+                padding: 8px 12px;
+            }
+
+
+            .card {
+                border-radius: 16px;
+            }
+
+
+            .card-header {
+                padding: 18px;
+            }
+
+
+            .card-body {
+                padding: 18px;
+            }
+
+
+            .sidebar-card {
+                padding: 18px;
+            }
+
+
+            .current-image-frame {
+                min-height: 210px;
+            }
+
+
+            .current-image {
+                height: 220px;
+            }
+
+
+            .preview-frame {
+                min-height: 190px;
+            }
+
+
+            .preview-image {
+                height: 200px;
+            }
+
+
+            .form-actions {
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+
+            .form-actions .btn {
+                width: 100%;
+            }
+
+        }
+
+
+        /* =========================================================
+           SMALL MOBILE
+        ========================================================= */
+
+        @media (max-width: 380px) {
+
+            .brand-text {
+                font-size: 16px;
+            }
+
+
+            .page-title-box h1 {
+                font-size: 24px;
+            }
+
+
+            .upload-label {
+                align-items: flex-start;
+            }
+
+
+            .upload-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         NAVBAR
+    ========================================================== -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a
+                href="/admin-dashboard"
+                class="brand"
+            >
+
+                <span class="brand-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </span>
+
+                <span class="brand-text">
+                    SmartCart
+                </span>
+
+            </a>
+
+
+            <!-- DESKTOP / MOBILE NAV -->
+
+            <nav
+                class="nav-links"
+                id="navLinks"
+            >
+
+                <a
+                    href="/admin-dashboard"
+                    class="nav-link"
+                >
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+
+                <a
+                    href="/admin/add-item"
+                    class="nav-link"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    Add Product
+                </a>
+
+
+                <a
+                    href="/admin/item-list"
+                    class="nav-link"
+                >
+                    <i class="fa-solid fa-box"></i>
+                    Products
+                </a>
+
+
+                <a
+                    href="/admin/profile"
+                    class="nav-link"
+                >
+                    <i class="fa-solid fa-user"></i>
+                    Profile
+                </a>
+
+
+                <a
+                    href="{{ url_for('admin_logout') }}"
+                    class="nav-link logout-link"
+                >
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+
+            </nav>
+
+
+            <!-- MOBILE MENU BUTTON -->
+
+            <button
+                type="button"
+                class="menu-btn"
+                id="menuBtn"
+                aria-label="Open navigation menu"
+            >
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         MAIN PAGE
+    ========================================================== -->
+
+    <main class="page-wrapper">
+
+
+        <!-- BREADCRUMB -->
+
+        <div class="breadcrumb">
+
+            <a href="/admin-dashboard">
+                Dashboard
+            </a>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+            <a href="/admin/item-list">
+                Products
+            </a>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+            <span>
+                Update Product
+            </span>
+
+        </div>
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <div class="page-title-box">
+
+                <h1>
+                    Update Product
+                </h1>
+
+                <p>
+                    Edit the product information and replace its image when needed.
+                </p>
+
+            </div>
+
+
+            <div class="page-badge">
+
+                <i class="fa-solid fa-pen-to-square"></i>
+
+                Product #{{ product.product_id }}
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             FLASH MESSAGES
+        ====================================================== -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                <div class="flash-container">
+
+                    {% for category, message in messages %}
+
+                        <div class="flash-message {{ category }}">
+
+                            <div class="flash-icon">
+
+                                {% if category == 'success' %}
+
+                                    <i class="fa-solid fa-circle-check"></i>
+
+                                {% elif category == 'danger' %}
+
+                                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                                {% else %}
+
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <div>
+                                {{ message }}
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- =====================================================
+             CONTENT GRID
+        ====================================================== -->
+
+        <div class="content-grid">
+
+
+            <!-- =================================================
+                 LEFT CARD - UPDATE FORM
+            ================================================== -->
+
+            <section class="card">
+
+
+                <div class="card-header">
+
+                    <div class="card-header-inner">
+
+                        <div class="header-icon">
+
+                            <i class="fa-solid fa-box-open"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <h2>
+                                Product Information
+                            </h2>
+
+                            <p>
+                                Update the details of your product.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card-body">
+
+
+                    <!-- ==========================================
+                         UPDATE FORM
+                    =========================================== -->
+
+                    <form
+                        method="POST"
+                        action="/admin/update-item/{{ product.product_id }}"
+                        enctype="multipart/form-data"
+                        id="updateProductForm"
+                    >
+
+
+                        <!-- PRODUCT NAME -->
+
+                        <div class="form-group">
+
+                            <label
+                                class="form-label"
+                                for="name"
+                            >
+
+                                <span>
+                                    Product Name
+                                    <span class="required">*</span>
+                                </span>
+
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                class="form-control"
+                                value="{{ product.name }}"
+                                placeholder="Enter product name"
+                                maxlength="150"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- DESCRIPTION -->
+
+                        <div class="form-group">
+
+                            <label
+                                class="form-label"
+                                for="description"
+                            >
+
+                                <span>
+                                    Description
+                                    <span class="required">*</span>
+                                </span>
+
+
+                                <span class="counter">
+                                    <span id="descriptionCount">0</span>/1000
+                                </span>
+
+                            </label>
+
+
+                            <textarea
+                                id="description"
+                                name="description"
+                                class="form-control"
+                                maxlength="1000"
+                                placeholder="Enter product description"
+                                required
+                            >{{ product.description }}</textarea>
+
+
+                            <div class="field-help">
+
+                                Provide a clear and useful description for customers.
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CATEGORY -->
+
+                        <div class="form-group">
+
+                            <label
+                                class="form-label"
+                                for="category"
+                            >
+
+                                <span>
+                                    Category
+                                    <span class="required">*</span>
+                                </span>
+
+                            </label>
+
+
+                            <input
+                                type="text"
+                                id="category"
+                                name="category"
+                                class="form-control"
+                                value="{{ product.category }}"
+                                placeholder="Example: Electronics"
+                                maxlength="100"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- PRICE -->
+
+                        <div class="form-group">
+
+                            <label
+                                class="form-label"
+                                for="price"
+                            >
+
+                                <span>
+                                    Price
+                                    <span class="required">*</span>
+                                </span>
+
+                            </label>
+
+
+                            <div class="input-prefix">
+
+                                <span>
+                                    ₹
+                                </span>
+
+
+                                <input
+                                    type="number"
+                                    id="price"
+                                    name="price"
+                                    class="form-control"
+                                    value="{{ product.price }}"
+                                    placeholder="0.00"
+                                    min="0"
+                                    step="0.01"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="field-help">
+
+                                Enter the selling price in Indian Rupees.
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CURRENT IMAGE -->
+
+                        <div class="form-group">
+
+                            <label class="form-label">
+
+                                <span>
+                                    Current Product Image
+                                </span>
+
+                                <span class="optional">
+                                    Saved image
+                                </span>
+
+                            </label>
+
+
+                            <div class="current-image-container">
+
+
+                                <div class="image-title">
+
+                                    <strong>
+                                        Current Image
+                                    </strong>
+
+
+                                    {% if product.image %}
+
+                                        <span class="image-badge">
+
+                                            <i class="fa-solid fa-check"></i>
+
+                                            Available
+
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                {% if product.image %}
+
+                                    <div class="current-image-frame">
+
+                                        <img
+                                            src="{{ url_for('static', filename='uploads/product_images/' ~ product.image) }}"
+                                            alt="{{ product.name }}"
+                                            class="current-image"
+                                            id="currentProductImage"
+                                        >
+
+                                    </div>
+
+                                {% else %}
+
+                                    <div class="current-image-frame">
+
+                                        <div class="no-image">
+
+                                            <i class="fa-regular fa-image"></i>
+
+                                            <span>
+                                                No product image available
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- NEW IMAGE -->
+
+                        <div class="form-group">
+
+                            <label
+                                class="form-label"
+                                for="image"
+                            >
+
+                                <span>
+                                    Choose New Image
+                                </span>
+
+                                <span class="optional">
+                                    Optional
+                                </span>
+
+                            </label>
+
+
+                            <div class="upload-area">
+
+
+                                <label
+                                    for="image"
+                                    class="upload-label"
+                                >
+
+                                    <div class="upload-icon">
+
+                                        <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                                    </div>
+
+
+                                    <div class="upload-text">
+
+                                        <strong>
+                                            Select a new product image
+                                        </strong>
+
+                                        <span>
+                                            JPG, JPEG, PNG, GIF or WEBP
+                                        </span>
+
+                                    </div>
+
+                                </label>
+
+
+                                <input
+                                    type="file"
+                                    id="image"
+                                    name="image"
+                                    class="upload-input"
+                                    accept=".jpg,.jpeg,.png,.gif,.webp,image/*"
+                                >
+
+                            </div>
+
+
+                            <div class="field-help">
+
+                                Leave this field empty to keep the current image.
+
+                            </div>
+
+
+                            <!-- NEW IMAGE PREVIEW -->
+
+                            <div
+                                class="preview-box"
+                                id="imagePreviewBox"
+                            >
+
+                                <div class="preview-header">
+
+                                    <strong>
+
+                                        <i class="fa-solid fa-eye"></i>
+
+                                        New Image Preview
+
+                                    </strong>
+
+
+                                    <span
+                                        class="preview-file-name"
+                                        id="previewFileName"
+                                    >
+                                    </span>
+
+                                </div>
+
+
+                                <div class="preview-frame">
+
+                                    <img
+                                        src=""
+                                        alt="New product image preview"
+                                        class="preview-image"
+                                        id="imagePreview"
+                                    >
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ACTION BUTTONS -->
+
+                        <div class="form-actions">
+
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary"
+                                id="updateBtn"
+                            >
+
+                                <i class="fa-solid fa-floppy-disk"></i>
+
+                                <span id="updateBtnText">
+                                    Update Product
+                                </span>
+
+                            </button>
+
+
+                            <a
+                                href="/admin/update-item/{{ product.product_id }}"
+                                class="btn btn-secondary"
+                                title="Discard unsaved changes"
+                            >
+
+                                <i class="fa-solid fa-rotate-left"></i>
+
+                                Reset
+
+                            </a>
+
+
+                            <a
+                                href="/admin/item-list"
+                                class="btn btn-outline"
+                            >
+
+                                <i class="fa-solid fa-arrow-left"></i>
+
+                                Back to Products
+
+                            </a>
+
+                        </div>
+
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 RIGHT CARD - PREVIEW / TIPS
+            ================================================== -->
+
+            <aside class="card sidebar-card">
+
+
+                <!-- PRODUCT ID -->
+
+                <div class="side-section">
+
+                    <div class="side-heading">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        Product Details
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <p>
+
+                            <strong>
+                                Product ID:
+                            </strong>
+
+                            {{ product.product_id }}
+
+                            <br><br>
+
+                            <strong>
+                                Current Image:
+                            </strong>
+
+                            {% if product.image %}
+                                {{ product.image }}
+                            {% else %}
+                                No image
+                            {% endif %}
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- UPDATE TIPS -->
+
+                <div class="side-section">
+
+                    <div class="side-heading">
+
+                        <i class="fa-solid fa-lightbulb"></i>
+
+                        Update Tips
+
+                    </div>
+
+
+                    <ul class="tip-list">
+
+
+                        <li class="tip-item">
+
+                            <i class="fa-solid fa-check"></i>
+
+                            <span>
+                                Use a clear and descriptive product name.
+                            </span>
+
+                        </li>
+
+
+                        <li class="tip-item">
+
+                            <i class="fa-solid fa-check"></i>
+
+                            <span>
+                                Keep the product description useful and easy to understand.
+                            </span>
+
+                        </li>
+
+
+                        <li class="tip-item">
+
+                            <i class="fa-solid fa-check"></i>
+
+                            <span>
+                                Enter the correct selling price.
+                            </span>
+
+                        </li>
+
+
+                        <li class="tip-item">
+
+                            <i class="fa-solid fa-check"></i>
+
+                            <span>
+                                Leave the image empty when you want to keep the existing image.
+                            </span>
+
+                        </li>
+
+
+                        <li class="tip-item">
+
+                            <i class="fa-solid fa-check"></i>
+
+                            <span>
+                                Choose a high-quality product image with a clean background.
+                            </span>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- IMAGE NOTE -->
+
+                <div class="side-section">
+
+                    <div class="side-heading">
+
+                        <i class="fa-solid fa-image"></i>
+
+                        Image Guidelines
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <p>
+
+                            Supported image formats:
+
+                            <strong>
+                                JPG, JPEG, PNG, GIF, WEBP
+                            </strong>
+
+                            <br><br>
+
+                            A new image is optional. When no new image is selected, the existing product image remains unchanged.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SECURITY NOTE -->
+
+                <div class="side-section">
+
+                    <div class="side-heading">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        SmartCart Admin
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <p>
+
+                            Review the product information carefully before selecting
+
+                            <strong>
+                                Update Product
+                            </strong>.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </aside>
+
+
+        </div>
+
+
+    </main>
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+
+    <footer class="footer">
+
+        © 2026 SmartCart. All rights reserved.
+
+    </footer>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================== -->
+
+    <script>
+
+        /* =========================================================
+           MOBILE MENU
+        ========================================================= */
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        if (menuBtn && navLinks) {
+
+            menuBtn.addEventListener("click", function () {
+
+                navLinks.classList.toggle("active");
+
+                const icon = menuBtn.querySelector("i");
+
+                if (navLinks.classList.contains("active")) {
+
+                    icon.classList.remove("fa-bars");
+                    icon.classList.add("fa-xmark");
+
+                } else {
+
+                    icon.classList.remove("fa-xmark");
+                    icon.classList.add("fa-bars");
+
+                }
+
+            });
+
+
+            /* Close menu after clicking a link */
+
+            navLinks.querySelectorAll("a").forEach(function (link) {
+
+                link.addEventListener("click", function () {
+
+                    navLinks.classList.remove("active");
+
+                    const icon = menuBtn.querySelector("i");
+
+                    icon.classList.remove("fa-xmark");
+                    icon.classList.add("fa-bars");
+
+                });
+
+            });
+
+        }
+
+
+        /* =========================================================
+           DESCRIPTION CHARACTER COUNTER
+        ========================================================= */
+
+        const description =
+            document.getElementById("description");
+
+        const descriptionCount =
+            document.getElementById("descriptionCount");
+
+
+        function updateDescriptionCount() {
+
+            if (!description || !descriptionCount) {
+                return;
+            }
+
+            descriptionCount.textContent =
+                description.value.length;
+
+        }
+
+
+        if (description) {
+
+            description.addEventListener(
+                "input",
+                updateDescriptionCount
+            );
+
+            updateDescriptionCount();
+
+        }
+
+
+        /* =========================================================
+           IMAGE PREVIEW
+        ========================================================= */
+
+        const imageInput =
+            document.getElementById("image");
+
+        const imagePreviewBox =
+            document.getElementById("imagePreviewBox");
+
+        const imagePreview =
+            document.getElementById("imagePreview");
+
+        const previewFileName =
+            document.getElementById("previewFileName");
+
+
+        if (imageInput) {
+
+            imageInput.addEventListener(
+                "change",
+                function () {
+
+                    const file = this.files[0];
+
+
+                    /* No file selected */
+
+                    if (!file) {
+
+                        imagePreviewBox.style.display =
+                            "none";
+
+                        imagePreview.src = "";
+
+                        previewFileName.textContent = "";
+
+                        return;
+
+                    }
+
+
+                    /* Validate image type */
+
+                    if (!file.type.startsWith("image/")) {
+
+                        imagePreviewBox.style.display =
+                            "none";
+
+                        imagePreview.src = "";
+
+                        previewFileName.textContent = "";
+
+                        imageInput.value = "";
+
+                        return;
+
+                    }
+
+
+                    /* Show file name */
+
+                    previewFileName.textContent =
+                        file.name;
+
+
+                    /* Read image */
+
+                    const reader =
+                        new FileReader();
+
+
+                    reader.onload =
+                        function (event) {
+
+                            imagePreview.src =
+                                event.target.result;
+
+                            imagePreviewBox.style.display =
+                                "block";
+
+                        };
+
+
+                    reader.readAsDataURL(file);
+
+                }
+            );
+
+        }
+
+
+        /* =========================================================
+           FORM SUBMIT LOADING STATE
+        ========================================================= */
+
+        const updateForm =
+            document.getElementById("updateProductForm");
+
+        const updateBtn =
+            document.getElementById("updateBtn");
+
+        const updateBtnText =
+            document.getElementById("updateBtnText");
+
+
+        if (updateForm) {
+
+            updateForm.addEventListener(
+                "submit",
+                function () {
+
+                    if (updateBtn) {
+
+                        updateBtn.disabled = true;
+
+                    }
+
+
+                    if (updateBtnText) {
+
+                        updateBtnText.textContent =
+                            "Updating...";
+
+                    }
+
+
+                    if (updateBtn) {
+
+                        const oldIcon =
+                            updateBtn.querySelector("i");
+
+                        if (oldIcon) {
+
+                            oldIcon.className =
+                                "fa-solid fa-spinner fa-spin";
+
+                        }
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        /* =========================================================
+           PRICE VALIDATION
+        ========================================================= */
+
+        const priceInput =
+            document.getElementById("price");
+
+
+        if (priceInput) {
+
+            priceInput.addEventListener(
+                "input",
+                function () {
+
+                    if (parseFloat(this.value) < 0) {
+
+                        this.value = "0";
+
+                    }
+
+                }
+            );
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>

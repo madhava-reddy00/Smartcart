@@ -1,0 +1,33 @@
+<!-- templates/index.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartCart - Home</title>
+</head>
+<body>
+    <h1>Welcome to SmartCart</h1>
+    <p>Flask project setup successful!</p>
+</body>
+</html>
+
+
+@app.route('/admin/item-list')
+def item_list():
+
+    # Check admin session
+    if 'admin_id' not in session:
+        flash("Please login first!", "danger")
+        return redirect('/admin-login')
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute("SELECT * FROM products")
+    products = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return render_template("admin/item_list.html", products=products)

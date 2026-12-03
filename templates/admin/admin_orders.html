@@ -1,0 +1,2682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Orders | SmartCart Admin</title>
+
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            font-family: "Inter", sans-serif;
+
+            background: #f5f7fb;
+
+            color: #172033;
+        }
+
+
+        a {
+
+            text-decoration: none;
+
+            color: inherit;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+
+            height: 70px;
+
+            background: #ffffff;
+
+            border-bottom:
+                1px solid #e7eaf0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 42px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-size: 22px;
+
+            font-weight: 800;
+
+            color: #2563eb;
+        }
+
+
+        .brand-icon {
+
+            width: 38px;
+
+            height: 38px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #4f46e5
+                );
+
+            color: white;
+
+            border-radius: 11px;
+
+            font-size: 17px;
+
+            box-shadow:
+                0 6px 16px
+                rgba(
+                    37,
+                    99,
+                    235,
+                    .22
+                );
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+        }
+
+
+        .nav-links a {
+
+            padding: 10px 14px;
+
+            border-radius: 9px;
+
+            color: #596273;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            transition: .2s;
+        }
+
+
+        .nav-links a:hover {
+
+            background: #eff6ff;
+
+            color: #2563eb;
+        }
+
+
+        .nav-links a.active {
+
+            background: #eff6ff;
+
+            color: #2563eb;
+        }
+
+
+        .logout {
+
+            color: #dc2626 !important;
+        }
+
+
+        .logout:hover {
+
+            background: #fef2f2 !important;
+
+            color: #dc2626 !important;
+        }
+
+
+        .menu-btn {
+
+            display: none;
+
+            border: none;
+
+            background: #eff6ff;
+
+            width: 40px;
+
+            height: 40px;
+
+            border-radius: 9px;
+
+            color: #2563eb;
+
+            font-size: 18px;
+
+            cursor: pointer;
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .page {
+
+            max-width: 1450px;
+
+            margin: auto;
+
+            padding:
+                35px 42px 60px;
+        }
+
+
+        .page-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content:
+                space-between;
+
+            gap: 20px;
+
+            margin-bottom: 28px;
+        }
+
+
+        .page-title h1 {
+
+            font-size: 28px;
+
+            font-weight: 800;
+
+            color: #172033;
+
+            margin-bottom: 7px;
+        }
+
+
+        .page-title p {
+
+            color: #7a8495;
+
+            font-size: 13px;
+        }
+
+
+        .dashboard-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 11px 17px;
+
+            border-radius: 9px;
+
+            background: white;
+
+            border:
+                1px solid #e1e5eb;
+
+            color: #4b5563;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            transition: .2s;
+        }
+
+
+        .dashboard-btn:hover {
+
+            border-color: #2563eb;
+
+            color: #2563eb;
+
+            background: #eff6ff;
+        }
+
+
+        /* =====================================================
+           FLASH
+        ===================================================== */
+
+        .flash-container {
+
+            margin-bottom: 22px;
+        }
+
+
+        .flash {
+
+            padding: 13px 16px;
+
+            border-radius: 10px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            margin-bottom: 10px;
+
+            border: 1px solid transparent;
+        }
+
+
+        .flash.success {
+
+            background: #ecfdf5;
+
+            color: #047857;
+
+            border-color: #a7f3d0;
+        }
+
+
+        .flash.danger {
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+
+            border-color: #fecaca;
+        }
+
+
+        .flash.warning {
+
+            background: #fffbeb;
+
+            color: #b45309;
+
+            border-color: #fde68a;
+        }
+
+
+        /* =====================================================
+           STAT CARDS
+        ===================================================== */
+
+        .stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .stat-card {
+
+            background: white;
+
+            border:
+                1px solid #e7eaf0;
+
+            border-radius: 15px;
+
+            padding: 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            box-shadow:
+                0 4px 15px
+                rgba(
+                    15,
+                    23,
+                    42,
+                    .035
+                );
+        }
+
+
+        .stat-icon {
+
+            width: 45px;
+
+            height: 45px;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            font-size: 18px;
+        }
+
+
+        .stat-info span {
+
+            display: block;
+
+            font-size: 12px;
+
+            color: #7a8495;
+
+            margin-bottom: 4px;
+        }
+
+
+        .stat-info strong {
+
+            font-size: 21px;
+
+            font-weight: 800;
+
+            color: #172033;
+        }
+
+
+        /* =====================================================
+           ORDERS CARD
+        ===================================================== */
+
+        .orders-card {
+
+            background: white;
+
+            border:
+                1px solid #e7eaf0;
+
+            border-radius: 16px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(
+                    15,
+                    23,
+                    42,
+                    .04
+                );
+
+            overflow: hidden;
+        }
+
+
+        .orders-header {
+
+            padding: 20px 22px;
+
+            border-bottom:
+                1px solid #edf0f4;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content:
+                space-between;
+
+            gap: 15px;
+        }
+
+
+        .orders-header h2 {
+
+            font-size: 16px;
+
+            font-weight: 800;
+        }
+
+
+        .orders-header p {
+
+            margin-top: 4px;
+
+            font-size: 12px;
+
+            color: #8a93a3;
+        }
+
+
+        .search-box {
+
+            position: relative;
+
+            width: 280px;
+        }
+
+
+        .search-box i {
+
+            position: absolute;
+
+            left: 12px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            color: #9aa3b2;
+
+            font-size: 13px;
+        }
+
+
+        .search-box input {
+
+            width: 100%;
+
+            height: 38px;
+
+            border:
+                1px solid #dfe4eb;
+
+            border-radius: 9px;
+
+            padding:
+                0 12px 0 35px;
+
+            outline: none;
+
+            font-family: inherit;
+
+            font-size: 12px;
+
+            transition: .2s;
+        }
+
+
+        .search-box input:focus {
+
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(
+                    37,
+                    99,
+                    235,
+                    .08
+                );
+        }
+
+
+        /* =====================================================
+           TABLE
+        ===================================================== */
+
+        .table-wrapper {
+
+            width: 100%;
+
+            overflow-x: auto;
+        }
+
+
+        .orders-table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 1250px;
+        }
+
+
+        .orders-table thead {
+
+            background: #f8fafc;
+        }
+
+
+        .orders-table th {
+
+            text-align: left;
+
+            padding: 14px 18px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            color: #727c8d;
+
+            text-transform: uppercase;
+
+            letter-spacing: .4px;
+
+            white-space: nowrap;
+        }
+
+
+        .orders-table td {
+
+            padding: 16px 18px;
+
+            border-top:
+                1px solid #eef1f5;
+
+            font-size: 12px;
+
+            color: #4d5666;
+
+            vertical-align: middle;
+        }
+
+
+        .orders-table tbody tr {
+
+            transition: .15s;
+        }
+
+
+        .orders-table tbody tr:hover {
+
+            background: #fafcff;
+        }
+
+
+        .order-id {
+
+            font-weight: 800;
+
+            color: #2563eb;
+        }
+
+
+        .customer {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+
+        .customer-avatar {
+
+            width: 35px;
+
+            height: 35px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #eef2ff;
+
+            color: #4f46e5;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            flex-shrink: 0;
+        }
+
+
+        .customer-info strong {
+
+            display: block;
+
+            color: #273142;
+
+            font-size: 12px;
+
+            margin-bottom: 3px;
+        }
+
+
+        .customer-info span {
+
+            display: block;
+
+            color: #8a93a3;
+
+            font-size: 10px;
+        }
+
+
+        .amount {
+
+            font-weight: 800;
+
+            color: #172033;
+
+            white-space: nowrap;
+        }
+
+
+        /* =====================================================
+           BADGES
+        ===================================================== */
+
+        .badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            padding: 5px 9px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+        }
+
+
+        .badge-paid {
+
+            background: #ecfdf5;
+
+            color: #047857;
+        }
+
+
+        .badge-pending {
+
+            background: #fffbeb;
+
+            color: #b45309;
+        }
+
+
+        .badge-failed {
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+        }
+
+
+        .badge-placed {
+
+            background: #eff6ff;
+
+            color: #2563eb;
+        }
+
+
+        .badge-processing {
+
+            background: #eef2ff;
+
+            color: #4f46e5;
+        }
+
+
+        .badge-shipped {
+
+            background: #f5f3ff;
+
+            color: #7c3aed;
+        }
+
+
+        .badge-out {
+
+            background: #fff7ed;
+
+            color: #c2410c;
+        }
+
+
+        .badge-delivered {
+
+            background: #ecfdf5;
+
+            color: #047857;
+        }
+
+
+        .badge-cancelled {
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+        }
+
+
+        /* =====================================================
+           RETURN BADGES
+        ===================================================== */
+
+        .return-box {
+
+            min-width: 230px;
+
+            max-width: 320px;
+        }
+
+
+        .return-request {
+
+            background: #fff7ed;
+
+            border:
+                1px solid #fed7aa;
+
+            border-radius: 10px;
+
+            padding: 10px 11px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .return-request:last-child {
+
+            margin-bottom: 0;
+        }
+
+
+        .return-request-head {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content:
+                space-between;
+
+            gap: 8px;
+
+            margin-bottom: 6px;
+        }
+
+
+        .return-request-product {
+
+            color: #172033;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            line-height: 1.4;
+        }
+
+
+        .return-badge-requested {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 4px;
+
+            background: #ffedd5;
+
+            color: #c2410c;
+
+            border-radius: 20px;
+
+            padding: 4px 7px;
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+
+        .return-badge-approved {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 4px;
+
+            background: #dcfce7;
+
+            color: #15803d;
+
+            border-radius: 20px;
+
+            padding: 4px 7px;
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+
+        .return-badge-rejected {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 4px;
+
+            background: #fee2e2;
+
+            color: #b91c1c;
+
+            border-radius: 20px;
+
+            padding: 4px 7px;
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+
+        .return-reason {
+
+            color: #9a3412;
+
+            font-size: 10px;
+
+            line-height: 1.5;
+
+            margin-bottom: 4px;
+        }
+
+
+        .return-date {
+
+            color: #b45309;
+
+            font-size: 9px;
+        }
+
+
+        .no-return {
+
+            color: #a0a8b5;
+
+            font-size: 10px;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 5px;
+        }
+
+
+        /* =====================================================
+           VIEW BUTTON
+        ===================================================== */
+
+        .view-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 6px;
+
+            padding: 8px 12px;
+
+            border-radius: 8px;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            transition: .2s;
+
+            white-space: nowrap;
+        }
+
+
+        .view-btn:hover {
+
+            background: #2563eb;
+
+            color: white;
+        }
+
+
+        /* =====================================================
+           EMPTY
+        ===================================================== */
+
+        .empty-state {
+
+            padding: 65px 20px;
+
+            text-align: center;
+        }
+
+
+        .empty-icon {
+
+            width: 65px;
+
+            height: 65px;
+
+            border-radius: 50%;
+
+            background: #f1f5f9;
+
+            color: #94a3b8;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin: 0 auto 16px;
+
+            font-size: 24px;
+        }
+
+
+        .empty-state h3 {
+
+            font-size: 16px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .empty-state p {
+
+            color: #8a93a3;
+
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .footer {
+
+            text-align: center;
+
+            margin-top: 35px;
+
+            color: #9aa3b2;
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 900px) {
+
+            .navbar {
+
+                padding: 0 20px;
+            }
+
+
+            .menu-btn {
+
+                display: block;
+            }
+
+
+            .nav-links {
+
+                display: none;
+
+                position: absolute;
+
+                top: 70px;
+
+                left: 0;
+
+                right: 0;
+
+                background: white;
+
+                border-bottom:
+                    1px solid #e7eaf0;
+
+                padding: 12px 20px;
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+                box-shadow:
+                    0 10px 25px
+                    rgba(
+                        15,
+                        23,
+                        42,
+                        .08
+                    );
+            }
+
+
+            .nav-links.show {
+
+                display: flex;
+            }
+
+
+            .nav-links a {
+
+                width: 100%;
+            }
+
+
+            .page {
+
+                padding:
+                    28px 20px 50px;
+            }
+
+
+            .stats {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .orders-header {
+
+                align-items:
+                    flex-start;
+
+                flex-direction:
+                    column;
+            }
+
+
+            .search-box {
+
+                width: 100%;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            .brand {
+
+                font-size: 19px;
+            }
+
+
+            .brand-icon {
+
+                width: 35px;
+
+                height: 35px;
+            }
+
+
+            .page {
+
+                padding:
+                    24px 14px 45px;
+            }
+
+
+            .page-header {
+
+                align-items:
+                    flex-start;
+
+                flex-direction:
+                    column;
+            }
+
+
+            .page-title h1 {
+
+                font-size: 23px;
+            }
+
+
+            .dashboard-btn {
+
+                width: 100%;
+
+                justify-content: center;
+            }
+
+
+            .orders-header {
+
+                padding: 17px;
+            }
+
+
+            .orders-table th,
+            .orders-table td {
+
+                padding:
+                    13px 14px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<nav class="navbar">
+
+
+    <a
+        href="/admin-dashboard"
+        class="brand"
+    >
+
+        <span class="brand-icon">
+
+            <i
+                class="fa-solid fa-cart-shopping"
+            ></i>
+
+        </span>
+
+
+        SmartCart
+
+    </a>
+
+
+    <button
+        class="menu-btn"
+        id="menuBtn"
+        type="button"
+    >
+
+        <i
+            class="fa-solid fa-bars"
+        ></i>
+
+    </button>
+
+
+    <div
+        class="nav-links"
+        id="navLinks"
+    >
+
+
+        <a href="/admin-dashboard">
+
+            <i
+                class="fa-solid fa-gauge"
+            ></i>
+
+            Dashboard
+
+        </a>
+
+
+        <a href="/admin/add-item">
+
+            <i
+                class="fa-solid fa-plus"
+            ></i>
+
+            Add Product
+
+        </a>
+
+
+        <a href="/admin/item-list">
+
+            <i
+                class="fa-solid fa-box"
+            ></i>
+
+            Products
+
+        </a>
+
+
+        <a
+            href="/admin/orders"
+            class="active"
+        >
+
+            <i
+                class="fa-solid fa-receipt"
+            ></i>
+
+            Orders
+
+        </a>
+
+
+        <a href="/admin/profile">
+
+            <i
+                class="fa-solid fa-user"
+            ></i>
+
+            Profile
+
+        </a>
+
+
+        <a
+            href="/admin-logout"
+            class="logout"
+        >
+
+            <i
+                class="fa-solid fa-right-from-bracket"
+            ></i>
+
+            Logout
+
+        </a>
+
+
+    </div>
+
+
+</nav>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="page">
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+
+        <div class="page-title">
+
+            <h1>
+                Orders
+            </h1>
+
+
+            <p>
+                Manage customer orders and return requests.
+            </p>
+
+        </div>
+
+
+        <a
+            href="/admin-dashboard"
+            class="dashboard-btn"
+        >
+
+            <i
+                class="fa-solid fa-arrow-left"
+            ></i>
+
+            Back to Dashboard
+
+        </a>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         FLASH
+    ====================================================== -->
+
+    {% with messages =
+        get_flashed_messages(
+            with_categories=true
+        )
+    %}
+
+
+        {% if messages %}
+
+
+            <div
+                class="flash-container"
+            >
+
+
+                {% for category, message in messages %}
+
+
+                    <div
+                        class="flash {{ category }}"
+                    >
+
+                        {{ message }}
+
+                    </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+        {% endif %}
+
+
+    {% endwith %}
+
+
+    <!-- =====================================================
+         STATISTICS
+    ====================================================== -->
+
+    <div class="stats">
+
+
+        <div class="stat-card">
+
+
+            <div class="stat-icon">
+
+                <i
+                    class="fa-solid fa-receipt"
+                ></i>
+
+            </div>
+
+
+            <div class="stat-info">
+
+
+                <span>
+                    Total Orders
+                </span>
+
+
+                <strong>
+
+                    {{ orders|length }}
+
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
+
+        <div class="stat-card">
+
+
+            <div class="stat-icon">
+
+                <i
+                    class="fa-solid fa-clock"
+                ></i>
+
+            </div>
+
+
+            <div class="stat-info">
+
+
+                <span>
+                    Active Orders
+                </span>
+
+
+                <strong id="activeOrders">
+                    0
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
+
+        <div class="stat-card">
+
+
+            <div class="stat-icon">
+
+                <i
+                    class="fa-solid fa-indian-rupee-sign"
+                ></i>
+
+            </div>
+
+
+            <div class="stat-info">
+
+
+                <span>
+                    Total Revenue
+                </span>
+
+
+                <strong id="totalRevenue">
+
+                    ₹0
+
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =====================================================
+         ORDERS CARD
+    ====================================================== -->
+
+    <section
+        class="orders-card"
+    >
+
+
+        <div
+            class="orders-header"
+        >
+
+
+            <div>
+
+                <h2>
+                    All Orders
+                </h2>
+
+
+                <p>
+                    Latest customer orders appear first.
+                </p>
+
+            </div>
+
+
+            <div
+                class="search-box"
+            >
+
+
+                <i
+                    class="fa-solid fa-magnifying-glass"
+                ></i>
+
+
+                <input
+                    type="text"
+                    id="orderSearch"
+                    placeholder="Search order or customer..."
+                    autocomplete="off"
+                >
+
+
+            </div>
+
+
+        </div>
+
+
+        {% if orders %}
+
+
+            <div
+                class="table-wrapper"
+            >
+
+
+                <table
+                    class="orders-table"
+                >
+
+
+                    <thead>
+
+                        <tr>
+
+
+                            <th>
+                                Order
+                            </th>
+
+
+                            <th>
+                                Customer
+                            </th>
+
+
+                            <th>
+                                Phone
+                            </th>
+
+
+                            <th>
+                                Amount
+                            </th>
+
+
+                            <th>
+                                Payment
+                            </th>
+
+
+                            <th>
+                                Status
+                            </th>
+
+
+                            <th>
+                                Return
+                            </th>
+
+
+                            <th>
+                                Date
+                            </th>
+
+
+                            <th>
+                                Action
+                            </th>
+
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody
+                        id="ordersTableBody"
+                    >
+
+
+                        {% for order in orders %}
+
+
+                            {% set status =
+                                order.order_status
+                                or 'Placed'
+                            %}
+
+
+                            {% set order_returns =
+                                return_requests_by_order.get(
+                                    order.order_id,
+                                    []
+                                )
+                            %}
+
+
+                            <tr
+                                class="order-row"
+
+                                data-search="
+                                    {{ order.order_id }}
+                                    {{ order.customer_name or '' }}
+                                    {{ order.customer_phone or '' }}
+                                    {{ status }}
+                                    {% for r in order_returns %}
+                                        {{ r.product_name }}
+                                        {{ r.return_status }}
+                                        {{ r.return_reason or '' }}
+                                    {% endfor %}
+                                "
+
+                                data-status="{{ status }}"
+
+                                data-amount="{{ order.amount or 0 }}"
+                            >
+
+
+                                <!-- ORDER -->
+
+                                <td>
+
+                                    <span
+                                        class="order-id"
+                                    >
+
+                                        #{{ order.order_id }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- CUSTOMER -->
+
+                                <td>
+
+
+                                    <div
+                                        class="customer"
+                                    >
+
+
+                                        <div
+                                            class="customer-avatar"
+                                        >
+
+
+                                            {% if
+                                                order.customer_name
+                                            %}
+
+
+                                                {{
+                                                    order.customer_name[0]
+                                                    |upper
+                                                }}
+
+
+                                            {% else %}
+
+
+                                                U
+
+
+                                            {% endif %}
+
+
+                                        </div>
+
+
+                                        <div
+                                            class="customer-info"
+                                        >
+
+
+                                            <strong>
+
+                                                {{
+                                                    order.customer_name
+                                                    or
+                                                    'Customer'
+                                                }}
+
+                                            </strong>
+
+
+                                            <span>
+
+                                                User ID:
+                                                {{ order.user_id }}
+
+                                            </span>
+
+
+                                        </div>
+
+
+                                    </div>
+
+
+                                </td>
+
+
+                                <!-- PHONE -->
+
+                                <td>
+
+                                    {{
+                                        order.customer_phone
+                                        or
+                                        '—'
+                                    }}
+
+                                </td>
+
+
+                                <!-- AMOUNT -->
+
+                                <td>
+
+
+                                    <span
+                                        class="amount"
+                                    >
+
+                                        ₹{{
+                                            "%.2f"
+                                            |format(
+                                                order.amount
+                                                or
+                                                0
+                                            )
+                                        }}
+
+                                    </span>
+
+
+                                </td>
+
+
+                                <!-- PAYMENT -->
+
+                                <td>
+
+
+                                    {% set payment_status =
+                                        (
+                                            order.payment_status
+                                            or ''
+                                        )|lower
+                                    %}
+
+
+                                    {% if
+                                        payment_status
+                                        == 'paid'
+                                    %}
+
+
+                                        <span
+                                            class="
+                                                badge
+                                                badge-paid
+                                            "
+                                        >
+
+                                            <i
+                                                class="fa-solid fa-check"
+                                            ></i>
+
+                                            Paid
+
+                                        </span>
+
+
+                                    {% elif
+                                        payment_status
+                                        == 'pending'
+                                    %}
+
+
+                                        <span
+                                            class="
+                                                badge
+                                                badge-pending
+                                            "
+                                        >
+
+                                            <i
+                                                class="fa-solid fa-clock"
+                                            ></i>
+
+                                            Pending
+
+                                        </span>
+
+
+                                    {% else %}
+
+
+                                        <span
+                                            class="
+                                                badge
+                                                badge-failed
+                                            "
+                                        >
+
+                                            <i
+                                                class="fa-solid fa-xmark"
+                                            ></i>
+
+                                            {{
+                                                order.payment_status
+                                                or
+                                                'Unknown'
+                                            }}
+
+                                        </span>
+
+
+                                    {% endif %}
+
+
+                                </td>
+
+
+                                <!-- ORDER STATUS -->
+
+                                <td>
+
+
+                                    {% if
+                                        status == 'Placed'
+                                    %}
+
+
+                                        <span
+                                            class="
+                                                badge
+                                                badge-placed
+                                            "
+                                        >
+
+                                            <i
+                                                class="fa-solid fa-circle-dot"
+                                            ></i>
+
+                                            Placed
+
+                                        </span>
+
+
+                                    {% elif
+                                        status == 'Processing'
+                                    %}
+
+
+                                        <span
+                                            class="
+                                                badge
+                                                badge-processing
+                                            "
+                                        >
+
+                                            <i
+                                                class="fa-solid fa-gears"
+                                            ></i>
+
+                                            Processing
+
+                                        </span>
+
+
+                                    {% elif
+                                        status == 'Shipped'
+                                    %}
+
+
+                                        <span
+                                            class="
+                                                badge
+                                                badge-shipped
+                                            "
+                                        >
+
+                                            <i
+                                                class="fa-solid fa-truck"
+                                            ></i>
+
+                                            Shipped
+
+                                        </span>
+
+
+                                    {% elif
+                                        status == 'Out for Delivery'
+                                    %}
+
+
+                                        <span
+                                            class="
+                                                badge
+                                                badge-out
+                                            "
+                                        >
+
+                                            <i
+                                                class="fa-solid fa-motorcycle"
+                                            ></i>
+
+                                            Out for Delivery
+
+                                        </span>
+
+
+                                    {% elif
+                                        status == 'Delivered'
+                                    %}
+
+
+                                        <span
+                                            class="
+                                                badge
+                                                badge-delivered
+                                            "
+                                        >
+
+                                            <i
+                                                class="fa-solid fa-circle-check"
+                                            ></i>
+
+                                            Delivered
+
+                                        </span>
+
+
+                                    {% elif
+                                        status == 'Cancelled'
+                                    %}
+
+
+                                        <span
+                                            class="
+                                                badge
+                                                badge-cancelled
+                                            "
+                                        >
+
+                                            <i
+                                                class="fa-solid fa-ban"
+                                            ></i>
+
+                                            Cancelled
+
+                                        </span>
+
+
+                                    {% else %}
+
+
+                                        <span
+                                            class="
+                                                badge
+                                                badge-placed
+                                            "
+                                        >
+
+                                            {{ status }}
+
+                                        </span>
+
+
+                                    {% endif %}
+
+
+                                </td>
+
+
+                                <!-- =================================================
+                                     RETURN INFORMATION
+                                ================================================== -->
+
+                                <td>
+
+
+                                    {% if order_returns %}
+
+
+                                        <div
+                                            class="return-box"
+                                        >
+
+
+                                            {% for return_item
+                                                in order_returns %}
+
+
+                                                <div
+                                                    class="return-request"
+                                                >
+
+
+                                                    <div
+                                                        class="
+                                                            return-request-head
+                                                        "
+                                                    >
+
+
+                                                        <div
+                                                            class="
+                                                                return-request-product
+                                                            "
+                                                        >
+
+                                                            {{
+                                                                return_item.product_name
+                                                            }}
+
+                                                        </div>
+
+
+                                                        {% if
+                                                            return_item.return_status
+                                                            == 'Return Requested'
+                                                        %}
+
+
+                                                            <span
+                                                                class="
+                                                                    return-badge-requested
+                                                                "
+                                                            >
+
+                                                                <i
+                                                                    class="fa-solid fa-clock"
+                                                                ></i>
+
+                                                                Return Requested
+
+                                                            </span>
+
+
+                                                        {% elif
+                                                            return_item.return_status
+                                                            == 'Return Approved'
+                                                        %}
+
+
+                                                            <span
+                                                                class="
+                                                                    return-badge-approved
+                                                                "
+                                                            >
+
+                                                                <i
+                                                                    class="fa-solid fa-circle-check"
+                                                                ></i>
+
+                                                                Approved
+
+                                                            </span>
+
+
+                                                        {% elif
+                                                            return_item.return_status
+                                                            == 'Return Rejected'
+                                                        %}
+
+
+                                                            <span
+                                                                class="
+                                                                    return-badge-rejected
+                                                                "
+                                                            >
+
+                                                                <i
+                                                                    class="fa-solid fa-circle-xmark"
+                                                                ></i>
+
+                                                                Rejected
+
+                                                            </span>
+
+
+                                                        {% else %}
+
+
+                                                            <span
+                                                                class="
+                                                                    return-badge-requested
+                                                                "
+                                                            >
+
+                                                                {{
+                                                                    return_item.return_status
+                                                                }}
+
+                                                            </span>
+
+
+                                                        {% endif %}
+
+
+                                                    </div>
+
+
+                                                    {% if
+                                                        return_item.return_reason
+                                                    %}
+
+
+                                                        <div
+                                                            class="
+                                                                return-reason
+                                                            "
+                                                        >
+
+                                                            <strong>
+                                                                Reason:
+                                                            </strong>
+
+                                                            {{
+                                                                return_item.return_reason
+                                                            }}
+
+                                                        </div>
+
+
+                                                    {% endif %}
+
+
+                                                    {% if
+                                                        return_item.return_requested_at
+                                                    %}
+
+
+                                                        <div
+                                                            class="
+                                                                return-date
+                                                            "
+                                                        >
+
+                                                            <i
+                                                                class="
+                                                                    fa-regular
+                                                                    fa-clock
+                                                                "
+                                                            ></i>
+
+                                                            {{
+                                                                return_item.return_requested_at
+                                                            }}
+
+                                                        </div>
+
+
+                                                    {% endif %}
+
+
+                                                </div>
+
+
+                                            {% endfor %}
+
+
+                                        </div>
+
+
+                                    {% else %}
+
+
+                                        <span
+                                            class="no-return"
+                                        >
+
+                                            <i
+                                                class="fa-solid fa-minus"
+                                            ></i>
+
+                                            No return request
+
+                                        </span>
+
+
+                                    {% endif %}
+
+
+                                </td>
+
+
+                                <!-- DATE -->
+
+                                <td>
+
+
+                                    {% if order.created_at %}
+
+
+                                        {{
+                                            order.created_at.strftime(
+                                                '%d %b %Y'
+                                            )
+                                        }}
+
+
+                                        <br>
+
+
+                                        <small
+                                            style="color:#9aa3b2;"
+                                        >
+
+                                            {{
+                                                order.created_at.strftime(
+                                                    '%I:%M %p'
+                                                )
+                                            }}
+
+                                        </small>
+
+
+                                    {% else %}
+
+                                        —
+
+                                    {% endif %}
+
+
+                                </td>
+
+
+                                <!-- ACTION -->
+
+                                <td>
+
+
+                                    <a
+                                        href="/admin/order/{{ order.order_id }}"
+                                        class="view-btn"
+                                    >
+
+                                        <i
+                                            class="fa-solid fa-eye"
+                                        ></i>
+
+                                        View
+
+                                    </a>
+
+
+                                </td>
+
+
+                            </tr>
+
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+            <!-- NO SEARCH RESULT -->
+
+            <div
+                id="noSearchResult"
+
+                class="empty-state"
+
+                style="display:none;"
+            >
+
+
+                <div
+                    class="empty-icon"
+                >
+
+                    <i
+                        class="fa-solid fa-magnifying-glass"
+                    ></i>
+
+                </div>
+
+
+                <h3>
+                    No orders found
+                </h3>
+
+
+                <p>
+                    Try a different order ID,
+                    customer name or return information.
+                </p>
+
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- NO ORDERS -->
+
+            <div
+                class="empty-state"
+            >
+
+
+                <div
+                    class="empty-icon"
+                >
+
+                    <i
+                        class="fa-solid fa-receipt"
+                    ></i>
+
+                </div>
+
+
+                <h3>
+                    No orders yet
+                </h3>
+
+
+                <p>
+                    Customer orders will appear here
+                    after successful checkout.
+                </p>
+
+
+            </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+    <div class="footer">
+
+        © 2026 SmartCart Admin Panel.
+        All rights reserved.
+
+    </div>
+
+
+</main>
+
+
+<script>
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+const menuBtn =
+    document.getElementById(
+        "menuBtn"
+    );
+
+
+const navLinks =
+    document.getElementById(
+        "navLinks"
+    );
+
+
+if (menuBtn) {
+
+    menuBtn.addEventListener(
+        "click",
+        function () {
+
+            navLinks.classList.toggle(
+                "show"
+            );
+
+        }
+    );
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+const searchInput =
+    document.getElementById(
+        "orderSearch"
+    );
+
+
+const rows =
+    document.querySelectorAll(
+        ".order-row"
+    );
+
+
+const noSearchResult =
+    document.getElementById(
+        "noSearchResult"
+    );
+
+
+if (searchInput) {
+
+    searchInput.addEventListener(
+        "input",
+        function () {
+
+            const search =
+                this.value
+                    .toLowerCase()
+                    .trim();
+
+
+            let visibleCount = 0;
+
+
+            rows.forEach(
+                function (row) {
+
+                    const searchableText =
+                        (
+                            row.dataset.search
+                            || ""
+                        ).toLowerCase();
+
+
+                    if (
+                        searchableText.includes(
+                            search
+                        )
+                    ) {
+
+                        row.style.display =
+                            "";
+
+                        visibleCount++;
+
+                    } else {
+
+                        row.style.display =
+                            "none";
+                    }
+
+                }
+            );
+
+
+            if (
+                noSearchResult &&
+                rows.length > 0
+            ) {
+
+                noSearchResult.style.display =
+                    visibleCount === 0
+                        ? "block"
+                        : "none";
+            }
+
+        }
+    );
+}
+
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+let activeOrders = 0;
+
+let totalRevenue = 0;
+
+
+rows.forEach(
+    function (row) {
+
+        const status =
+            row.dataset.status
+            || "";
+
+
+        const amount =
+            parseFloat(
+                row.dataset.amount
+            )
+            || 0;
+
+
+        if (
+            status !== "Delivered"
+            &&
+            status !== "Cancelled"
+        ) {
+
+            activeOrders++;
+        }
+
+
+        totalRevenue += amount;
+
+    }
+);
+
+
+const activeElement =
+    document.getElementById(
+        "activeOrders"
+    );
+
+
+const revenueElement =
+    document.getElementById(
+        "totalRevenue"
+    );
+
+
+if (activeElement) {
+
+    activeElement.textContent =
+        activeOrders;
+}
+
+
+if (revenueElement) {
+
+    revenueElement.textContent =
+        "₹" +
+        totalRevenue.toLocaleString(
+            "en-IN",
+            {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }
+        );
+}
+
+</script>
+
+
+</body>
+
+</html>

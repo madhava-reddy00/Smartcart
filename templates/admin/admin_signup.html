@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Registration | SmartCart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    rgba(79, 70, 229, 0.12),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at bottom right,
+                    rgba(37, 99, 235, 0.10),
+                    transparent 35%
+                ),
+                #f8fafc;
+
+            color: #172033;
+            padding: 30px 15px;
+        }
+
+        /* =========================
+           MAIN WRAPPER
+        ========================== */
+
+        .auth-wrapper {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        /* =========================
+           CARD
+        ========================== */
+
+        .auth-card {
+            background: #ffffff;
+
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+
+            padding: 34px 36px 28px;
+
+            box-shadow:
+                0 20px 45px rgba(15, 23, 42, 0.08);
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Top accent */
+
+        .auth-card::before {
+            content: "";
+
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 4px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #2563eb,
+                    #4f46e5,
+                    #7c3aed
+                );
+        }
+
+        /* =========================
+           BRAND
+        ========================== */
+
+        .brand {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .logo {
+            width: 52px;
+            height: 52px;
+
+            margin: 0 auto 10px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #4f46e5
+                );
+
+            color: #ffffff;
+
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+
+            box-shadow:
+                0 8px 20px rgba(37, 99, 235, 0.20);
+        }
+
+        .brand-name {
+            color: #111827;
+            font-size: 18px;
+            font-weight: 750;
+            letter-spacing: -0.3px;
+        }
+
+        .brand-name span {
+            color: #2563eb;
+        }
+
+        /* =========================
+           ADMIN BADGE
+        ========================== */
+
+        .admin-badge {
+            width: fit-content;
+
+            margin: 12px auto 0;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            background: #eef2ff;
+            border: 1px solid #e0e7ff;
+
+            color: #4338ca;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        /* =========================
+           HEADER
+        ========================== */
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .auth-header h1 {
+            font-size: 24px;
+            font-weight: 750;
+
+            color: #111827;
+
+            margin-bottom: 7px;
+
+            letter-spacing: -0.4px;
+        }
+
+        .auth-header p {
+            color: #6b7280;
+
+            font-size: 13px;
+            line-height: 1.5;
+
+            max-width: 330px;
+            margin: 0 auto;
+        }
+
+        /* =========================
+           FLASH MESSAGES
+        ========================== */
+
+        .flash-container {
+            margin-bottom: 18px;
+        }
+
+        .flash {
+            padding: 10px 12px;
+
+            border-radius: 8px;
+
+            font-size: 12px;
+            line-height: 1.4;
+
+            margin-bottom: 8px;
+        }
+
+        .flash:last-child {
+            margin-bottom: 0;
+        }
+
+        .flash.success {
+            background: #ecfdf3;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .flash.danger {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .flash.warning {
+            background: #fffbeb;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+
+        .flash.info {
+            background: #eff6ff;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+        }
+
+        /* =========================
+           FORM
+        ========================== */
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #374151;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+
+            left: 14px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            width: 18px;
+
+            color: #94a3b8;
+
+            font-size: 15px;
+
+            pointer-events: none;
+        }
+
+        .form-control {
+            width: 100%;
+
+            height: 46px;
+
+            padding: 0 13px 0 40px;
+
+            border: 1px solid #d1d5db;
+            border-radius: 9px;
+
+            outline: none;
+
+            background: #ffffff;
+
+            color: #111827;
+
+            font-family: inherit;
+            font-size: 13px;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .form-control::placeholder {
+            color: #9ca3af;
+        }
+
+        .form-control:hover {
+            border-color: #aeb7c6;
+        }
+
+        .form-control:focus {
+            border-color: #4f46e5;
+
+            background: #ffffff;
+
+            box-shadow:
+                0 0 0 3px rgba(79, 70, 229, 0.10);
+        }
+
+        /* =========================
+           SUBMIT BUTTON
+        ========================== */
+
+        .submit-btn {
+            width: 100%;
+
+            height: 46px;
+
+            margin-top: 5px;
+
+            border: none;
+            border-radius: 9px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #4f46e5
+                );
+
+            color: #ffffff;
+
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 7px 16px rgba(37, 99, 235, 0.18);
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                opacity 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 10px 22px rgba(37, 99, 235, 0.24);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+
+            box-shadow:
+                0 5px 12px rgba(37, 99, 235, 0.18);
+        }
+
+        /* =========================
+           LOGIN LINK
+        ========================== */
+
+        .login-link {
+            text-align: center;
+
+            margin-top: 21px;
+            padding-top: 18px;
+
+            border-top: 1px solid #edf0f4;
+
+            color: #6b7280;
+
+            font-size: 12px;
+        }
+
+        .login-link a {
+            color: #2563eb;
+
+            font-weight: 700;
+
+            text-decoration: none;
+
+            margin-left: 3px;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================
+           SECURITY
+        ========================== */
+
+        .security-note {
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            gap: 6px;
+
+            margin-top: 15px;
+
+            color: #9ca3af;
+
+            font-size: 10px;
+        }
+
+        .security-icon {
+            width: 16px;
+            height: 16px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #f3f4f6;
+
+            font-size: 9px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 480px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .auth-card {
+                padding: 29px 21px 23px;
+
+                border-radius: 15px;
+            }
+
+            .logo {
+                width: 48px;
+                height: 48px;
+
+                font-size: 17px;
+            }
+
+            .brand-name {
+                font-size: 17px;
+            }
+
+            .auth-header h1 {
+                font-size: 22px;
+            }
+
+            .auth-header p {
+                font-size: 12px;
+            }
+
+            .form-control,
+            .submit-btn {
+                height: 44px;
+            }
+        }
+
+        /* =========================
+           VERY SMALL DEVICES
+        ========================== */
+
+        @media (max-width: 350px) {
+
+            .auth-card {
+                padding-left: 17px;
+                padding-right: 17px;
+            }
+
+            .auth-header h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+
+        <!-- =========================
+             BRAND
+        ========================== -->
+
+        <div class="brand">
+
+            <div class="logo">
+                SC
+            </div>
+
+            <div class="brand-name">
+                Smart<span>Cart</span>
+            </div>
+
+            <div class="admin-badge">
+                Administrator Portal
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             HEADER
+        ========================== -->
+
+        <div class="auth-header">
+
+            <h1>
+                Admin Registration
+            </h1>
+
+            <p>
+                Create your SmartCart administrator account
+                to manage the platform.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             FLASH MESSAGES
+        ========================== -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                <div class="flash-container">
+
+                    {% for category, message in messages %}
+
+                        <div class="flash {{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- =========================
+             REGISTRATION FORM
+        ========================== -->
+
+        <form
+            method="POST"
+            action="{{ url_for('admin_signup') }}"
+        >
+
+
+            <!-- NAME -->
+
+            <div class="form-group">
+
+                <label for="name">
+                    Full Name
+                </label>
+
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+                        👤
+                    </span>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        class="form-control"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <div class="input-wrapper">
+
+                    <span class="input-icon">
+                        ✉
+                    </span>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="admin@example.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="submit-btn"
+            >
+                Continue to OTP
+            </button>
+
+        </form>
+
+
+        <!-- =========================
+             LOGIN
+        ========================== -->
+
+        <div class="login-link">
+
+            Already have an admin account?
+
+            <a href="{{ url_for('admin_login') }}">
+                Login
+            </a>
+
+        </div>
+
+
+        <!-- =========================
+             SECURITY
+        ========================== -->
+
+        <div class="security-note">
+
+            <span class="security-icon">
+                🔒
+            </span>
+
+            Secure administrator registration
+
+        </div>
+
+
+    </div>
+
+</div>
+
+</body>
+</html>

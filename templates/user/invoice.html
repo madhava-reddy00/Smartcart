@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartCart Invoice - {{ order.order_id }}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            background: #ddd7ca;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #603605;
+        }
+
+        /* ==============================
+           A4 PAGE
+        ============================== */
+
+        .invoice-page {
+            width: 210mm;
+            height: 297mm;
+            margin: 0 auto;
+            padding: 10mm 14mm 8mm;
+            background: #f5eedf;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ==============================
+           PRINT BUTTON
+        ============================== */
+
+        .print-area {
+            width: 210mm;
+            margin: 0 auto;
+            padding: 8px;
+            text-align: right;
+            background: #ddd7ca;
+        }
+
+        .print-btn {
+            border: none;
+            background: #713900;
+            color: white;
+            padding: 7px 14px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ==============================
+           HEADER
+        ============================== */
+
+        .top-section {
+            height: 42mm;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        /* Smaller logo */
+
+        .brand-box {
+            width: 38mm;
+            height: 35mm;
+            background: #713900;
+            color: white;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+        }
+
+        .brand-icon {
+            font-size: 20px;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .brand-name {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 14px;
+            letter-spacing: 0.8px;
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            margin-top: 3px;
+            font-size: 6.5px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        /* Invoice title */
+
+        .invoice-heading {
+            text-align: right;
+            padding-top: 3px;
+        }
+
+        .invoice-heading h1 {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 40px;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            color: #713900;
+        }
+
+        .heading-line {
+            width: 48mm;
+            height: 1px;
+            background: #a78255;
+            margin: 6px 0 0 auto;
+        }
+
+        /* ==============================
+           CUSTOMER SECTION
+        ============================== */
+
+        .customer-section {
+            height: 27mm;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .customer-left {
+            width: 55%;
+        }
+
+        .customer-right {
+            width: 40%;
+            text-align: right;
+        }
+
+        .section-title {
+            margin: 0 0 4px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #713900;
+        }
+
+        .customer-name {
+            margin: 0 0 3px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 12px;
+            color: #74430f;
+        }
+
+        .customer-address {
+            margin: 1px 0;
+            font-size: 8.5px;
+            line-height: 1.35;
+            color: #805c32;
+        }
+
+        .invoice-info {
+            margin: 0 0 4px;
+            font-size: 8.5px;
+            color: #805c32;
+        }
+
+        .invoice-info strong {
+            color: #713900;
+        }
+
+        /* ==============================
+           ITEMS
+        ============================== */
+
+        .items-container {
+            background: white;
+            padding: 6mm 6mm 4mm;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .items-table thead th {
+            padding: 0 4px 7px;
+            border-bottom: 1px solid #8b6335;
+
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+
+            color: #713900;
+            font-weight: 700;
+        }
+
+        .items-table tbody td {
+            padding: 5px 4px;
+            border-bottom: 1px solid #eadfce;
+
+            font-size: 8.5px;
+            color: #745331;
+            vertical-align: middle;
+        }
+
+        .items-table tbody tr:last-child td {
+            border-bottom: 1px solid #8b6335;
+        }
+
+        .col-no {
+            width: 8%;
+            text-align: center;
+        }
+
+        .col-product {
+            width: 46%;
+            text-align: left;
+        }
+
+        .col-price {
+            width: 16%;
+            text-align: right;
+        }
+
+        .col-qty {
+            width: 12%;
+            text-align: center;
+        }
+
+        .col-total {
+            width: 18%;
+            text-align: right;
+        }
+
+        .product-name {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 9px;
+            color: #593006;
+        }
+
+        .product-subtitle {
+            margin-top: 1px;
+            font-size: 6.5px;
+            color: #a18561;
+        }
+
+        .price,
+        .total-price {
+            color: #5d350b !important;
+            font-weight: 600;
+        }
+
+        /* ==============================
+           BOTTOM SECTION
+        ============================== */
+
+        .bottom-section {
+            height: 38mm;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+
+            padding: 7mm 6mm 0;
+        }
+
+        .payment-details {
+            width: 54%;
+        }
+
+        .payment-details h3 {
+            margin: 0 0 5px;
+            font-size: 9px;
+            color: #713900;
+        }
+
+        .payment-details p {
+            margin: 3px 0;
+            font-size: 7.5px;
+            line-height: 1.35;
+            color: #805c32;
+        }
+
+        .payment-details strong {
+            color: #693707;
+        }
+
+        .payment-status {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 4px 8px;
+
+            border: 1px solid #bda27c;
+
+            font-size: 6.5px;
+            letter-spacing: 0.7px;
+            color: #713900;
+        }
+
+        /* ==============================
+           TOTALS
+        ============================== */
+
+        .totals {
+            width: 39%;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+
+            margin-bottom: 5px;
+
+            font-size: 8px;
+            color: #805c32;
+        }
+
+        .total-row strong {
+            color: #713900;
+        }
+
+        .grand-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            border-top: 1px solid #8b6335;
+
+            padding-top: 6px;
+            margin-top: 6px;
+
+            font-size: 10px;
+            font-weight: 700;
+            color: #713900;
+        }
+
+        .grand-total-value {
+            font-size: 13px;
+        }
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        .footer {
+            margin-top: 12mm;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .thank-you {
+            width: 55%;
+        }
+
+        .thank-you-text {
+            font-family: "Brush Script MT",
+                         "Segoe Script",
+                         cursive;
+
+            font-size: 32px;
+            font-style: italic;
+            color: #713900;
+            line-height: 1;
+        }
+
+        .footer-company {
+            width: 40%;
+            text-align: right;
+        }
+
+        .footer-company h3 {
+            margin: 0 0 3px;
+
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 10px;
+            letter-spacing: 0.6px;
+            color: #713900;
+        }
+
+        .footer-company p {
+            margin: 2px 0;
+            font-size: 7px;
+            color: #805c32;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 7mm;
+
+            font-size: 6.5px;
+            color: #a18561;
+        }
+
+        /* ==============================
+           PRINT
+        ============================== */
+
+        @media print {
+
+            html,
+            body {
+                width: 210mm;
+                height: 297mm;
+                background: #f5eedf;
+            }
+
+            .print-area {
+                display: none;
+            }
+
+            .invoice-page {
+                width: 210mm;
+                height: 297mm;
+                margin: 0;
+                padding: 10mm 14mm 8mm;
+
+                overflow: hidden;
+            }
+        }
+
+        /* ==============================
+           MOBILE
+        ============================== */
+
+        @media screen and (max-width: 700px) {
+
+            .invoice-page {
+                width: 100%;
+                height: auto;
+                min-height: 100vh;
+                padding: 20px;
+            }
+
+            .print-area {
+                width: 100%;
+            }
+
+            .top-section {
+                height: auto;
+                margin-bottom: 25px;
+            }
+
+            .brand-box {
+                width: 120px;
+                height: 105px;
+            }
+
+            .invoice-heading h1 {
+                font-size: 32px;
+            }
+
+            .customer-section {
+                height: auto;
+                margin-bottom: 20px;
+            }
+
+            .items-container {
+                overflow-x: auto;
+            }
+
+            .items-table {
+                min-width: 550px;
+            }
+
+            .bottom-section {
+                height: auto;
+                padding-top: 25px;
+                gap: 25px;
+            }
+
+            .payment-details,
+            .totals {
+                width: 100%;
+            }
+
+            .footer {
+                margin-top: 40px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- PRINT BUTTON -->
+
+<div class="print-area">
+
+    <button
+        class="print-btn"
+        onclick="window.print()">
+
+        Print / Save as PDF
+
+    </button>
+
+</div>
+
+
+
+<!-- ==============================
+     INVOICE PAGE
+============================== -->
+
+<div class="invoice-page">
+
+
+    <!-- ==============================
+         HEADER
+    =============================== -->
+
+    <div class="top-section">
+
+
+        <!-- SMALL LOGO -->
+
+        <div class="brand-box">
+
+            <div class="brand-icon">
+                ✧
+            </div>
+
+            <div class="brand-name">
+                SmartCart
+            </div>
+
+            <div class="brand-subtitle">
+                Online Store
+            </div>
+
+        </div>
+
+
+        <!-- INVOICE TITLE -->
+
+        <div class="invoice-heading">
+
+            <h1>
+                INVOICE
+            </h1>
+
+            <div class="heading-line"></div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==============================
+         CUSTOMER INFORMATION
+    =============================== -->
+
+    <div class="customer-section">
+
+
+        <div class="customer-left">
+
+            <h3 class="section-title">
+                Invoice To :
+            </h3>
+
+            <p class="customer-name">
+                {{ order.customer_name }}
+            </p>
+
+            <p class="customer-address">
+                {{ order.customer_phone }}
+            </p>
+
+            <p class="customer-address">
+                {{ order.delivery_street }}
+            </p>
+
+            <p class="customer-address">
+                {{ order.delivery_city }},
+                {{ order.delivery_state }}
+                - {{ order.delivery_pincode }}
+            </p>
+
+        </div>
+
+
+
+        <div class="customer-right">
+
+            <p class="invoice-info">
+                <strong>Invoice No.:</strong>
+                {{ order.order_id }}
+            </p>
+
+            <p class="invoice-info">
+                <strong>Date:</strong>
+                {{ order.created_at }}
+            </p>
+
+            <p class="invoice-info">
+                <strong>Customer ID:</strong>
+                {{ order.user_id }}
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==============================
+         PRODUCT TABLE
+    =============================== -->
+
+    <div class="items-container">
+
+        <table class="items-table">
+
+
+            <thead>
+
+                <tr>
+
+                    <th class="col-no">
+                        No
+                    </th>
+
+                    <th class="col-product">
+                        Product Description
+                    </th>
+
+                    <th class="col-price">
+                        Price
+                    </th>
+
+                    <th class="col-qty">
+                        Qty
+                    </th>
+
+                    <th class="col-total">
+                        Total
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+
+            <tbody>
+
+                {% for it in items %}
+
+                <tr>
+
+                    <td class="col-no">
+                        {{ loop.index }}
+                    </td>
+
+
+                    <td class="col-product">
+
+                        <div class="product-name">
+                            {{ it.product_name }}
+                        </div>
+
+                        <div class="product-subtitle">
+                            SmartCart Product
+                        </div>
+
+                    </td>
+
+
+                    <td class="col-price price">
+                        ₹{{ it.price }}
+                    </td>
+
+
+                    <td class="col-qty">
+                        {{ it.quantity }}
+                    </td>
+
+
+                    <td class="col-total total-price">
+                        ₹{{ it.price * it.quantity }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+
+    <!-- ==============================
+         PAYMENT + TOTALS
+    =============================== -->
+
+    <div class="bottom-section">
+
+
+        <!-- PAYMENT DETAILS -->
+
+        <div class="payment-details">
+
+            <h3>
+                Payment Details :
+            </h3>
+
+            <p>
+                <strong>Payment Method:</strong>
+                Online Payment
+            </p>
+
+            <p>
+                <strong>Payment Status:</strong>
+                {{ order.payment_status }}
+            </p>
+
+
+            {% if order.razorpay_payment_id %}
+
+            <p>
+                <strong>Transaction ID:</strong>
+                {{ order.razorpay_payment_id }}
+            </p>
+
+            {% endif %}
+
+
+            <div class="payment-status">
+                PAYMENT SUCCESSFUL
+            </div>
+
+        </div>
+
+
+
+        <!-- TOTALS -->
+
+        <div class="totals">
+
+            <div class="total-row">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <strong>
+                    ₹{{ order.amount }}
+                </strong>
+
+            </div>
+
+
+            <div class="total-row">
+
+                <span>
+                    Delivery
+                </span>
+
+                <strong>
+                    FREE
+                </strong>
+
+            </div>
+
+
+            <div class="total-row">
+
+                <span>
+                    Tax / Charges
+                </span>
+
+                <strong>
+                    Included
+                </strong>
+
+            </div>
+
+
+            <div class="grand-total">
+
+                <span>
+                    Total
+                </span>
+
+                <span class="grand-total-value">
+                    ₹{{ order.amount }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==============================
+         FOOTER
+    =============================== -->
+
+    <div class="footer">
+
+
+        <div class="thank-you">
+
+            <div class="thank-you-text">
+                Thank You
+            </div>
+
+        </div>
+
+
+        <div class="footer-company">
+
+            <h3>
+                SmartCart
+            </h3>
+
+            <p>
+                Online Shopping &amp; Delivery
+            </p>
+
+            <p>
+                Your trusted shopping destination
+            </p>
+
+            <p>
+                support@smartcart.com
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-note">
+
+        This is a computer-generated invoice and does not require a signature.
+
+    </div>
+
+
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Product | SmartCart Admin</title>
+
+    <meta name="description" content="Add a new product to SmartCart">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2874f0;
+            --primary-dark: #1857c9;
+            --secondary: #ff9f00;
+            --success: #168a45;
+            --danger: #d93025;
+
+            --text-dark: #172033;
+            --text: #3f4a5a;
+            --text-light: #737d8d;
+
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --border: #e3e7ee;
+
+            --shadow-sm: 0 4px 14px rgba(20, 35, 60, 0.06);
+            --shadow-md: 0 10px 30px rgba(20, 35, 60, 0.10);
+
+            --radius: 14px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input,
+        textarea {
+            font-family: inherit;
+        }
+
+        /* =========================
+           TOP NAVBAR
+        ========================= */
+
+        .top-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            width: 100%;
+
+            background: linear-gradient(
+                135deg,
+                #2874f0 0%,
+                #185adb 100%
+            );
+
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .nav-container {
+            width: min(1400px, 94%);
+            min-height: 68px;
+            margin: auto;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+
+            color: white;
+            font-size: 23px;
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(10px);
+
+            font-size: 18px;
+        }
+
+        .admin-label {
+            display: inline-flex;
+            align-items: center;
+
+            margin-left: 4px;
+            padding: 4px 8px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 10px 13px;
+            border-radius: 9px;
+
+            color: rgba(255, 255, 255, 0.92);
+
+            font-size: 13px;
+            font-weight: 600;
+
+            transition: 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.13);
+            color: white;
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.18);
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+
+            width: 42px;
+            height: 42px;
+
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+
+            background: rgba(255,255,255,0.10);
+            color: white;
+
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .mobile-menu {
+            display: none;
+
+            padding: 8px 3%;
+            border-top: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .mobile-menu.show {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 12px 10px;
+
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+
+            border-radius: 8px;
+        }
+
+        .mobile-menu a:hover {
+            background: rgba(255,255,255,0.10);
+        }
+
+        /* =========================
+           PAGE
+        ========================= */
+
+        .page-wrapper {
+            width: min(1400px, 94%);
+            margin: auto;
+
+            padding: 30px 0 50px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 7px;
+
+            margin-bottom: 18px;
+
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .page-heading {
+            margin-bottom: 24px;
+        }
+
+        .page-heading h1 {
+            font-size: 28px;
+            line-height: 1.25;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .page-heading p {
+            margin-top: 7px;
+
+            max-width: 700px;
+
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           FLASH MESSAGES
+        ========================= */
+
+        .flash-wrapper {
+            margin-bottom: 20px;
+        }
+
+        .flash-message {
+            position: relative;
+
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+
+            padding: 13px 15px;
+            margin-bottom: 10px;
+
+            border: 1px solid;
+            border-radius: 10px;
+
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .flash-success {
+            color: #126b35;
+            background: #edfff4;
+            border-color: #b9e9cb;
+        }
+
+        .flash-danger,
+        .flash-error {
+            color: #a42118;
+            background: #fff2f0;
+            border-color: #efc4bf;
+        }
+
+        .flash-warning {
+            color: #805500;
+            background: #fff9e8;
+            border-color: #edd59b;
+        }
+
+        .flash-info {
+            color: #155eb1;
+            background: #edf6ff;
+            border-color: #bfdcff;
+        }
+
+        .flash-icon {
+            margin-top: 2px;
+        }
+
+        /* =========================
+           MAIN GRID
+        ========================= */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.9fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-card {
+            padding: 26px;
+        }
+
+        .side-card {
+            padding: 22px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+
+            margin-bottom: 23px;
+            padding-bottom: 15px;
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-icon {
+            width: 39px;
+            height: 39px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: #edf4ff;
+            color: var(--primary);
+        }
+
+        .section-title h2 {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .section-title p {
+            margin-top: 3px;
+
+            color: var(--text-light);
+            font-size: 12px;
+        }
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 19px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+
+            margin-bottom: 8px;
+
+            color: var(--text-dark);
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .required {
+            color: var(--danger);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+
+            color: #9ba5b4;
+
+            font-size: 14px;
+
+            pointer-events: none;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+
+            border: 1px solid #d8dee8;
+            border-radius: 10px;
+
+            background: #fff;
+
+            color: var(--text-dark);
+
+            font-size: 14px;
+
+            outline: none;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .form-input {
+            min-height: 46px;
+            padding: 0 14px 0 42px;
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            padding: 13px 14px;
+
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .form-input:hover,
+        .form-textarea:hover {
+            border-color: #b9c2d0;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(40, 116, 240, 0.10);
+        }
+
+        .field-help {
+            margin-top: 6px;
+
+            color: var(--text-light);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .character-count {
+            display: flex;
+            justify-content: flex-end;
+
+            margin-top: 5px;
+
+            color: var(--text-light);
+            font-size: 11px;
+        }
+
+        .price-wrapper {
+            position: relative;
+        }
+
+        .price-symbol {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+
+            color: #6f7887;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            pointer-events: none;
+        }
+
+        .price-input {
+            padding-left: 34px;
+        }
+
+        /* =========================
+           IMAGE UPLOAD
+        ========================= */
+
+        .upload-area {
+            position: relative;
+
+            min-height: 230px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            padding: 24px;
+
+            border: 2px dashed #c7d1df;
+            border-radius: 13px;
+
+            background: #fafcff;
+
+            text-align: center;
+
+            cursor: pointer;
+
+            transition:
+                border-color 0.2s ease,
+                background 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .upload-area:hover,
+        .upload-area.dragover {
+            border-color: var(--primary);
+            background: #f4f8ff;
+        }
+
+        .upload-icon {
+            width: 56px;
+            height: 56px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 13px;
+
+            border-radius: 50%;
+
+            background: #eaf2ff;
+            color: var(--primary);
+
+            font-size: 22px;
+        }
+
+        .upload-area h3 {
+            margin-bottom: 6px;
+
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .upload-area p {
+            max-width: 370px;
+
+            color: var(--text-light);
+
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .browse-text {
+            margin-top: 12px;
+
+            color: var(--primary);
+
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-name {
+            display: none;
+
+            margin-top: 9px;
+
+            color: var(--success);
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .image-preview {
+            display: none;
+
+            width: 100%;
+            margin-top: 14px;
+            padding: 10px;
+
+            border: 1px solid var(--border);
+            border-radius: 11px;
+
+            background: #fff;
+        }
+
+        .image-preview.show {
+            display: block;
+        }
+
+        .image-preview img {
+            width: 100%;
+            max-height: 260px;
+
+            object-fit: contain;
+
+            border-radius: 8px;
+            background: #f7f8fa;
+        }
+
+        .remove-image {
+            width: 100%;
+
+            margin-top: 9px;
+            padding: 10px;
+
+            border: 1px solid #efc4bf;
+            border-radius: 8px;
+
+            background: #fff5f3;
+            color: var(--danger);
+
+            font-size: 12px;
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+        .remove-image:hover {
+            background: #ffebe7;
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-top: 25px;
+            padding-top: 21px;
+
+            border-top: 1px solid var(--border);
+        }
+
+        .action-left,
+        .action-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            min-height: 44px;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            padding: 0 18px;
+
+            border: 0;
+            border-radius: 9px;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            min-width: 155px;
+
+            background: linear-gradient(
+                135deg,
+                #2874f0,
+                #1857c9
+            );
+
+            color: white;
+
+            box-shadow: 0 7px 16px rgba(40, 116, 240, 0.20);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 10px 20px rgba(40, 116, 240, 0.26);
+        }
+
+        .btn-secondary {
+            background: #f1f4f8;
+            color: #465163;
+        }
+
+        .btn-secondary:hover {
+            background: #e6eaf0;
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading-spinner {
+            display: none;
+
+            width: 16px;
+            height: 16px;
+
+            border: 2px solid rgba(255,255,255,0.45);
+            border-top-color: white;
+            border-radius: 50%;
+
+            animation: spin 0.7s linear infinite;
+        }
+
+        .btn.loading .loading-spinner {
+            display: inline-block;
+        }
+
+        .btn.loading .button-icon {
+            display: none;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* =========================
+           SIDE CARD
+        ========================= */
+
+        .side-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            margin-bottom: 17px;
+        }
+
+        .side-heading-icon {
+            width: 36px;
+            height: 36px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 9px;
+
+            background: #fff6e4;
+            color: #db8a00;
+        }
+
+        .side-heading h3 {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .tips {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .tip {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+
+            padding: 12px;
+
+            border: 1px solid #edf0f4;
+            border-radius: 10px;
+
+            background: #fbfcfe;
+        }
+
+        .tip-number {
+            width: 26px;
+            height: 26px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #eaf2ff;
+            color: var(--primary);
+
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .tip-content h4 {
+            margin-bottom: 3px;
+
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .tip-content p {
+            color: var(--text-light);
+
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .quality-box {
+            margin-top: 20px;
+            padding: 14px;
+
+            border: 1px solid #cdebd8;
+            border-radius: 10px;
+
+            background: #f2fff6;
+        }
+
+        .quality-box h4 {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            margin-bottom: 5px;
+
+            color: #16723e;
+
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .quality-box p {
+            color: #4c735e;
+
+            font-size: 11px;
+            line-height: 1.55;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+            width: min(1400px, 94%);
+            margin: 0 auto;
+
+            padding: 20px 0 30px;
+
+            border-top: 1px solid var(--border);
+
+            text-align: center;
+
+            color: var(--text-light);
+
+            font-size: 11px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1100px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .side-card {
+                order: 2;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .desktop-nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .page-wrapper {
+                padding-top: 24px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .form-card {
+                padding: 21px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .nav-container {
+                min-height: 62px;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .brand-icon {
+                width: 34px;
+                height: 34px;
+            }
+
+            .admin-label {
+                display: none;
+            }
+
+            .page-wrapper {
+                width: 92%;
+                padding-top: 20px;
+                padding-bottom: 35px;
+            }
+
+            .breadcrumb {
+                font-size: 11px;
+            }
+
+            .page-heading {
+                margin-bottom: 20px;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .page-heading p {
+                font-size: 12px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .form-card,
+            .side-card {
+                padding: 17px;
+            }
+
+            .section-title {
+                margin-bottom: 20px;
+            }
+
+            .section-title h2 {
+                font-size: 16px;
+            }
+
+            .upload-area {
+                min-height: 210px;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+
+            .action-left,
+            .action-right {
+                width: 100%;
+            }
+
+            .action-left .btn,
+            .action-right .btn {
+                width: 100%;
+            }
+
+            .btn-primary {
+                min-width: 0;
+            }
+
+            .side-card {
+                margin-top: 0;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .brand {
+                font-size: 17px;
+            }
+
+            .page-heading h1 {
+                font-size: 21px;
+            }
+
+            .form-card,
+            .side-card {
+                padding: 14px;
+                border-radius: 11px;
+            }
+
+            .upload-area {
+                padding: 18px 12px;
+                min-height: 195px;
+            }
+
+            .upload-icon {
+                width: 49px;
+                height: 49px;
+                font-size: 19px;
+            }
+
+            .form-input {
+                min-height: 44px;
+            }
+
+            .btn {
+                min-height: 45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="top-navbar">
+
+    <div class="nav-container">
+
+        <a href="/admin-dashboard" class="brand">
+            <span class="brand-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </span>
+
+            <span>SmartCart</span>
+
+            <span class="admin-label">ADMIN</span>
+        </a>
+
+        <nav class="desktop-nav">
+
+            <a href="/admin-dashboard" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="/admin/add-item" class="nav-link active">
+                <i class="fa-solid fa-plus"></i>
+                Add Product
+            </a>
+
+            <a href="/admin/item-list" class="nav-link">
+                <i class="fa-solid fa-box"></i>
+                Products
+            </a>
+
+            <a href="/admin/orders" class="nav-link">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Orders
+            </a>
+
+            <a href="/admin/profile" class="nav-link">
+                <i class="fa-solid fa-user"></i>
+                Profile
+            </a>
+
+            <a href="/admin-logout" class="nav-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </nav>
+
+        <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open menu"
+        >
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+
+        <a href="/admin-dashboard">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </a>
+
+        <a href="/admin/add-item">
+            <i class="fa-solid fa-plus"></i>
+            Add Product
+        </a>
+
+        <a href="/admin/item-list">
+            <i class="fa-solid fa-box"></i>
+            Products
+        </a>
+
+        <a href="/admin/orders">
+            <i class="fa-solid fa-cart-shopping"></i>
+            Orders
+        </a>
+
+        <a href="/admin/profile">
+            <i class="fa-solid fa-user"></i>
+            Profile
+        </a>
+
+        <a href="/admin-logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<main class="page-wrapper">
+
+    <!-- Breadcrumb -->
+
+    <div class="breadcrumb">
+
+        <a href="/admin-dashboard">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </a>
+
+        <span>/</span>
+
+        <span>Add Product</span>
+
+    </div>
+
+
+    <!-- Heading -->
+
+    <div class="page-heading">
+
+        <h1>Add New Product</h1>
+
+        <p>
+            Add a product to your SmartCart catalog with product details,
+            pricing, description, category, and a high-quality image.
+        </p>
+
+    </div>
+
+
+    <!-- Flash Messages -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            <div class="flash-wrapper">
+
+                {% for category, message in messages %}
+
+                    <div class="flash-message flash-{{ category }}">
+
+                        <span class="flash-icon">
+
+                            {% if category == 'success' %}
+                                <i class="fa-solid fa-circle-check"></i>
+
+                            {% elif category == 'danger' or category == 'error' %}
+                                <i class="fa-solid fa-circle-xmark"></i>
+
+                            {% elif category == 'warning' %}
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                            {% else %}
+                                <i class="fa-solid fa-circle-info"></i>
+                            {% endif %}
+
+                        </span>
+
+                        <span>{{ message }}</span>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- Main Grid -->
+
+    <div class="content-grid">
+
+
+        <!-- =========================
+             PRODUCT FORM
+        ========================= -->
+
+        <section class="card form-card">
+
+            <div class="section-title">
+
+                <div class="section-icon">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+
+                <div>
+                    <h2>Product Information</h2>
+                    <p>Enter the basic information about your product.</p>
+                </div>
+
+            </div>
+
+
+            <form
+                method="POST"
+                action="/admin/add-item"
+                enctype="multipart/form-data"
+                id="productForm"
+            >
+
+                <div class="form-grid">
+
+
+                    <!-- Product Name -->
+
+                    <div class="form-group full">
+
+                        <label class="form-label" for="name">
+                            Product Name
+                            <span class="required">*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-tag input-icon"></i>
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                class="form-input"
+                                placeholder="Enter product name"
+                                maxlength="150"
+                                autocomplete="off"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="field-help">
+                            Use a clear and customer-friendly product name.
+                        </div>
+
+                    </div>
+
+
+                    <!-- Description -->
+
+                    <div class="form-group full">
+
+                        <label class="form-label" for="description">
+                            Description
+                            <span class="required">*</span>
+                        </label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            class="form-textarea"
+                            placeholder="Describe the product, features, specifications, material, compatibility, etc."
+                            maxlength="2000"
+                            required
+                        ></textarea>
+
+                        <div class="character-count">
+                            <span id="descriptionCount">0</span>/2000
+                        </div>
+
+                    </div>
+
+
+                    <!-- Category -->
+
+                    <div class="form-group">
+
+                        <label class="form-label" for="category">
+                            Category
+                            <span class="required">*</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-layer-group input-icon"></i>
+
+                            <input
+                                type="text"
+                                id="category"
+                                name="category"
+                                class="form-input"
+                                placeholder="e.g. Electronics"
+                                maxlength="100"
+                                autocomplete="off"
+                                required
+                                list="categorySuggestions"
+                            >
+
+                        </div>
+
+                        <!-- Suggestions are only for convenience.
+                             Existing backend still receives "category". -->
+
+                        <datalist id="categorySuggestions">
+                            <option value="Electronics">
+                            <option value="Mobiles">
+                            <option value="Laptops">
+                            <option value="Fashion">
+                            <option value="Men">
+                            <option value="Women">
+                            <option value="Home">
+                            <option value="Furniture">
+                            <option value="Beauty">
+                            <option value="Grocery">
+                            <option value="Sports">
+                            <option value="Books">
+                            <option value="Accessories">
+                        </datalist>
+
+                    </div>
+
+
+                    <!-- Price -->
+
+                    <div class="form-group">
+
+                        <label class="form-label" for="price">
+                            Price
+                            <span class="required">*</span>
+                        </label>
+
+                        <div class="price-wrapper">
+
+                            <span class="price-symbol">₹</span>
+
+                            <input
+                                type="number"
+                                id="price"
+                                name="price"
+                                class="form-input price-input"
+                                placeholder="0.00"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="field-help">
+                            Enter the selling price in Indian Rupees.
+                        </div>
+
+                    </div>
+
+
+                    <!-- IMAGE -->
+
+                    <div class="form-group full">
+
+                        <label class="form-label">
+                            Product Image
+                            <span class="required">*</span>
+                        </label>
+
+                        <label
+                            class="upload-area"
+                            id="uploadArea"
+                            for="image"
+                        >
+
+                            <div class="upload-icon">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+
+                            <h3>Upload Product Image</h3>
+
+                            <p>
+                                Drag and drop your image here or select a file
+                                from your device.
+                            </p>
+
+                            <div class="browse-text">
+                                <i class="fa-solid fa-folder-open"></i>
+                                Browse Image
+                            </div>
+
+                            <div class="file-name" id="fileName"></div>
+
+                        </label>
+
+                        <input
+                            type="file"
+                            id="image"
+                            name="image"
+                            class="file-input"
+                            accept="image/jpeg,image/png,image/webp,image/jpg"
+                            required
+                        >
+
+                        <div class="field-help">
+                            Recommended: JPG, JPEG, PNG or WebP. Use a clear
+                            product image with a clean background.
+                        </div>
+
+
+                        <!-- Image Preview -->
+
+                        <div class="image-preview" id="imagePreview">
+
+                            <img
+                                id="previewImage"
+                                src=""
+                                alt="Product image preview"
+                            >
+
+                            <button
+                                type="button"
+                                class="remove-image"
+                                id="removeImage"
+                            >
+                                <i class="fa-solid fa-trash"></i>
+                                Remove Image
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIONS -->
+
+                <div class="form-actions">
+
+                    <div class="action-left">
+
+                        <a
+                            href="/admin-dashboard"
+                            class="btn btn-secondary"
+                        >
+                            <i class="fa-solid fa-arrow-left"></i>
+                            Back to Dashboard
+                        </a>
+
+                    </div>
+
+                    <div class="action-right">
+
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            id="resetButton"
+                        >
+                            <i class="fa-solid fa-rotate-left"></i>
+                            Clear
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                            id="submitButton"
+                        >
+
+                            <span class="button-icon">
+                                <i class="fa-solid fa-plus"></i>
+                            </span>
+
+                            <span class="loading-spinner"></span>
+
+                            <span id="submitText">
+                                Add Product
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- =========================
+             PRODUCT TIPS
+        ========================= -->
+
+        <aside class="card side-card">
+
+            <div class="side-heading">
+
+                <div class="side-heading-icon">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+
+                <h3>Product Listing Tips</h3>
+
+            </div>
+
+
+            <div class="tips">
+
+                <div class="tip">
+
+                    <div class="tip-number">1</div>
+
+                    <div class="tip-content">
+
+                        <h4>Clear Product Name</h4>
+
+                        <p>
+                            Keep the product name short, specific, and easy
+                            for customers to understand.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="tip">
+
+                    <div class="tip-number">2</div>
+
+                    <div class="tip-content">
+
+                        <h4>Useful Description</h4>
+
+                        <p>
+                            Mention important features, specifications,
+                            usage details, and benefits.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="tip">
+
+                    <div class="tip-number">3</div>
+
+                    <div class="tip-content">
+
+                        <h4>Correct Category</h4>
+
+                        <p>
+                            Select a category that matches the product so
+                            customers can find it easily.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="tip">
+
+                    <div class="tip-number">4</div>
+
+                    <div class="tip-content">
+
+                        <h4>Accurate Price</h4>
+
+                        <p>
+                            Enter the actual selling price in Indian Rupees.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="tip">
+
+                    <div class="tip-number">5</div>
+
+                    <div class="tip-content">
+
+                        <h4>High-Quality Image</h4>
+
+                        <p>
+                            Use a clear product image so customers can easily
+                            understand what they are purchasing.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="quality-box">
+
+                <h4>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Quality Check
+                </h4>
+
+                <p>
+                    Before adding the product, verify the name, description,
+                    category, price, and image. These details will be shown
+                    to customers on the SmartCart product pages.
+                </p>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="footer">
+    © 2026 SmartCart Admin Panel. All rights reserved.
+</footer>
+
+
+<script>
+    /* =========================
+       MOBILE MENU
+    ========================= */
+
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    mobileMenuBtn.addEventListener("click", function () {
+
+        mobileMenu.classList.toggle("show");
+
+        const icon = mobileMenuBtn.querySelector("i");
+
+        if (mobileMenu.classList.contains("show")) {
+            icon.className = "fa-solid fa-xmark";
+        } else {
+            icon.className = "fa-solid fa-bars";
+        }
+
+    });
+
+
+    /* =========================
+       DESCRIPTION COUNTER
+    ========================= */
+
+    const description = document.getElementById("description");
+    const descriptionCount = document.getElementById("descriptionCount");
+
+    function updateDescriptionCount() {
+
+        const length = description.value.length;
+
+        descriptionCount.textContent = length;
+
+    }
+
+    description.addEventListener("input", updateDescriptionCount);
+
+    updateDescriptionCount();
+
+
+    /* =========================
+       IMAGE UPLOAD + PREVIEW
+    ========================= */
+
+    const imageInput = document.getElementById("image");
+    const uploadArea = document.getElementById("uploadArea");
+
+    const imagePreview = document.getElementById("imagePreview");
+    const previewImage = document.getElementById("previewImage");
+
+    const fileName = document.getElementById("fileName");
+    const removeImage = document.getElementById("removeImage");
+
+
+    function displayImagePreview(file) {
+
+        if (!file) {
+            return;
+        }
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/jpg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+
+            alert(
+                "Please select a JPG, JPEG, PNG, or WebP image."
+            );
+
+            imageInput.value = "";
+
+            imagePreview.classList.remove("show");
+            fileName.style.display = "none";
+
+            return;
+        }
+
+
+        /*
+         * Limit to approximately 5MB on the client side.
+         * Backend validation should still be used for production security.
+         */
+
+        const maxSize = 5 * 1024 * 1024;
+
+        if (file.size > maxSize) {
+
+            alert(
+                "Image size should be less than 5 MB."
+            );
+
+            imageInput.value = "";
+
+            imagePreview.classList.remove("show");
+            fileName.style.display = "none";
+
+            return;
+        }
+
+
+        fileName.textContent =
+            "Selected: " + file.name;
+
+        fileName.style.display = "block";
+
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+
+            previewImage.src = event.target.result;
+
+            imagePreview.classList.add("show");
+
+        };
+
+        reader.readAsDataURL(file);
+
+    }
+
+
+    imageInput.addEventListener("change", function () {
+
+        if (this.files && this.files.length > 0) {
+
+            displayImagePreview(this.files[0]);
+
+        }
+
+    });
+
+
+    /* =========================
+       DRAG & DROP
+    ========================= */
+
+    uploadArea.addEventListener("dragover", function (event) {
+
+        event.preventDefault();
+
+        uploadArea.classList.add("dragover");
+
+    });
+
+
+    uploadArea.addEventListener("dragleave", function () {
+
+        uploadArea.classList.remove("dragover");
+
+    });
+
+
+    uploadArea.addEventListener("drop", function (event) {
+
+        event.preventDefault();
+
+        uploadArea.classList.remove("dragover");
+
+        const files = event.dataTransfer.files;
+
+        if (!files || files.length === 0) {
+            return;
+        }
+
+        /*
+         * Assign dropped file to the actual file input.
+         * DataTransfer is supported by modern browsers.
+         */
+
+        try {
+
+            const dataTransfer = new DataTransfer();
+
+            dataTransfer.items.add(files[0]);
+
+            imageInput.files = dataTransfer.files;
+
+            displayImagePreview(files[0]);
+
+        } catch (error) {
+
+            console.log(
+                "Drag-and-drop assignment is not supported.",
+                error
+            );
+
+        }
+
+    });
+
+
+    /* =========================
+       REMOVE IMAGE
+    ========================= */
+
+    removeImage.addEventListener("click", function (event) {
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        imageInput.value = "";
+
+        previewImage.src = "";
+
+        imagePreview.classList.remove("show");
+
+        fileName.textContent = "";
+        fileName.style.display = "none";
+
+    });
+
+
+    /* =========================
+       CLEAR FORM
+    ========================= */
+
+    const resetButton = document.getElementById("resetButton");
+    const productForm = document.getElementById("productForm");
+
+
+    resetButton.addEventListener("click", function () {
+
+
+        productForm.reset();
+
+        descriptionCount.textContent = "0";
+
+        imagePreview.classList.remove("show");
+
+        previewImage.src = "";
+
+        fileName.textContent = "";
+        fileName.style.display = "none";
+
+    });
+
+
+    /* =========================
+       PRICE VALIDATION
+    ========================= */
+
+    const priceInput = document.getElementById("price");
+
+    priceInput.addEventListener("input", function () {
+
+        let value = parseFloat(this.value);
+
+        if (value < 0) {
+            this.value = "";
+        }
+
+    });
+
+
+    /* =========================
+       FORM SUBMIT
+    ========================= */
+
+    const submitButton =
+        document.getElementById("submitButton");
+
+    const submitText =
+        document.getElementById("submitText");
+
+
+    productForm.addEventListener("submit", function (event) {
+
+        /*
+         * Browser HTML validation handles required fields.
+         * We add a little additional validation here.
+         */
+
+        const name =
+            document.getElementById("name").value.trim();
+
+        const category =
+            document.getElementById("category").value.trim();
+
+        const descriptionValue =
+            description.value.trim();
+
+        const price =
+            parseFloat(priceInput.value);
+
+
+        if (name.length < 2) {
+
+            event.preventDefault();
+
+            alert(
+                "Please enter a valid product name."
+            );
+
+            document.getElementById("name").focus();
+
+            return;
+
+        }
+
+
+        if (descriptionValue.length < 10) {
+
+            event.preventDefault();
+
+            alert(
+                "Product description should contain at least 10 characters."
+            );
+
+            description.focus();
+
+            return;
+
+        }
+
+
+        if (category.length < 2) {
+
+            event.preventDefault();
+
+            alert(
+                "Please enter a valid product category."
+            );
+
+            document.getElementById("category").focus();
+
+            return;
+
+        }
+
+
+        if (isNaN(price) || price <= 0) {
+
+            event.preventDefault();
+
+            alert(
+                "Please enter a valid product price."
+            );
+
+            priceInput.focus();
+
+            return;
+
+        }
+
+
+        if (!imageInput.files || imageInput.files.length === 0) {
+
+            event.preventDefault();
+
+            alert(
+                "Please select a product image."
+            );
+
+            uploadArea.focus();
+
+            return;
+
+        }
+
+
+        /*
+         * Prevent duplicate clicks while submitting.
+         */
+
+        submitButton.disabled = true;
+        submitButton.classList.add("loading");
+
+        submitText.textContent = "Adding Product...";
+
+    });
+
+
+    /* =========================
+       AUTO HIDE FLASH MESSAGES
+    ========================= */
+
+    setTimeout(function () {
+
+        const messages =
+            document.querySelectorAll(".flash-message");
+
+        messages.forEach(function (message) {
+
+            message.style.transition =
+                "opacity 0.4s ease, transform 0.4s ease";
+
+            message.style.opacity = "0";
+            message.style.transform = "translateY(-5px)";
+
+            setTimeout(function () {
+
+                message.remove();
+
+            }, 450);
+
+        });
+
+    }, 5000);
+
+</script>
+
+</body>
+</html>

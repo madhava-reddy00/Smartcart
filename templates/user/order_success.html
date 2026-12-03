@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Confirmed - SmartCart</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+
+            height: 70px;
+
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #4f46e5
+            );
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            box-shadow:
+                0 4px 18px rgba(37, 99, 235, 0.20);
+
+        }
+
+
+        .logo {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 23px;
+
+            font-weight: 800;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+        }
+
+
+        .logo i {
+            font-size: 22px;
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+        }
+
+
+        .nav-links a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            opacity: 0.95;
+
+            transition: 0.2s;
+
+        }
+
+
+        .nav-links a:hover {
+
+            opacity: 1;
+
+            transform: translateY(-1px);
+
+        }
+
+
+        /* =====================================================
+           MAIN PAGE
+        ===================================================== */
+
+        .page-container {
+
+            max-width: 1050px;
+
+            margin: 45px auto;
+
+            padding: 0 20px 60px;
+
+        }
+
+
+        /* =====================================================
+           SUCCESS HERO
+        ===================================================== */
+
+        .success-hero {
+
+            background: white;
+
+            border-radius: 20px;
+
+            padding: 38px 30px;
+
+            text-align: center;
+
+            border: 1px solid #e8edf5;
+
+            box-shadow:
+                0 10px 35px rgba(15, 23, 42, 0.07);
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .success-icon {
+
+            width: 82px;
+
+            height: 82px;
+
+            margin: 0 auto 20px;
+
+            border-radius: 50%;
+
+            background: #dcfce7;
+
+            color: #16a34a;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 39px;
+
+            box-shadow:
+                0 0 0 10px #f0fdf4;
+
+        }
+
+
+        .success-hero h1 {
+
+            font-size: 30px;
+
+            font-weight: 800;
+
+            color: #15803d;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .success-hero p {
+
+            color: #64748b;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+        }
+
+
+        .confirmation-text {
+
+            margin-top: 7px;
+
+            font-size: 12px !important;
+
+            color: #94a3b8 !important;
+
+        }
+
+
+        /* =====================================================
+           ORDER STATUS
+        ===================================================== */
+
+        .status-card {
+
+            background: white;
+
+            border-radius: 18px;
+
+            border: 1px solid #e8edf5;
+
+            box-shadow:
+                0 8px 28px rgba(15, 23, 42, 0.06);
+
+            padding: 25px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .status-title {
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            color: #0f172a;
+
+            margin-bottom: 25px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+        }
+
+
+        .status-title i {
+            color: #2563eb;
+        }
+
+
+        .timeline {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            justify-content: space-between;
+
+            position: relative;
+
+        }
+
+
+        .timeline::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 17px;
+
+            left: 10%;
+
+            right: 10%;
+
+            height: 3px;
+
+            background: #dbeafe;
+
+            z-index: 0;
+
+        }
+
+
+        .timeline-item {
+
+            position: relative;
+
+            z-index: 1;
+
+            text-align: center;
+
+            width: 25%;
+
+        }
+
+
+        .timeline-icon {
+
+            width: 36px;
+
+            height: 36px;
+
+            border-radius: 50%;
+
+            margin: 0 auto 10px;
+
+            background: #2563eb;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 14px;
+
+            border: 4px solid white;
+
+            box-shadow: 0 0 0 1px #bfdbfe;
+
+        }
+
+
+        .timeline-item h4 {
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            color: #334155;
+
+            margin-bottom: 4px;
+
+        }
+
+
+        .timeline-item p {
+
+            font-size: 10px;
+
+            color: #94a3b8;
+
+        }
+
+
+        /* =====================================================
+           INFORMATION GRID
+        ===================================================== */
+
+        .info-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .info-card {
+
+            background: white;
+
+            border: 1px solid #e8edf5;
+
+            border-radius: 15px;
+
+            padding: 20px;
+
+            box-shadow:
+                0 6px 22px rgba(15, 23, 42, 0.05);
+
+        }
+
+
+        .info-card-header {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            margin-bottom: 14px;
+
+        }
+
+
+        .info-icon {
+
+            width: 35px;
+
+            height: 35px;
+
+            border-radius: 9px;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 14px;
+
+        }
+
+
+        .info-card-header span {
+
+            font-size: 11px;
+
+            color: #64748b;
+
+            font-weight: 600;
+
+        }
+
+
+        .info-value {
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            color: #0f172a;
+
+            word-break: break-word;
+
+        }
+
+
+        .payment-status {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            background: #dcfce7;
+
+            color: #15803d;
+
+            padding: 5px 9px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =====================================================
+           TWO COLUMN CONTENT
+        ===================================================== */
+
+        .content-grid {
+
+            display: grid;
+
+            grid-template-columns: 1.6fr 1fr;
+
+            gap: 22px;
+
+            align-items: start;
+
+        }
+
+
+        .section-card {
+
+            background: white;
+
+            border-radius: 18px;
+
+            border: 1px solid #e8edf5;
+
+            box-shadow:
+                0 8px 28px rgba(15, 23, 42, 0.06);
+
+            overflow: hidden;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .section-header {
+
+            padding: 19px 22px;
+
+            border-bottom: 1px solid #e2e8f0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+        }
+
+
+        .section-header h2 {
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            color: #0f172a;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+        }
+
+
+        .section-header h2 i {
+            color: #2563eb;
+        }
+
+
+        .item-count {
+
+            font-size: 11px;
+
+            color: #64748b;
+
+            font-weight: 600;
+
+        }
+
+
+        /* =====================================================
+           ORDER ITEMS
+        ===================================================== */
+
+        .order-item {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            padding: 18px 22px;
+
+            border-bottom: 1px solid #eef2f7;
+
+        }
+
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+
+        .product-info {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            min-width: 0;
+
+        }
+
+
+        .product-placeholder {
+
+            width: 48px;
+
+            height: 48px;
+
+            flex-shrink: 0;
+
+            border-radius: 10px;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 18px;
+
+        }
+
+
+        .product-name {
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            color: #1e293b;
+
+            margin-bottom: 5px;
+
+            word-break: break-word;
+
+        }
+
+
+        .product-quantity {
+
+            font-size: 11px;
+
+            color: #64748b;
+
+        }
+
+
+        .product-price {
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            color: #0f172a;
+
+            white-space: nowrap;
+
+        }
+
+
+        /* =====================================================
+           DELIVERY ADDRESS
+        ===================================================== */
+
+        .address-content {
+
+            padding: 20px 22px;
+
+        }
+
+
+        .address-name {
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            color: #0f172a;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .address-line {
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+
+        }
+
+
+        .address-phone {
+
+            margin-top: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            font-size: 12px;
+
+            color: #475569;
+
+            font-weight: 600;
+
+        }
+
+
+        .address-phone i {
+            color: #2563eb;
+        }
+
+
+        .no-address {
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+        }
+
+
+        /* =====================================================
+           ORDER TOTAL
+        ===================================================== */
+
+        .summary-content {
+
+            padding: 20px 22px;
+
+        }
+
+
+        .summary-row {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 9px 0;
+
+            font-size: 12px;
+
+            color: #64748b;
+
+            gap: 15px;
+
+        }
+
+
+        .summary-row.total {
+
+            margin-top: 10px;
+
+            padding-top: 17px;
+
+            border-top: 1px solid #e2e8f0;
+
+            color: #0f172a;
+
+            font-size: 17px;
+
+            font-weight: 800;
+
+        }
+
+
+        .summary-row.total span:last-child {
+            color: #2563eb;
+        }
+
+
+        /* =====================================================
+           HORIZONTAL QUICK ACTIONS
+        ===================================================== */
+
+        .quick-actions-section {
+
+            background: white;
+
+            border: 1px solid #e8edf5;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 8px 28px rgba(15, 23, 42, 0.06);
+
+            padding: 24px;
+
+            margin-top: 2px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .quick-actions-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .quick-actions-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+
+        .quick-actions-title-icon {
+
+            width: 38px;
+
+            height: 38px;
+
+            border-radius: 10px;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 15px;
+
+            flex-shrink: 0;
+
+        }
+
+
+        .quick-actions-title h2 {
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            color: #0f172a;
+
+        }
+
+
+        .quick-actions-title p {
+
+            margin-top: 4px;
+
+            color: #94a3b8;
+
+            font-size: 11px;
+
+        }
+
+
+        .action-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 14px;
+
+        }
+
+
+        .action-card {
+
+            position: relative;
+
+            min-height: 92px;
+
+            padding: 16px;
+
+            border-radius: 13px;
+
+            border: 1px solid #e2e8f0;
+
+            background: #ffffff;
+
+            text-decoration: none;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            overflow: hidden;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+
+        }
+
+
+        .action-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 3px;
+
+            background: #e2e8f0;
+
+            transition: 0.2s;
+
+        }
+
+
+        .action-card:hover {
+
+            transform: translateY(-3px);
+
+            border-color: #bfdbfe;
+
+            box-shadow:
+                0 10px 25px rgba(37, 99, 235, 0.10);
+
+        }
+
+
+        .action-card:hover::before {
+
+            background: linear-gradient(
+                90deg,
+                #2563eb,
+                #4f46e5
+            );
+
+        }
+
+
+        .action-card.primary {
+
+            background: linear-gradient(
+                135deg,
+                #f8fbff,
+                #ffffff
+            );
+
+            border-color: #bfdbfe;
+
+        }
+
+
+        .action-card.primary::before {
+
+            background: linear-gradient(
+                90deg,
+                #2563eb,
+                #4f46e5
+            );
+
+        }
+
+
+        .action-icon {
+
+            width: 44px;
+
+            height: 44px;
+
+            flex-shrink: 0;
+
+            border-radius: 11px;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 17px;
+
+        }
+
+
+        .invoice-icon {
+
+            background: #fff7ed;
+
+            color: #ea580c;
+
+        }
+
+
+        .shopping-icon {
+
+            background: #ecfdf5;
+
+            color: #059669;
+
+        }
+
+
+        .action-content {
+
+            min-width: 0;
+
+            flex: 1;
+
+        }
+
+
+        .action-content h3 {
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            color: #1e293b;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .action-content p {
+
+            font-size: 10px;
+
+            color: #94a3b8;
+
+            line-height: 1.5;
+
+        }
+
+
+        .action-arrow {
+
+            width: 30px;
+
+            height: 30px;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            background: #f8fafc;
+
+            color: #64748b;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 10px;
+
+            transition: 0.2s;
+
+        }
+
+
+        .action-card:hover .action-arrow {
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            transform: translateX(3px);
+
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .footer {
+
+            text-align: center;
+
+            padding: 25px 20px;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 850px) {
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .info-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+
+            .action-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .navbar {
+
+                height: auto;
+
+                min-height: 65px;
+
+                padding: 14px 20px;
+
+                flex-direction: column;
+
+                gap: 14px;
+
+            }
+
+
+            .nav-links {
+
+                width: 100%;
+
+                justify-content: center;
+
+                gap: 17px;
+
+                flex-wrap: wrap;
+
+            }
+
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+
+            .page-container {
+
+                margin: 30px auto;
+
+                padding: 0 15px 45px;
+
+            }
+
+
+            .success-hero {
+
+                padding: 32px 20px;
+
+                border-radius: 16px;
+
+            }
+
+
+            .success-hero h1 {
+                font-size: 25px;
+            }
+
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .timeline-item h4 {
+                font-size: 10px;
+            }
+
+
+            .timeline-item p {
+                display: none;
+            }
+
+
+            .quick-actions-section {
+
+                padding: 20px 16px;
+
+                border-radius: 16px;
+
+            }
+
+
+            .quick-actions-header {
+
+                margin-bottom: 15px;
+
+            }
+
+
+            .action-grid {
+
+                grid-template-columns: 1fr;
+
+                gap: 11px;
+
+            }
+
+
+            .action-card {
+
+                min-height: 78px;
+
+                padding: 14px;
+
+            }
+
+        }
+
+
+        @media (max-width: 480px) {
+
+            .logo {
+                font-size: 20px;
+            }
+
+
+            .nav-links {
+                gap: 11px;
+            }
+
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+
+            .success-icon {
+
+                width: 70px;
+
+                height: 70px;
+
+                font-size: 32px;
+
+            }
+
+
+            .success-hero h1 {
+                font-size: 23px;
+            }
+
+
+            .status-card {
+                padding: 20px 15px;
+            }
+
+
+            .timeline::before {
+
+                left: 9%;
+
+                right: 9%;
+
+            }
+
+
+            .section-header {
+                padding: 17px;
+            }
+
+
+            .order-item {
+                padding: 16px 17px;
+            }
+
+
+            .product-name {
+                font-size: 12px;
+            }
+
+
+            .quick-actions-title h2 {
+                font-size: 14px;
+            }
+
+
+            .quick-actions-title p {
+                font-size: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <a href="/user-dashboard" class="logo">
+
+        <i class="fa-solid fa-cart-shopping"></i>
+
+        SmartCart
+
+    </a>
+
+
+    <div class="nav-links">
+
+        <a href="/user-dashboard">
+
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+
+        </a>
+
+
+        <a href="/user/products">
+
+            <i class="fa-solid fa-box-open"></i>
+
+            Products
+
+        </a>
+
+
+        <a href="/user/cart">
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            Cart
+
+        </a>
+
+
+        <a href="/user-logout">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="page-container">
+
+
+    <!-- SUCCESS HERO -->
+
+    <section class="success-hero">
+
+        <div class="success-icon">
+
+            <i class="fa-solid fa-check"></i>
+
+        </div>
+
+
+        <h1>Your Order is Confirmed!</h1>
+
+
+        <p>
+
+            Thank you for shopping with
+
+            <strong>SmartCart</strong>.
+
+            Your order has been successfully placed.
+
+        </p>
+
+
+        <p class="confirmation-text">
+
+            We've received your order and will start preparing it shortly.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =================================================
+         ORDER STATUS
+    ================================================== -->
+
+    <section class="status-card">
+
+        <div class="status-title">
+
+            <i class="fa-solid fa-route"></i>
+
+            Order Status
+
+        </div>
+
+
+        <div class="timeline">
+
+
+            <div class="timeline-item">
+
+                <div class="timeline-icon">
+
+                    <i class="fa-solid fa-check"></i>
+
+                </div>
+
+                <h4>Order Placed</h4>
+
+                <p>Confirmed</p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <div class="timeline-icon">
+
+                    <i class="fa-solid fa-box"></i>
+
+                </div>
+
+                <h4>Processing</h4>
+
+                <p>Coming next</p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <div class="timeline-icon">
+
+                    <i class="fa-solid fa-truck"></i>
+
+                </div>
+
+                <h4>Shipped</h4>
+
+                <p>Upcoming</p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <div class="timeline-icon">
+
+                    <i class="fa-solid fa-house"></i>
+
+                </div>
+
+                <h4>Delivered</h4>
+
+                <p>Upcoming</p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         ORDER INFORMATION
+    ================================================== -->
+
+    <section class="info-grid">
+
+
+        <!-- ORDER ID -->
+
+        <div class="info-card">
+
+            <div class="info-card-header">
+
+                <div class="info-icon">
+
+                    <i class="fa-solid fa-hashtag"></i>
+
+                </div>
+
+                <span>Order ID</span>
+
+            </div>
+
+
+            <div class="info-value">
+
+                {{ order.order_id }}
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PAYMENT -->
+
+        <div class="info-card">
+
+            <div class="info-card-header">
+
+                <div class="info-icon">
+
+                    <i class="fa-solid fa-credit-card"></i>
+
+                </div>
+
+                <span>Payment</span>
+
+            </div>
+
+
+            <div class="payment-status">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                Paid
+
+            </div>
+
+        </div>
+
+
+
+        <!-- AMOUNT -->
+
+        <div class="info-card">
+
+            <div class="info-card-header">
+
+                <div class="info-icon">
+
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                </div>
+
+                <span>Total Paid</span>
+
+            </div>
+
+
+            <div class="info-value">
+
+                ₹{{ order.amount }}
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         CONTENT GRID
+    ================================================== -->
+
+    <section class="content-grid">
+
+
+        <!-- =============================================
+             LEFT COLUMN
+        ============================================== -->
+
+        <div>
+
+
+            <!-- ORDER ITEMS -->
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <h2>
+
+                        <i class="fa-solid fa-bag-shopping"></i>
+
+                        Order Summary
+
+                    </h2>
+
+
+                    <span class="item-count">
+
+                        {{ items|length }} item{% if items|length != 1 %}s{% endif %}
+
+                    </span>
+
+                </div>
+
+
+                {% for it in items %}
+
+                <div class="order-item">
+
+
+                    <div class="product-info">
+
+
+                        <div class="product-placeholder">
+
+                            <i class="fa-solid fa-box"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="product-name">
+
+                                {{ it.product_name }}
+
+                            </div>
+
+
+                            <div class="product-quantity">
+
+                                Quantity: {{ it.quantity }}
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="product-price">
+
+                        ₹{{ it.price }}
+
+                    </div>
+
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+
+            <!-- DELIVERY ADDRESS -->
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <h2>
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        Delivery Address
+
+                    </h2>
+
+                </div>
+
+
+                <div class="address-content">
+
+
+                    {% if session.address %}
+
+
+                        <div class="address-name">
+
+                            {{ session.address.name }}
+
+                        </div>
+
+
+                        <div class="address-line">
+
+                            {{ session.address.street }},
+
+                            {{ session.address.city }},
+
+                            {{ session.address.state }}
+
+                            - {{ session.address.pincode }}
+
+                        </div>
+
+
+                        <div class="address-phone">
+
+                            <i class="fa-solid fa-phone"></i>
+
+                            {{ session.address.phone }}
+
+                        </div>
+
+
+                    {% else %}
+
+
+                        <div class="no-address">
+
+                            Delivery address information is not available.
+
+                        </div>
+
+
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =============================================
+             RIGHT COLUMN
+        ============================================== -->
+
+        <div>
+
+
+            <!-- ORDER DETAILS -->
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <h2>
+
+                        <i class="fa-solid fa-receipt"></i>
+
+                        Order Details
+
+                    </h2>
+
+                </div>
+
+
+                <div class="summary-content">
+
+
+                    <div class="summary-row">
+
+                        <span>Order Date</span>
+
+                        <span>{{ order.created_at }}</span>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Payment Status</span>
+
+                        <span>Paid</span>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Payment ID</span>
+
+                        <span style="max-width: 150px; text-align: right; word-break: break-all;">
+
+                            {{ order.razorpay_payment_id }}
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="summary-row total">
+
+                        <span>Total Paid</span>
+
+                        <span>₹{{ order.amount }}</span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         HORIZONTAL QUICK ACTIONS
+    ================================================== -->
+
+    <section class="quick-actions-section">
+
+        <div class="quick-actions-header">
+
+            <div class="quick-actions-title">
+
+                <div class="quick-actions-title-icon">
+
+                    <i class="fa-solid fa-bolt"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Quick Actions</h2>
+
+                    <p>Manage your order or continue shopping with SmartCart.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="action-grid">
+
+
+            <!-- VIEW ORDERS -->
+
+            <a href="/user/my-orders"
+               class="action-card primary">
+
+                <div class="action-icon">
+
+                    <i class="fa-solid fa-box-open"></i>
+
+                </div>
+
+
+                <div class="action-content">
+
+                    <h3>View My Orders</h3>
+
+                    <p>
+
+                        Track and manage all your orders
+
+                    </p>
+
+                </div>
+
+
+                <div class="action-arrow">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- DOWNLOAD INVOICE -->
+
+            <a href="/user/download-invoice/{{ order.order_id }}"
+               class="action-card">
+
+                <div class="action-icon invoice-icon">
+
+                    <i class="fa-solid fa-file-invoice"></i>
+
+                </div>
+
+
+                <div class="action-content">
+
+                    <h3>Download Invoice</h3>
+
+                    <p>
+
+                        Download your order invoice as PDF
+
+                    </p>
+
+                </div>
+
+
+                <div class="action-arrow">
+
+                    <i class="fa-solid fa-download"></i>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- CONTINUE SHOPPING -->
+
+            <a href="/user/products"
+               class="action-card">
+
+                <div class="action-icon shopping-icon">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                </div>
+
+
+                <div class="action-content">
+
+                    <h3>Continue Shopping</h3>
+
+                    <p>
+
+                        Discover more products on SmartCart
+
+                    </p>
+
+                </div>
+
+
+                <div class="action-arrow">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </div>
+
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    © 2026 SmartCart. All rights reserved.
+
+</footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,3010 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SmartCart | Home</title>
+
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <style>
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            font-family: "Inter", sans-serif;
+
+            background: #f5f7fb;
+
+            color: #172033;
+
+            min-height: 100vh;
+        }
+
+
+        a {
+            text-decoration: none;
+        }
+
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+
+        /* =========================================================
+           NAVBAR
+        ========================================================= */
+
+        .navbar {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1d4ed8,
+                    #4338ca
+                );
+
+            box-shadow:
+                0 8px 24px rgba(30, 64, 175, 0.18);
+        }
+
+
+        .navbar-inner {
+
+            width: min(
+                1400px,
+                calc(100% - 32px)
+            );
+
+            min-height: 74px;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 20px;
+        }
+
+
+        /* =========================================================
+           LOGO
+        ========================================================= */
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: white;
+
+            font-size: 22px;
+
+            font-weight: 800;
+
+            letter-spacing: -0.6px;
+
+            white-space: nowrap;
+        }
+
+
+        .logo-icon {
+
+            width: 42px;
+
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.14
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.2
+                );
+
+            font-size: 18px;
+        }
+
+
+        /* =========================================================
+           SEARCH
+        ========================================================= */
+
+        .search-wrapper {
+
+            flex: 1;
+
+            max-width: 610px;
+
+            margin: 0 auto;
+        }
+
+
+        .search-box {
+
+            position: relative;
+
+            width: 100%;
+        }
+
+
+        .search-box input {
+
+            width: 100%;
+
+            height: 44px;
+
+            border: none;
+
+            outline: none;
+
+            border-radius: 10px;
+
+            padding:
+                0 52px 0 16px;
+
+            background: white;
+
+            color: #1e293b;
+
+            font-size: 13px;
+
+            box-shadow:
+                0 4px 15px
+                rgba(
+                    15,
+                    23,
+                    42,
+                    0.08
+                );
+        }
+
+
+        .search-box input::placeholder {
+            color: #94a3b8;
+        }
+
+
+        .search-btn {
+
+            position: absolute;
+
+            right: 5px;
+
+            top: 5px;
+
+            width: 34px;
+
+            height: 34px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #4f46e5
+                );
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        /* =========================================================
+           NAVIGATION
+        ========================================================= */
+
+        .nav-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+        }
+
+
+        .nav-item {
+
+            position: relative;
+
+            color: white;
+
+            min-height: 42px;
+
+            padding: 8px 11px;
+
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            transition:
+                background 0.2s ease;
+        }
+
+
+        .nav-item:hover {
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.12
+                );
+        }
+
+
+        .nav-item small {
+
+            display: block;
+
+            font-size: 9px;
+
+            opacity: 0.75;
+
+            line-height: 1;
+        }
+
+
+        .nav-item strong {
+
+            font-size: 12px;
+
+            line-height: 1.3;
+        }
+
+
+        /* =========================================================
+           CART COUNT
+        ========================================================= */
+
+        .cart-count {
+
+            position: absolute;
+
+            top: 1px;
+
+            left: 21px;
+
+            min-width: 18px;
+
+            height: 18px;
+
+            padding: 0 4px;
+
+            border-radius: 999px;
+
+            background: #ef4444;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            border: 2px solid #4338ca;
+        }
+
+
+        /* =========================================================
+           MOBILE MENU
+        ========================================================= */
+
+        .menu-btn {
+
+            display: none;
+
+            width: 42px;
+
+            height: 42px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            color: white;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.12
+                );
+
+            cursor: pointer;
+
+            font-size: 18px;
+        }
+
+
+        /* =========================================================
+           MAIN
+        ========================================================= */
+
+        .main {
+
+            width: min(
+                1400px,
+                calc(100% - 32px)
+            );
+
+            margin: auto;
+
+            padding:
+                26px 0 55px;
+        }
+
+
+        /* =========================================================
+           FLASH MESSAGE
+        ========================================================= */
+
+        .flash-container {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .flash {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding:
+                12px 15px;
+
+            border-radius: 10px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+        }
+
+
+        .flash.success {
+
+            background: #dcfce7;
+
+            color: #166534;
+
+            border:
+                1px solid #bbf7d0;
+        }
+
+
+        .flash.danger {
+
+            background: #fee2e2;
+
+            color: #991b1b;
+
+            border:
+                1px solid #fecaca;
+        }
+
+
+        .flash.warning {
+
+            background: #fef3c7;
+
+            color: #92400e;
+
+            border:
+                1px solid #fde68a;
+        }
+
+
+        .flash.info {
+
+            background: #dbeafe;
+
+            color: #1e40af;
+
+            border:
+                1px solid #bfdbfe;
+        }
+
+
+        /* =========================================================
+           WELCOME BAR
+        ========================================================= */
+
+        .welcome-bar {
+
+            background: white;
+
+            border:
+                1px solid #e4eaf2;
+
+            border-radius: 16px;
+
+            padding:
+                17px 20px;
+
+            margin-bottom: 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(
+                    15,
+                    23,
+                    42,
+                    0.04
+                );
+        }
+
+
+        .welcome-left {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+        }
+
+
+        .user-avatar {
+
+            width: 44px;
+
+            height: 44px;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #dbeafe,
+                    #e0e7ff
+                );
+
+            color: #3730a3;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 17px;
+        }
+
+
+        .welcome-text h2 {
+
+            font-size: 16px;
+
+            color: #0f172a;
+
+            margin-bottom: 3px;
+        }
+
+
+        .welcome-text p {
+
+            font-size: 11px;
+
+            color: #718096;
+        }
+
+
+        .welcome-action {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #2563eb;
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .hero {
+
+            position: relative;
+
+            overflow: hidden;
+
+            min-height: 350px;
+
+            border-radius: 22px;
+
+            padding:
+                45px
+                48px;
+
+            margin-bottom: 25px;
+
+            display: flex;
+
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    #1d4ed8 0%,
+                    #4338ca 55%,
+                    #6d28d9 100%
+                );
+
+            box-shadow:
+                0 18px 45px
+                rgba(
+                    37,
+                    99,
+                    235,
+                    0.2
+                );
+        }
+
+
+        .hero::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 300px;
+
+            height: 300px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.08
+                );
+
+            right: -80px;
+
+            top: -100px;
+        }
+
+
+        .hero::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 230px;
+
+            height: 230px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.06
+                );
+
+            right: 180px;
+
+            bottom: -120px;
+        }
+
+
+        .hero-content {
+
+            position: relative;
+
+            z-index: 2;
+
+            max-width: 640px;
+        }
+
+
+        .hero-tag {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            padding:
+                7px 11px;
+
+            border-radius: 999px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.13
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.18
+                );
+
+            color: white;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            margin-bottom: 15px;
+        }
+
+
+        .hero h1 {
+
+            color: white;
+
+            font-size:
+                clamp(
+                    30px,
+                    4vw,
+                    48px
+                );
+
+            line-height: 1.1;
+
+            letter-spacing: -1.4px;
+
+            margin-bottom: 14px;
+        }
+
+
+        .hero p {
+
+            color:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.84
+                );
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            max-width: 580px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .hero-buttons {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+        }
+
+
+        .hero-primary {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            min-height: 45px;
+
+            padding:
+                0 18px;
+
+            border-radius: 10px;
+
+            color: #1e40af;
+
+            background: white;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+
+        .hero-primary:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 8px 18px
+                rgba(
+                    15,
+                    23,
+                    42,
+                    0.16
+                );
+        }
+
+
+        .hero-secondary {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            min-height: 45px;
+
+            padding:
+                0 18px;
+
+            border-radius: 10px;
+
+            color: white;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.11
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.25
+                );
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            transition:
+                background 0.2s ease;
+        }
+
+
+        .hero-secondary:hover {
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.18
+                );
+        }
+
+
+        /* =========================================================
+           HERO GRAPHIC
+        ========================================================= */
+
+        .hero-art {
+
+            position: absolute;
+
+            right: 7%;
+
+            bottom: 23px;
+
+            z-index: 2;
+
+            width: 255px;
+
+            height: 255px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .hero-circle {
+
+            width: 220px;
+
+            height: 220px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.08
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.14
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .hero-cart-icon {
+
+            width: 118px;
+
+            height: 118px;
+
+            border-radius: 30px;
+
+            background: white;
+
+            color: #4338ca;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 52px;
+
+            box-shadow:
+                0 18px 35px
+                rgba(
+                    15,
+                    23,
+                    42,
+                    0.16
+                );
+
+            transform:
+                rotate(-7deg);
+        }
+
+
+        /* =========================================================
+           SECTION HEADER
+        ========================================================= */
+
+        .section-header {
+
+            display: flex;
+
+            align-items: flex-end;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin:
+                28px 0 14px;
+        }
+
+
+        .section-header h2 {
+
+            font-size: 20px;
+
+            color: #0f172a;
+
+            letter-spacing: -0.4px;
+        }
+
+
+        .section-header p {
+
+            font-size: 11px;
+
+            color: #718096;
+
+            margin-top: 4px;
+        }
+
+
+        .section-link {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            color: #2563eb;
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+
+        .section-link:hover {
+
+            color: #1d4ed8;
+        }
+
+
+        /* =========================================================
+           QUICK ACTIONS
+        ========================================================= */
+
+        .quick-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 14px;
+        }
+
+
+        .quick-card {
+
+            position: relative;
+
+            display: block;
+
+            background: white;
+
+            border:
+                1px solid #e3e9f1;
+
+            border-radius: 15px;
+
+            padding: 18px;
+
+            min-height: 155px;
+
+            overflow: hidden;
+
+            transition:
+                transform 0.22s ease,
+                box-shadow 0.22s ease,
+                border-color 0.22s ease;
+        }
+
+
+        .quick-card:hover {
+
+            transform:
+                translateY(-4px);
+
+            border-color:
+                #cbd8ee;
+
+            box-shadow:
+                0 13px 28px
+                rgba(
+                    15,
+                    23,
+                    42,
+                    0.08
+                );
+        }
+
+
+        .quick-icon {
+
+            width: 43px;
+
+            height: 43px;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin-bottom: 15px;
+
+            font-size: 16px;
+        }
+
+
+        .icon-products {
+
+            background: #dbeafe;
+
+            color: #1d4ed8;
+        }
+
+
+        .icon-orders {
+
+            background: #dcfce7;
+
+            color: #15803d;
+        }
+
+
+        .icon-cart {
+
+            background: #fef3c7;
+
+            color: #b45309;
+        }
+
+
+        .icon-account {
+
+            background: #ede9fe;
+
+            color: #6d28d9;
+        }
+
+
+        .quick-card h3 {
+
+            font-size: 14px;
+
+            color: #0f172a;
+
+            margin-bottom: 5px;
+        }
+
+
+        .quick-card p {
+
+            font-size: 11px;
+
+            line-height: 1.55;
+
+            color: #718096;
+        }
+
+
+        .quick-arrow {
+
+            position: absolute;
+
+            right: 16px;
+
+            bottom: 16px;
+
+            width: 26px;
+
+            height: 26px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 8px;
+
+            background: #f8fafc;
+
+            color: #64748b;
+
+            font-size: 10px;
+        }
+
+
+        /* =========================================================
+           SHOPPING FEATURE STRIP
+        ========================================================= */
+
+        .feature-strip {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 14px;
+
+            margin-top: 20px;
+        }
+
+
+        .feature-card {
+
+            background: white;
+
+            border:
+                1px solid #e3e9f1;
+
+            border-radius: 15px;
+
+            padding: 17px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+        }
+
+
+        .feature-icon {
+
+            width: 42px;
+
+            height: 42px;
+
+            flex-shrink: 0;
+
+            border-radius: 11px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            font-size: 16px;
+        }
+
+
+        .feature-card h3 {
+
+            font-size: 12px;
+
+            color: #0f172a;
+
+            margin-bottom: 4px;
+        }
+
+
+        .feature-card p {
+
+            font-size: 10px;
+
+            line-height: 1.5;
+
+            color: #718096;
+        }
+
+
+        /* =========================================================
+           SHOPPING BANNER
+        ========================================================= */
+
+        .promo-banner {
+
+            margin-top: 22px;
+
+            background:
+                linear-gradient(
+                    105deg,
+                    #fff7ed,
+                    #fef3c7
+                );
+
+            border:
+                1px solid #fde68a;
+
+            border-radius: 17px;
+
+            padding:
+                22px 24px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 18px;
+        }
+
+
+        .promo-content {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+        }
+
+
+        .promo-icon {
+
+            width: 48px;
+
+            height: 48px;
+
+            flex-shrink: 0;
+
+            border-radius: 13px;
+
+            background: white;
+
+            color: #d97706;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 19px;
+
+            box-shadow:
+                0 6px 15px
+                rgba(
+                    180,
+                    83,
+                    9,
+                    0.08
+                );
+        }
+
+
+        .promo-content h3 {
+
+            color: #78350f;
+
+            font-size: 14px;
+
+            margin-bottom: 4px;
+        }
+
+
+        .promo-content p {
+
+            color: #92400e;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+        }
+
+
+        .promo-button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 7px;
+
+            min-height: 40px;
+
+            padding:
+                0 15px;
+
+            border-radius: 9px;
+
+            background: #d97706;
+
+            color: white;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+        }
+
+
+        .promo-button:hover {
+
+            background: #b45309;
+        }
+
+
+        /* =========================================================
+           ACCOUNT AREA
+        ========================================================= */
+
+        .account-section {
+
+            margin-top: 25px;
+
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1.3fr)
+                minmax(280px, 0.7fr);
+
+            gap: 15px;
+        }
+
+
+        .account-card {
+
+            background: white;
+
+            border:
+                1px solid #e3e9f1;
+
+            border-radius: 16px;
+
+            padding: 20px;
+        }
+
+
+        .account-card h3 {
+
+            font-size: 15px;
+
+            color: #0f172a;
+
+            margin-bottom: 6px;
+        }
+
+
+        .account-card > p {
+
+            color: #718096;
+
+            font-size: 11px;
+
+            margin-bottom: 17px;
+        }
+
+
+        .account-links {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 9px;
+        }
+
+
+        .account-link {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            padding:
+                9px 12px;
+
+            border-radius: 9px;
+
+            background: #f8fafc;
+
+            border:
+                1px solid #e2e8f0;
+
+            color: #475569;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+
+        .account-link:hover {
+
+            background: #eff6ff;
+
+            border-color: #bfdbfe;
+
+            color: #1d4ed8;
+        }
+
+
+        .secure-card {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0f172a,
+                    #1e293b
+                );
+
+            border-radius: 16px;
+
+            padding: 20px;
+
+            color: white;
+        }
+
+
+        .secure-card-icon {
+
+            width: 42px;
+
+            height: 42px;
+
+            border-radius: 11px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.1
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin-bottom: 14px;
+        }
+
+
+        .secure-card h3 {
+
+            font-size: 14px;
+
+            margin-bottom: 6px;
+        }
+
+
+        .secure-card p {
+
+            font-size: 10px;
+
+            line-height: 1.6;
+
+            color:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.7
+                );
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        .footer {
+
+            background: #0f172a;
+
+            color: #94a3b8;
+
+            margin-top: 20px;
+
+            padding:
+                32px 20px 22px;
+        }
+
+
+        .footer-inner {
+
+            width: min(
+                1400px,
+                calc(100% - 32px)
+            );
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                1.5fr
+                1fr
+                1fr
+                1fr;
+
+            gap: 30px;
+        }
+
+
+        .footer-brand h3 {
+
+            color: white;
+
+            font-size: 18px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .footer-brand p {
+
+            color: #94a3b8;
+
+            font-size: 11px;
+
+            line-height: 1.6;
+
+            max-width: 290px;
+        }
+
+
+        .footer-column h4 {
+
+            color: white;
+
+            font-size: 11px;
+
+            margin-bottom: 11px;
+        }
+
+
+        .footer-column a {
+
+            display: block;
+
+            color: #94a3b8;
+
+            font-size: 10px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .footer-column a:hover {
+
+            color: white;
+        }
+
+
+        .footer-bottom {
+
+            width: min(
+                1400px,
+                calc(100% - 32px)
+            );
+
+            margin:
+                25px auto 0;
+
+            padding-top: 18px;
+
+            border-top:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.08
+                );
+
+            text-align: center;
+
+            font-size: 10px;
+
+            color: #64748b;
+        }
+
+
+        /* =========================================================
+           TABLET
+        ========================================================= */
+
+        @media (max-width: 1050px) {
+
+            .hero {
+
+                padding:
+                    38px 35px;
+            }
+
+
+            .hero-art {
+
+                right: 2%;
+
+                transform:
+                    scale(0.82);
+            }
+
+
+            .quick-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .footer-inner {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        /* =========================================================
+           MOBILE NAV
+        ========================================================= */
+
+        @media (max-width: 850px) {
+
+            .navbar-inner {
+
+                width:
+                    calc(100% - 22px);
+            }
+
+
+            .search-wrapper {
+
+                display: none;
+            }
+
+
+            .nav-actions {
+
+                display: none;
+
+                position: absolute;
+
+                top: 74px;
+
+                left: 11px;
+
+                right: 11px;
+
+                padding: 10px;
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+                background:
+                    linear-gradient(
+                        135deg,
+                        #1d4ed8,
+                        #4338ca
+                    );
+
+                border-radius: 13px;
+
+                box-shadow:
+                    0 18px 35px
+                    rgba(
+                        15,
+                        23,
+                        42,
+                        0.2
+                    );
+            }
+
+
+            .nav-actions.active {
+
+                display: flex;
+            }
+
+
+            .nav-item {
+
+                width: 100%;
+
+                min-height: 44px;
+            }
+
+
+            .menu-btn {
+
+                display: flex;
+
+                align-items: center;
+
+                justify-content: center;
+
+                margin-left: auto;
+            }
+
+
+            .welcome-bar {
+
+                padding: 15px;
+
+            }
+
+        }
+
+
+        /* =========================================================
+           MOBILE
+        ========================================================= */
+
+        @media (max-width: 700px) {
+
+            .main {
+
+                width:
+                    calc(100% - 20px);
+
+                padding-top: 18px;
+            }
+
+
+            .welcome-bar {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+
+            .hero {
+
+                min-height: 430px;
+
+                padding:
+                    30px 25px;
+
+                align-items: flex-start;
+            }
+
+
+            .hero h1 {
+
+                font-size: 32px;
+            }
+
+
+            .hero-art {
+
+                right: 50%;
+
+                bottom: -38px;
+
+                transform:
+                    translateX(50%)
+                    scale(0.7);
+            }
+
+
+            .hero-primary,
+            .hero-secondary {
+
+                min-height: 42px;
+            }
+
+
+            .quick-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .feature-strip {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .promo-banner {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+
+            .account-section {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .footer-inner {
+
+                grid-template-columns: 1fr;
+
+                gap: 22px;
+            }
+
+        }
+
+
+        /* =========================================================
+           SMALL MOBILE
+        ========================================================= */
+
+        @media (max-width: 420px) {
+
+            .logo {
+
+                font-size: 18px;
+            }
+
+
+            .logo-icon {
+
+                width: 38px;
+
+                height: 38px;
+            }
+
+
+            .hero {
+
+                min-height: 420px;
+
+                border-radius: 17px;
+            }
+
+
+            .hero h1 {
+
+                font-size: 28px;
+            }
+
+
+            .hero p {
+
+                font-size: 12px;
+            }
+
+
+            .hero-buttons {
+
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+
+            .hero-primary,
+            .hero-secondary {
+
+                width: 100%;
+            }
+
+
+            .section-header h2 {
+
+                font-size: 18px;
+            }
+
+
+            .feature-card {
+
+                padding: 14px;
+            }
+
+
+            .promo-banner {
+
+                padding: 18px;
+            }
+
+
+            .promo-content {
+
+                align-items:
+                    flex-start;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         NAVBAR
+    ========================================================== -->
+
+    <header class="navbar">
+
+        <div class="navbar-inner">
+
+
+            <!-- LOGO -->
+
+            <a
+                href="/user-dashboard"
+                class="logo"
+            >
+
+                <span class="logo-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </span>
+
+                <span>
+                    SmartCart
+                </span>
+
+            </a>
+
+
+            <!-- SEARCH -->
+
+            <div class="search-wrapper">
+
+                <form
+                    action="/user/products"
+                    method="GET"
+                    class="search-box"
+                >
+
+                    <input
+                        type="text"
+                        name="search"
+                        placeholder="Search products, categories and more..."
+                        autocomplete="off"
+                    >
+
+
+                    <button
+                        type="submit"
+                        class="search-btn"
+                        aria-label="Search"
+                    >
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- NAV ACTIONS -->
+
+            <nav
+                class="nav-actions"
+                id="navActions"
+            >
+
+
+                <a
+                    href="/user/products"
+                    class="nav-item"
+                >
+
+                    <i class="fa-solid fa-store"></i>
+
+                    <span>
+                        Products
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="/user/my-orders"
+                    class="nav-item"
+                >
+
+                    <i class="fa-solid fa-box"></i>
+
+                    <span>
+                        My Orders
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="/user/cart"
+                    class="nav-item"
+                >
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    <span>
+                        Cart
+                    </span>
+
+
+                    {% if session.get('cart') %}
+
+                        <span class="cart-count">
+
+                            {{ session.get('cart')|length }}
+
+                        </span>
+
+                    {% endif %}
+
+                </a>
+
+
+                <a
+                    href="/user-logout"
+                    class="nav-item"
+                >
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    <span>
+                        Logout
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- MOBILE MENU -->
+
+            <button
+                type="button"
+                class="menu-btn"
+                id="menuBtn"
+                aria-label="Open menu"
+            >
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         MAIN CONTENT
+    ========================================================== -->
+
+    <main class="main">
+
+
+        <!-- =====================================================
+             FLASH MESSAGES
+        ====================================================== -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                <div class="flash-container">
+
+                    {% for category, message in messages %}
+
+                        <div class="flash {{ category }}">
+
+                            {% if category == 'success' %}
+
+                                <i class="fa-solid fa-circle-check"></i>
+
+                            {% elif category == 'danger' %}
+
+                                <i class="fa-solid fa-circle-exclamation"></i>
+
+                            {% elif category == 'warning' %}
+
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                            {% else %}
+
+                                <i class="fa-solid fa-circle-info"></i>
+
+                            {% endif %}
+
+
+                            <span>
+                                {{ message }}
+                            </span>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- =====================================================
+             WELCOME BAR
+        ====================================================== -->
+
+        <section class="welcome-bar">
+
+
+            <div class="welcome-left">
+
+
+                <div class="user-avatar">
+
+                    <i class="fa-solid fa-user"></i>
+
+                </div>
+
+
+                <div class="welcome-text">
+
+                    <h2>
+                        Welcome back, {{ user_name }}!
+                    </h2>
+
+                    <p>
+                        Discover products, manage your orders and enjoy shopping with SmartCart.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <a
+                href="/user/my-orders"
+                class="welcome-action"
+            >
+
+                View your orders
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </section>
+
+
+        <!-- =====================================================
+             HERO
+        ====================================================== -->
+
+        <section class="hero">
+
+
+            <div class="hero-content">
+
+
+                <span class="hero-tag">
+
+                    <i class="fa-solid fa-sparkles"></i>
+
+                    Welcome to SmartCart
+
+                </span>
+
+
+                <h1>
+
+                    Everything you need,
+                    <br>
+
+                    all in one place.
+
+                </h1>
+
+
+                <p>
+
+                    Explore products, find what you need,
+                    add your favorites to the cart and enjoy
+                    a simple, secure shopping experience.
+
+                </p>
+
+
+                <div class="hero-buttons">
+
+
+                    <a
+                        href="/user/products"
+                        class="hero-primary"
+                    >
+
+                        <i class="fa-solid fa-bag-shopping"></i>
+
+                        Start Shopping
+
+                    </a>
+
+
+                    <a
+                        href="/user/my-orders"
+                        class="hero-secondary"
+                    >
+
+                        <i class="fa-solid fa-truck-fast"></i>
+
+                        Track Orders
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- HERO GRAPHIC -->
+
+            <div class="hero-art">
+
+                <div class="hero-circle">
+
+                    <div class="hero-cart-icon">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             QUICK ACTIONS
+        ====================================================== -->
+
+        <div class="section-header">
+
+
+            <div>
+
+                <h2>
+                    Your SmartCart
+                </h2>
+
+                <p>
+                    Everything important is just one click away.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <section class="quick-grid">
+
+
+            <!-- PRODUCTS -->
+
+            <a
+                href="/user/products"
+                class="quick-card"
+            >
+
+                <div class="quick-icon icon-products">
+
+                    <i class="fa-solid fa-store"></i>
+
+                </div>
+
+
+                <h3>
+                    Browse Products
+                </h3>
+
+
+                <p>
+                    Explore available products and discover something you will love.
+                </p>
+
+
+                <span class="quick-arrow">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </span>
+
+            </a>
+
+
+            <!-- ORDERS -->
+
+            <a
+                href="/user/my-orders"
+                class="quick-card"
+            >
+
+                <div class="quick-icon icon-orders">
+
+                    <i class="fa-solid fa-box-open"></i>
+
+                </div>
+
+
+                <h3>
+                    My Orders
+                </h3>
+
+
+                <p>
+                    Check your previous purchases and track your current orders.
+                </p>
+
+
+                <span class="quick-arrow">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </span>
+
+            </a>
+
+
+            <!-- CART -->
+
+            <a
+                href="/user/cart"
+                class="quick-card"
+            >
+
+                <div class="quick-icon icon-cart">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                </div>
+
+
+                <h3>
+                    My Cart
+                </h3>
+
+
+                <p>
+                    Review selected products and continue your shopping journey.
+                </p>
+
+
+                <span class="quick-arrow">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </span>
+
+            </a>
+
+
+            <!-- ACCOUNT -->
+
+            <a
+                href="/user-dashboard"
+                class="quick-card"
+            >
+
+                <div class="quick-icon icon-account">
+
+                    <i class="fa-solid fa-user-circle"></i>
+
+                </div>
+
+
+                <h3>
+                    My Account
+                </h3>
+
+
+                <p>
+                    Your SmartCart account and shopping dashboard are ready.
+                </p>
+
+
+                <span class="quick-arrow">
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </span>
+
+            </a>
+
+
+        </section>
+
+
+        <!-- =====================================================
+             SHOPPING BENEFITS
+        ====================================================== -->
+
+        <section class="feature-strip">
+
+
+            <div class="feature-card">
+
+
+                <div class="feature-icon">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Secure Shopping
+                    </h3>
+
+                    <p>
+                        Your account and order information are handled securely.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="feature-card">
+
+
+                <div class="feature-icon">
+
+                    <i class="fa-solid fa-truck-fast"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Order Tracking
+                    </h3>
+
+                    <p>
+                        Follow your order from placement to delivery.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="feature-card">
+
+
+                <div class="feature-icon">
+
+                    <i class="fa-solid fa-headset"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Easy Experience
+                    </h3>
+
+                    <p>
+                        Browse, cart and checkout are designed to stay simple.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =====================================================
+             PROMO / SHOPPING BANNER
+        ====================================================== -->
+
+        <section class="promo-banner">
+
+
+            <div class="promo-content">
+
+
+                <div class="promo-icon">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Ready to find your next favorite product?
+                    </h3>
+
+                    <p>
+                        Explore SmartCart and start shopping today.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <a
+                href="/user/products"
+                class="promo-button"
+            >
+
+                Shop Now
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </section>
+
+
+        <!-- =====================================================
+             ACCOUNT SECTION
+        ====================================================== -->
+
+        <section class="account-section">
+
+
+            <div class="account-card">
+
+
+                <h3>
+                    Shopping Shortcuts
+                </h3>
+
+
+                <p>
+                    Quickly access the most used parts of your SmartCart account.
+                </p>
+
+
+                <div class="account-links">
+
+
+                    <a
+                        href="/user/products"
+                        class="account-link"
+                    >
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        Browse Products
+
+                    </a>
+
+
+                    <a
+                        href="/user/cart"
+                        class="account-link"
+                    >
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                        View Cart
+
+                    </a>
+
+
+                    <a
+                        href="/user/my-orders"
+                        class="account-link"
+                    >
+
+                        <i class="fa-solid fa-box"></i>
+
+                        My Orders
+
+                    </a>
+
+
+                    <a
+                        href="/user/address"
+                        class="account-link"
+                    >
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        Delivery Address
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SECURE ACCOUNT -->
+
+            <div class="secure-card">
+
+
+                <div class="secure-card-icon">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+
+                <h3>
+                    Shop with confidence
+                </h3>
+
+
+                <p>
+
+                    SmartCart is designed to give you a smooth
+                    shopping journey from product discovery to
+                    order delivery.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+
+    <footer class="footer">
+
+
+        <div class="footer-inner">
+
+
+            <div class="footer-brand">
+
+                <h3>
+                    🛒 SmartCart
+                </h3>
+
+
+                <p>
+
+                    Your smart shopping destination.
+                    Discover products, manage your cart
+                    and track your orders in one place.
+
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>
+                    SHOP
+                </h4>
+
+
+                <a href="/user/products">
+                    Products
+                </a>
+
+
+                <a href="/user/cart">
+                    Cart
+                </a>
+
+
+                <a href="/user/my-orders">
+                    My Orders
+                </a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>
+                    ACCOUNT
+                </h4>
+
+
+                <a href="/user-dashboard">
+                    Dashboard
+                </a>
+
+
+                <a href="/user/address">
+                    Address
+                </a>
+
+
+                <a href="/user-logout">
+                    Logout
+                </a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>
+                    SMARTCART
+                </h4>
+
+
+                <a href="/user/products">
+                    Start Shopping
+                </a>
+
+
+                <a href="/user/my-orders">
+                    Track Order
+                </a>
+
+
+                <a href="/user/cart">
+                    View Cart
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            © 2026 SmartCart. All rights reserved.
+
+        </div>
+
+
+    </footer>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================== -->
+
+    <script>
+
+
+        /* =====================================================
+           MOBILE MENU
+        ====================================================== */
+
+        const menuBtn =
+            document.getElementById("menuBtn");
+
+        const navActions =
+            document.getElementById("navActions");
+
+
+        if (menuBtn && navActions) {
+
+            menuBtn.addEventListener(
+                "click",
+                function () {
+
+                    navActions.classList.toggle(
+                        "active"
+                    );
+
+
+                    const icon =
+                        menuBtn.querySelector("i");
+
+
+                    if (
+                        navActions.classList.contains(
+                            "active"
+                        )
+                    ) {
+
+                        icon.classList.remove(
+                            "fa-bars"
+                        );
+
+                        icon.classList.add(
+                            "fa-xmark"
+                        );
+
+                    } else {
+
+                        icon.classList.remove(
+                            "fa-xmark"
+                        );
+
+                        icon.classList.add(
+                            "fa-bars"
+                        );
+
+                    }
+
+                }
+            );
+
+
+            /* CLOSE AFTER LINK CLICK */
+
+            navActions
+                .querySelectorAll("a")
+                .forEach(
+                    function (link) {
+
+                        link.addEventListener(
+                            "click",
+                            function () {
+
+                                navActions.classList.remove(
+                                    "active"
+                                );
+
+
+                                const icon =
+                                    menuBtn.querySelector(
+                                        "i"
+                                    );
+
+
+                                icon.classList.remove(
+                                    "fa-xmark"
+                                );
+
+                                icon.classList.add(
+                                    "fa-bars"
+                                );
+
+                            }
+                        );
+
+                    }
+                );
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>
